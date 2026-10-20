@@ -1,0 +1,532 @@
+/*-- scss:defaults --*/
+
+// Farver ---------------------------------------------------------------------
+// Farve betyder dimension: kun køn, alder og herkomst har farve (samme værdier
+// som FARVER i R/tema.R). Alt andet er blæk og grå.
+$papir: #ffffff;
+$flade: #f4f6f6;
+$blaek: #1e2a32;
+$blaek-2: #47545d;
+$daempet: #5d6a73;
+$linje: #dfe4e6;
+$koen: #0d9298;
+$alder: #a76c12;
+$herkomst: #6e3d71;
+
+$white: $papir;
+$body-bg: $papir;
+$body-color: $blaek;
+$primary: $blaek;
+$secondary: $blaek-2;
+$light: $flade;
+$link-color: $blaek;
+$link-hover-color: $blaek;
+$border-color: $linje;
+$table-border-color: $linje;
+$table-striped-bg: transparent;
+$mark-bg: #fff0a3;
+$mark-padding: 0 .12em;
+
+// Skrift ---------------------------------------------------------------------
+$font-family-sans-serif: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-family-serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+$font-family-base: $font-family-sans-serif;
+$font-size-root: 17px;
+$font-size-base: 1rem;
+$line-height-base: 1.55;
+$headings-font-family: $font-family-sans-serif;
+$headings-font-weight: 650;
+$headings-color: $blaek;
+$headings-line-height: 1.2;
+
+// Navigation, sidebjælke og bund ----------------------------------------------
+$navbar-bg: $papir;
+$navbar-fg: $blaek-2;
+$navbar-hl: $blaek;
+$navbar-brand-font-size: 1.05rem;
+$sidebar-bg: $papir;
+$sidebar-fg: $blaek-2;
+$sidebar-hl: $blaek;
+$toc-color: $blaek-2;
+$footer-bg: $flade;
+$footer-fg: $blaek-2;
+$code-bg: $flade;
+$code-color: $blaek;
+
+// Spalter (Quarto) ------------------------------------------------------------
+$grid-sidebar-width: 270px;
+$grid-body-width: 720px;
+$grid-margin-width: 260px;
+$grid-column-gutter-width: 2.25rem;
+
+/*-- scss:rules --*/
+
+:root {
+  --papir: #{$papir};
+  --flade: #{$flade};
+  --blaek: #{$blaek};
+  --blaek-2: #{$blaek-2};
+  --daempet: #{$daempet};
+  --linje: #{$linje};
+  --koen: #{$koen};
+  --alder: #{$alder};
+  --herkomst: #{$herkomst};
+}
+
+// Dimensionsfarve som variabel, så samme komponent kan bruges for alle tre.
+.dim-kvinder { --dim: #{$koen}; }
+.dim-seniorer { --dim: #{$alder}; }
+.dim-indvandrere { --dim: #{$herkomst}; }
+
+body {
+  font-feature-settings: "kern" 1;
+  text-rendering: optimizeLegibility;
+}
+
+// Lange danske ord (fx i overskrifter) må brydes på smalle skærme.
+h1, h2, h3, .title, .navbar-title {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+// Brødtekst i serif; brugerflade, figurtekster og tabeller i grotesk.
+main.content {
+  p, li, blockquote, dd {
+    font-family: $font-family-serif;
+    font-size: 1.0625rem;
+    line-height: 1.68;
+    font-optical-sizing: auto;
+  }
+  li { margin-bottom: .3rem; }
+  blockquote {
+    border-left: 2px solid $blaek;
+    padding: .1rem 0 .1rem 1.1rem;
+    margin: 1.5rem 0;
+    color: $blaek;
+    p { font-size: 1.0625rem; }
+    .kilde {
+      font-family: $font-family-sans-serif;
+      font-size: .9rem;
+      color: $daempet;
+    }
+  }
+  code { font-size: .88em; }
+}
+
+// Overskrifter ----------------------------------------------------------------
+#title-block-header {
+  margin-bottom: 2rem;
+  .title {
+    font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -.015em;
+    line-height: 1.12;
+    margin-bottom: .5rem;
+  }
+  .subtitle {
+    font-family: $font-family-serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: $blaek-2;
+    line-height: 1.45;
+  }
+}
+
+main.content {
+  h2 {
+    font-size: 1.5rem;
+    margin-top: 3rem;
+    padding-top: 1.1rem;
+    padding-bottom: 0;
+    border-top: 1px solid $linje;
+    border-bottom: 0;
+    letter-spacing: -.005em;
+  }
+  h3 { font-size: 1.2rem; margin-top: 2.2rem; }
+  h4 { font-size: 1.05rem; margin-top: 1.8rem; }
+  h2, h3, h4 { scroll-margin-top: 5rem; }
+}
+
+// Links -------------------------------------------------------------------------
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+  &:hover { text-decoration-thickness: 2px; }
+}
+
+:focus-visible {
+  outline: 2px solid $blaek;
+  outline-offset: 2px;
+}
+
+// Navigation --------------------------------------------------------------------
+.navbar {
+  border-bottom: 1px solid $linje;
+  box-shadow: none;
+  .navbar-brand, .navbar-title {
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: $blaek;
+  }
+  .nav-link {
+    font-size: .95rem;
+    color: $blaek-2;
+    &:hover { color: $blaek; }
+    &.active {
+      color: $blaek;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: .45em;
+    }
+  }
+}
+
+// Sidebjælke for rapporten
+.sidebar {
+  font-size: .93rem;
+  .sidebar-item-section > .sidebar-item-container .sidebar-item-text {
+    color: $daempet;
+    font-weight: 600;
+    font-size: .82rem;
+    letter-spacing: .01em;
+  }
+  .sidebar-link.active .menu-text {
+    color: $blaek;
+    font-weight: 600;
+  }
+}
+
+// Indholdsfortegnelse i margen
+#TOC, nav[role="doc-toc"] {
+  font-size: .85rem;
+  .nav-link.active { color: $blaek; font-weight: 600; }
+}
+
+// Fodnoter som marginnoter
+.column-margin, .margin-aside, aside.footnotes, .footnotes {
+  font-size: .85rem;
+  p { font-size: .85rem !important; line-height: 1.5 !important; }
+}
+
+// Bund ------------------------------------------------------------------------------
+.nav-footer {
+  border-top: 1px solid $linje;
+  font-size: .85rem;
+  color: $blaek-2;
+  padding: 1.5rem 0;
+  p { margin: 0 0 .25rem; font-family: $font-family-sans-serif; }
+  .nav-footer-left { text-align: left; }
+  .nav-footer-right { text-align: right; }
+  @media (max-width: 767.98px) {
+    .nav-footer-left, .nav-footer-right { text-align: left; }
+  }
+}
+
+// Banner for syntetiske tal -----------------------------------------------------------
+.syntetisk-banner {
+  font-family: $font-family-sans-serif;
+  font-size: .95rem;
+  line-height: 1.5;
+  color: $blaek;
+  margin: 0 0 1.75rem;
+  padding: .8rem 1rem .8rem 1.1rem;
+  border-left: 4px solid $blaek;
+  background: repeating-linear-gradient(135deg, $flade 0 9px, #e8eced 9px 18px);
+}
+
+// Rapportens markeringer fra Word (udkast)
+mark, .mark {
+  background: $mark-bg;
+  color: inherit;
+}
+
+// Figurer -------------------------------------------------------------------------------
+.rapportfigur, .figur, .quarto-figure, .cell-output-display figure {
+  margin: 1.75rem 0 2rem;
+}
+.responsiv-figur img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.figur-note, main.content .figur-note p {
+  font-family: $font-family-sans-serif;
+  font-size: .85rem;
+  line-height: 1.45;
+  color: $daempet;
+}
+.figur-note { margin: -1.25rem 0 1.5rem; }
+.rapportfigur figcaption, .quarto-figure figcaption, figure figcaption {
+  font-family: $font-family-sans-serif;
+  font-size: .95rem;
+  font-weight: 600;
+  color: $blaek;
+  text-align: left;
+  margin: 0 0 .65rem;
+  line-height: 1.35;
+}
+.rapportfigur img {
+  display: block;
+  width: 100%;
+  height: auto;
+  & + img { margin-top: .75rem; }
+}
+.cell-output-display img { max-width: 100%; height: auto; }
+
+// Tabeller ------------------------------------------------------------------------------
+.tabel-ramme {
+  overflow-x: auto;
+  margin: 1.5rem 0 1rem;
+  -webkit-overflow-scrolling: touch;
+  &:focus-visible { outline-offset: 4px; }
+  table { margin: 0; }
+}
+
+.rapporttabel, .tabel-beskrivende table, .datatabel {
+  font-family: $font-family-sans-serif;
+  font-size: .85rem;
+  line-height: 1.4;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0;
+  caption {
+    caption-side: top;
+    font-size: .95rem;
+    font-weight: 600;
+    color: $blaek;
+    text-align: left;
+    padding: 0 0 .6rem;
+  }
+  th, td {
+    padding: .4rem .6rem;
+    border-bottom: 1px solid $linje;
+    vertical-align: top;
+    text-align: left;
+  }
+  thead th {
+    border-bottom: 1.5px solid $blaek;
+    font-weight: 600;
+    vertical-align: bottom;
+  }
+  tbody th { font-weight: 500; }
+  p { font-family: $font-family-sans-serif; font-size: .85rem; line-height: 1.4; margin: 0 0 .4rem; }
+  p:last-child { margin-bottom: 0; }
+}
+
+// Tabelcifre (lige brede tal) kun i celler med tal, så tekst ikke spærres.
+.rapporttabel td, .tabel-beskrivende td, td.tal {
+  font-variant-numeric: tabular-nums;
+}
+td.tal, th.tal { text-align: right; }
+
+.regressionstabel {
+  white-space: nowrap;
+  th:first-child, td:first-child {
+    position: sticky;
+    left: 0;
+    background: $papir;
+    z-index: 1;
+  }
+  td { text-align: right; }
+  thead th:not(:first-child) { text-align: right; }
+  tbody tr:not(.standardfejl) th, tbody tr:not(.standardfejl) td { border-bottom: none; padding-bottom: 0; }
+  tr.standardfejl td { color: $daempet; font-size: .8rem; padding-top: .05rem; }
+  tr.foerste-statistik th, tr.foerste-statistik td { border-top: 1.5px solid $blaek; padding-top: .45rem; }
+  tr.statistik th, tr.statistik td { color: $blaek-2; padding-bottom: .3rem; border-bottom: 1px solid $linje; }
+}
+
+.tabel-model, .tabel-variable {
+  th, td { min-width: 9rem; }
+  tbody th { min-width: 8rem; }
+}
+.tabel-smal { max-width: 28rem; td { text-align: right; } thead th:not(:first-child) { text-align: right; } }
+.tabel-beskrivende table { white-space: nowrap; }
+
+// Quartos almindelige tabeller (fx tabel 3.2)
+main.content table:not(.rapporttabel):not(.datatabel) {
+  font-family: $font-family-sans-serif;
+  font-size: .85rem;
+  td { font-variant-numeric: tabular-nums; }
+}
+
+// Tal som tabel under figurer
+.tal-tabel {
+  margin: .25rem 0 2rem;
+  font-family: $font-family-sans-serif;
+  font-size: .9rem;
+  summary {
+    cursor: pointer;
+    color: $blaek-2;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .18em;
+    &:hover { color: $blaek; }
+  }
+  .tabel-ramme { margin-top: .75rem; }
+}
+
+// Tal fra data (klassen bruges også til at kontrollere, hvor tallene kommer fra)
+span.datatal { font-variant-numeric: normal; }
+
+// Barometersiden ---------------------------------------------------------------------------
+.barometer-ramme {
+  width: 100%;
+  border: 1px solid $linje;
+  margin: 0 0 1.5rem;
+  iframe {
+    display: block;
+    width: 100%;
+    min-height: 1100px;
+    border: 0;
+  }
+}
+
+// Forsiden -------------------------------------------------------------------------------
+.forside {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+// Forsiden har sin egen titel (rapportens titel); Quartos titelblok skjules.
+main:has(> .forside) > #title-block-header { display: none; }
+.forside-top {
+  padding: 3.5rem 0 2.5rem;
+  max-width: 50rem;
+  .forside-titel {
+    font-size: clamp(2.2rem, 1.3rem + 3.4vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: -.025em;
+    line-height: 1.04;
+    margin: 0 0 1.25rem;
+    border: 0;
+    padding: 0;
+  }
+  .forside-undertitel {
+    font-family: $font-family-serif;
+    font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem);
+    line-height: 1.5;
+    color: $blaek-2;
+    margin: 0 0 1.25rem;
+  }
+  .forside-forfattere {
+    font-family: $font-family-sans-serif;
+    font-size: .95rem;
+    color: $blaek;
+    margin: 0;
+  }
+}
+
+.forside-citat {
+  margin: 0 0 3.5rem;
+  padding: 2rem 0 0;
+  border-top: 1px solid $linje;
+  max-width: 46rem;
+  p {
+    font-family: $font-family-serif;
+    font-size: clamp(1.35rem, 1.1rem + .9vw, 1.75rem) !important;
+    line-height: 1.38 !important;
+    font-style: italic;
+    color: $blaek;
+    margin: 0 0 .6rem;
+  }
+  .kilde {
+    font-family: $font-family-sans-serif;
+    font-style: normal;
+    font-size: .9rem !important;
+    color: $daempet;
+  }
+}
+
+.tre-veje {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem;
+  margin: 0 0 4rem;
+  @media (max-width: 899.98px) { grid-template-columns: 1fr; gap: 2rem; }
+  .vej {
+    border-top: 4px solid var(--dim);
+    padding-top: 1rem;
+    h2 {
+      font-size: 1.35rem;
+      border: 0;
+      margin: 0 0 .75rem;
+      padding: 0;
+    }
+    p { font-size: 1rem; line-height: 1.6; }
+    .vej-link {
+      font-family: $font-family-sans-serif;
+      font-size: .93rem;
+    }
+  }
+}
+
+.forside .forside-blok h2 {
+  font-size: 1.5rem;
+  border: 0;
+  margin: 0 0 .75rem;
+  padding: 0;
+}
+.forside-blok {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.5rem;
+  align-items: start;
+  padding: 2.25rem 0;
+  border-top: 1px solid $linje;
+  @media (max-width: 899.98px) { grid-template-columns: 1fr; gap: 1.25rem; }
+  .knap {
+    display: inline-block;
+    font-family: $font-family-sans-serif;
+    font-weight: 600;
+    font-size: .95rem;
+    padding: .6rem 1.1rem;
+    background: $blaek;
+    color: $papir;
+    text-decoration: none;
+    border-radius: 2px;
+    margin-top: .4rem;
+    &:hover { background: lighten($blaek, 10%); color: $papir; }
+  }
+}
+
+.kapitelliste {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: .55rem;
+    font-family: $font-family-sans-serif !important;
+    font-size: .98rem !important;
+    padding: .55rem 0;
+    border-bottom: 1px solid $linje;
+    margin: 0 !important;
+  }
+  .kapitel-dim {
+    flex: none;
+    display: inline-block;
+    width: .55rem;
+    height: .55rem;
+    border-radius: 50%;
+    background: var(--dim, transparent);
+    transform: translateY(-.05em);
+  }
+}
+
+// Citation
+.citation-boks {
+  background: $flade;
+  padding: 1rem 1.2rem;
+  margin: 1rem 0 2rem;
+  font-family: $font-family-sans-serif;
+  p { font-family: $font-family-sans-serif !important; font-size: .95rem !important; margin: 0 0 .5rem; }
+  pre { background: $papir; font-size: .8rem; margin: .75rem 0 0; padding: .75rem; white-space: pre-wrap; border: 0; }
+  pre code { display: block; padding: 0; background: none; }
+}
+
+// Små skærme ------------------------------------------------------------------------------
+@media (max-width: 575.98px) {
+  .navbar .navbar-title { font-size: .95rem; letter-spacing: -.015em; }
+  main.content p, main.content li { font-size: 1rem; line-height: 1.62; }
+  .forside-top { padding-top: 2rem; }
+}

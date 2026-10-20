@@ -1,0 +1,209 @@
+---
+title: "Udvikling 2012–2022"
+subtitle: "TODO: Skriv en undertitel, der referer til hvordan andelen af kvinder, seniorer og ansatte med indvandrerbaggrund har udviklet sig på de større arbejdspladser."
+---
+
+<!-- TODO: ... -->
+
+```{r}
+#| include: false
+source("R/side_opsaetning.R")
+
+national <- referencetal |>
+  hele_landet() |>
+  left_join(DIMENSIONER, by = "dimension")
+
+foerste <- national |> filter(aar == AAR_FRA)
+sidste <- national |> filter(aar == AAR_TIL)
+n_foerste <- foerste$n_arbejdssteder[1]
+n_sidste <- sidste$n_arbejdssteder[1]
+
+# Et tal fra data til teksten ("–", hvis det mangler eller er skjult).
+tekst_dimension <- function(d, kolonne = "p50", fmt = pct_dk) {
+  vis <- \(x) if (length(x) == 0 || is.na(x)) "–" else datatal(fmt(x))
+  list(
+    fra = vis(foerste[[kolonne]][foerste$dimension == d]),
+    til = vis(sidste[[kolonne]][sidste$dimension == d])
+  )
+}
+
+tre_paneler <- "Figur med tre paneler – køn, alder og herkomst –"
+```
+
+```{r}
+syntetisk_banner(metadata)
+```
+
+Tallene på denne side beskriver alle arbejdssteder med mindst `r MIN_ANSATTE` ansatte i det enkelte år, i `r AAR_FRA` ca. `r datatal(antal_dk(n_foerste))` og i `r AAR_TIL` ca. `r datatal(antal_dk(n_sidste))` arbejdssteder. De er beregnet på samme måde som tallene i barometeret. Se [Data og metode](data-og-metode.qmd) for, hvordan de adskiller sig fra rapportens analyser af de 7.225 arbejdspladser, der fandtes både i 2012 og 2022.
+
+## Fordelingen år for år
+
+```{r}
+k <- tekst_dimension("kvinder")
+s <- tekst_dimension("seniorer")
+i <- tekst_dimension("indvandrere")
+```
+
+Medianen for andelen af kvinder var `r k$fra` i `r AAR_FRA` og `r k$til` i `r AAR_TIL`. For seniorer (55 år og derover) var den `r s$fra` og `r s$til`, og for indvandrere og efterkommere `r i$fra` og `r i$til`.
+
+```{r}
+responsiv_figur(
+  \(smal) figur_udvikling(national, ncol = if (smal) 1 else 3),
+  titel = paste("Andel kvinder, seniorer og indvandrere og efterkommere på arbejdssteder med mindst", MIN_ANSATTE, "ansatte, år for år"),
+  alt = alt_udvikling(national, paste(tre_paneler, "der viser fordelingen år for år som bånd for de midterste 80 % og den midterste halvdel af arbejdsstederne og en linje for medianen.")),
+  bred = c(9, 3.6), smal = c(3.8, 8.4)
+)
+```
+
+Båndene viser de midterste 80 % af arbejdsstederne (fra 10. til 90. percentil) og den midterste halvdel (fra 25. til 75. percentil). Linjen er medianen.
+
+```{r}
+national |>
+  arrange(match(dimension, DIMENSIONER$dimension), aar) |>
+  transmute(
+    Dimension = navn, År = as.character(aar),
+    `Arbejdssteder (ca.)` = antal_dk(n_arbejdssteder),
+    `10. pct.` = pct_dk(p10, 1), `25. pct.` = pct_dk(p25, 1), Median = pct_dk(p50, 1),
+    `75. pct.` = pct_dk(p75, 1), `90. pct.` = pct_dk(p90, 1), Gennemsnit = pct_dk(gennemsnit, 1)
+  ) |>
+  tal_som_tabel()
+```
+
+## Meget skæve arbejdspladser
+
+Rapporten ser særligt på arbejdspladser med en meget skæv fordeling, fx under 20 % eller over 80 % kvinder, under 5 % seniorer og under 1 % indvandrere og efterkommere. Figuren viser for hver af rapportens grænser, hvor stor en del af arbejdsstederne der lå under eller over grænsen hvert år.
+
+```{r}
+kl <- tekst_dimension("kvinder", "andel_lav")
+sl <- tekst_dimension("seniorer", "andel_lav")
+il <- tekst_dimension("indvandrere", "andel_lav")
+```
+
+Andelen af arbejdssteder med under 20 % kvinder var `r kl$fra` i `r AAR_FRA` og `r kl$til` i `r AAR_TIL`. Andelen med under 5 % seniorer var `r sl$fra` og `r sl$til`, og andelen med under 1 % indvandrere og efterkommere var `r il$fra` og `r il$til`.
+
+```{r}
+responsiv_figur(
+  \(smal) figur_graenser(national, ncol = if (smal) 2 else 3),
+  titel = "Andel af arbejdsstederne under og over rapportens grænser, år for år",
+  alt = alt_graenser(national),
+  bred = c(9, 5.2), smal = c(3.8, 6.8)
+)
+```
+
+```{r}
+national |>
+  pivot_longer(c(andel_lav, andel_hoej), names_to = "side", values_to = "andel") |>
+  mutate(
+    Grænse = stort_begyndelsesbogstav(if_else(side == "andel_lav", lav_tekst, hoej_tekst)),
+    andel = coalesce(pct_dk(andel), "–")
+  ) |>
+  arrange(match(dimension, DIMENSIONER$dimension), side != "andel_lav", aar) |>
+  select(Dimension = navn, Grænse, aar, andel) |>
+  pivot_wider(names_from = aar, values_from = andel) |>
+  tal_som_tabel()
+```
+
+## Offentlig og privat sektor
+
+```{r}
+sektor <- referencetal |>
+  filter(sektor != ALLE, branche == ALLE, stoerrelse == ALLE, region == ALLE) |>
+  mutate(gruppe = if_else(sektor == "offentlig", "Offentlig", "Privat"))
+```
+
+```{r}
+responsiv_figur(
+  \(smal) figur_median_grupper(sektor, ncol = if (smal) 1 else 3),
+  titel = "Medianen i offentlig og privat sektor, år for år",
+  alt = alt_median_grupper(sektor, paste(tre_paneler, "der viser medianen år for år i offentlig og privat sektor.")),
+  bred = c(9, 3.4), smal = c(3.8, 8)
+)
+```
+
+```{r}
+sektor |>
+  filter(aar %in% c(AAR_FRA, AAR_TIL)) |>
+  arrange(match(dimension, DIMENSIONER$dimension), sektor, aar) |>
+  transmute(
+    Dimension = etiket("dimension", dimension), Sektor = gruppe, År = as.character(aar),
+    `Arbejdssteder (ca.)` = antal_dk(n_arbejdssteder),
+    `25. pct.` = pct_dk(p25, 1), Median = pct_dk(p50, 1), `75. pct.` = pct_dk(p75, 1)
+  ) |>
+  tal_som_tabel()
+```
+
+## Regionerne i `r AAR_FRA` og `r AAR_TIL`
+
+```{r}
+region <- referencetal |>
+  filter(region != ALLE, branche == ALLE, stoerrelse == ALLE, sektor == ALLE, aar %in% c(AAR_FRA, AAR_TIL)) |>
+  mutate(kategori = etiket("region", region))
+```
+
+Hver række er en region. Den åbne cirkel er medianen i `r AAR_FRA`, den fyldte i `r AAR_TIL`.
+
+```{r}
+responsiv_figur(
+  \(smal) figur_to_aar(region, ncol = if (smal) 1 else 3),
+  titel = paste0("Medianen i regionerne i ", AAR_FRA, " og ", AAR_TIL),
+  alt = paste(tre_paneler, "der for hver region viser medianen i", AAR_FRA, "og", AAR_TIL, "som to punkter. Tallene kan vises som tabel under figuren."),
+  bred = c(9, 3.2), smal = c(3.8, 7.4)
+)
+```
+
+```{r}
+region |>
+  arrange(match(dimension, DIMENSIONER$dimension), match(region, REGIONER$region), aar) |>
+  transmute(
+    Dimension = etiket("dimension", dimension), Region = kategori, År = as.character(aar),
+    `Arbejdssteder (ca.)` = antal_dk(n_arbejdssteder), Median = pct_dk(p50, 1)
+  ) |>
+  tal_som_tabel()
+```
+
+## Hvem flyttede sig fra `r AAR_FRA` til `r AAR_TIL`?
+
+```{r}
+grupper <- forandring |>
+  filter(aar_fra == AAR_FRA, aar_til == AAR_TIL, udgangspunkt != ALLE) |>
+  hele_landet() |>
+  left_join(DIMENSIONER, by = "dimension") |>
+  mutate(gruppe = case_when(
+    udgangspunkt == "lav" ~ paste("Med", lav_tekst),
+    udgangspunkt == "hoej" ~ paste("Med", hoej_tekst),
+    .default = "Mellem grænserne"
+  )) |>
+  arrange(match(dimension, DIMENSIONER$dimension), match(udgangspunkt, c("lav", "mellem", "hoej")))
+
+andel_tekst <- \(d, u, kol = "andel_steget") {
+  x <- grupper |> filter(dimension == d, udgangspunkt == u) |> pull(all_of(kol))
+  if (length(x) == 0 || is.na(x)) "–" else datatal(pct_dk(x))
+}
+```
+
+Rapportens kapitel 4–7 handler om arbejdspladser, der startede med en meget skæv fordeling i `r AAR_FRA`. Her er de tilsvarende tal i barometerets data for arbejdssteder med mindst `r MIN_ANSATTE` ansatte i `r AAR_FRA`, som stadig fandtes i `r AAR_TIL`.
+
+Blandt arbejdssteder med under 20 % kvinder i `r AAR_FRA` hævede `r andel_tekst("kvinder", "lav")` af dem kvindeandelen med mindst `r FORANDRING_GRAENSE_PP` procentpoint frem til `r AAR_TIL`. Blandt dem med over 80 % kvinder sænkede `r andel_tekst("kvinder", "hoej", "andel_faldet")` af dem kvindeandelen med mindst `r FORANDRING_GRAENSE_PP` procentpoint. Blandt arbejdssteder med under 5 % seniorer hævede `r andel_tekst("seniorer", "lav")` af dem seniorandelen med mindst `r FORANDRING_GRAENSE_PP` procentpoint, og blandt dem med under 1 % indvandrere og efterkommere gjaldt det samme for `r andel_tekst("indvandrere", "lav")` af dem.
+
+```{r}
+responsiv_figur(
+  \(smal) figur_forandring_grupper(grupper, etiket_bredde = if (smal) 22 else 40),
+  titel = paste0("Ændringen i andelen fra ", AAR_FRA, " til ", AAR_TIL, " efter udgangspunkt i ", AAR_FRA),
+  alt = alt_forandring_grupper(grupper, paste(tre_paneler, "der for hvert udgangspunkt i", AAR_FRA, "viser fordelingen af ændringen frem til", AAR_TIL, "som bånd for de midterste 80 % og den midterste halvdel af arbejdsstederne og en streg for medianen.")),
+  bred = c(8, 5.6), smal = c(3.8, 7.2)
+)
+```
+
+```{r}
+grupper |>
+  transmute(
+    Dimension = navn, Udgangspunkt = gruppe,
+    `Arbejdssteder (ca.)` = antal_dk(n_arbejdssteder),
+    Median = pp_dk(p50),
+    !!paste("Steg mindst", FORANDRING_GRAENSE_PP, "procentpoint") := coalesce(pct_dk(andel_steget), "–"),
+    !!paste("Faldt mindst", FORANDRING_GRAENSE_PP, "procentpoint") := coalesce(pct_dk(andel_faldet), "–")
+  ) |>
+  tal_som_tabel()
+```
+
+Under fanen *Jeres udvikling* i [barometeret](barometer.qmd) kan en arbejdsplads sammenligne sin egen udvikling med sammenlignelige arbejdspladser, brancher og regioner.

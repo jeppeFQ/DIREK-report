@@ -1,0 +1,118 @@
+---
+title: "Kapitel 3: De store arbejdspladser i Danmark"
+---
+
+```{r}
+#| include: false
+source("R/side_opsaetning.R")
+```
+
+I dette kapitel giver vi en beskrivelse af de store danske arbejdspladser. Mere specifikt beskriver vi, hvordan de 7.225 større arbejdspladser, der indgår i vores analyse, adskiller fra arbejdspladser med mindre end 50 medarbejdere. Kapitlet beskriver forskellige på tværs af branche, størrelse og geografisk placering.
+
+<!-- TODO: Sproglig rettelse? "adskiller fra" (adskiller sig fra) og "Kapitlet beskriver forskellige" (forskelle). -->
+
+Med anvendelse af branchekategorier (DB07[^5]; 36 kategorier) er den markant største branche[^6] blandt de små arbejdspladser handel, efterfulgt af bygge og anlæg i både 2012 og 2022. De dominerende brancher blandt de 7.225 arbejdspladser i analysen er i 2012 og 2022 undervisning (n=1.436 og n=1.437), sociale institutioner (n=1.076 og n=1.073), handel (n=914 og n=930) og offentlig administration, forsvar og politi (n=459 og n=423), se figur 3.1. Disse fire brancher tegner sig tilsammen for ca. 54% af alle store arbejdspladser i begge år og afspejler den offentlige sektors fremtrædende rolle blandt større arbejdssteder i Danmark.
+
+<!-- TODO web: "se figur 3.1" – figuren står lige under. -->
+
+```{r}
+rapportfigur(
+  titel = "Figur 3.1: Antal store arbejdssteder efter branche, 2012 og 2022",
+  filer = c("figurer/figur-3-1.svg"),
+  alt = c("Vandret søjlediagram med antal store arbejdssteder i hver af de 36 brancher i 2012 og 2022. Undervisning, sociale institutioner og handel har flest, efterfulgt af offentlig administration, forsvar og politi. Fordelingen er næsten den samme i de to år.")
+)
+```
+
+Der er et vidt spænd i størrelsen af disse 7.225 større arbejdspladser som illustreret i figur 3.2. Den største havde over 9.000 ansatte i 2012 og den største over 11.000 ansatte i 2022. I 2012 havde 103 arbejdssteder over 1.000 ansatte, et tal der i 2022 var steget til 113. I den anden ende havde 4.286 arbejdssteder—langt hovedparten—mellem 50 og 99 ansatte i 2012. I 2022 var 1.214 af de oprindeligt store arbejdspladser i analysen faldet til under 50 ansatte, mens antallet af arbejdspladser i de øvrige størrelseskategorier generelt var steget. Blandt alle arbejdsstederne i vores analyse havde det gennemsnitlige arbejdssted 5,5% ansættelser klassificeret som bijobs i både 2012 og 2022. Andelen af bijobs er relativt stabil på tværs af størrelseskategorier, om end de allerstørste arbejdspladser (500+ ansatte) har en lidt lavere andel bijobs på ca. 4%, hvilket kan afspejle, at større organisationer i højere grad tilbyder fuldtidsstillinger.
+
+<!-- TODO web: "illustreret i figur 3.2" – figuren står lige under. -->
+
+```{r}
+rapportfigur(
+  titel = "Figur 3.2: Fordeling af store arbejdssteder efter størrelseskategori, 2012 og 2022",
+  filer = c("figurer/figur-3-2.svg"),
+  alt = c("Søjlediagram med antal arbejdssteder i seks størrelseskategorier i 2012 og 2022. I 2012 havde 4.286 mellem 50 og 99 ansatte, 2.188 mellem 100 og 249, 494 mellem 250 og 499, 154 mellem 500 og 999 og 103 mindst 1.000. I 2022 var tallene 2.846, 2.304, 547, 201 og 113, og 1.214 havde under 50 ansatte.")
+)
+```
+
+Betragtet over et samlet niveau er arbejdspladserne i analysen vokset i størrelse fra i gennemsnit 153 novemberansættelser i 2012 (median = 86) til 162 i 2022 (median = 90), svarende til en gennemsnitlig nettotilvækst på 7,18 ansættelser (median = −1).[^7]
+
+Vi ser også en geografisk koncentration af disse store arbejdspladser. Fordelingen i 2012 og 2022 ser substantielt identisk ud med flest arbejdsstederne lokaliseret i Københavns Kommune, Aarhus Kommune, Aalborg og Odense Kommune, se tabel 3.1. På regionsniveau er der mere spredning med 30% i Region Hovedstaden, 23% i Region Midtjylland, 22% i Region Syddanmark, 14% i Region Sjælland og 11% i Region Nordjylland, se figur 3.3. Denne fordeling er identisk i begge år, hvilket afspejler, at de store arbejdspladser i vid udstrækning er bundet til den eksisterende bystruktur og infrastruktur. Den geografiske koncentration er dog værd at bemærke i relation til analysens senere resultater. Arbejdspladser i hovedstadsområdet opererer i et markant anderledes rekrutteringsopland end arbejdspladser i Nordjylland eller på Sjælland, hvilket kan have betydning for deres muligheder for at tiltrække en mangfoldig medarbejderstab.
+
+<!-- TODO web: "se tabel 3.1" og "se figur 3.3" – begge står lige under. -->
+
+```{r}
+rapporttabel(
+  "rapporten/tabeller/tabel-3-1.csv",
+  titel = "Tabel 3.1: De 10 kommuner med flest store arbejdssteder (andel af alle store arbejdssteder)",
+  klasse = "tabel-smal"
+)
+```
+
+Kilde: Danmarks Statistik, egne beregninger.
+
+```{r}
+rapportfigur(
+  titel = "Figur 3.3: Regional fordeling af store arbejdssteder, 2012 og 2022",
+  filer = c("figurer/figur-3-3.svg"),
+  alt = c("To kort over Danmark for 2012 og 2022, hvor regionerne er farvet efter deres andel af de store arbejdssteder. I begge år ligger 30 % i Region Hovedstaden, 23 % i Region Midtjylland, 22 % i Region Syddanmark, 14 % i Region Sjælland og 11 % i Region Nordjylland.")
+)
+```
+
+Tabel 3.2 opsummerer den deskriptive statistik for medarbejdersammensætningen på de 7.225 arbejdspladser i 2012 og 2022 samt ændringerne over perioden. Tallene tegner et billede af tre dimensioner med vidt forskellige udviklingsmønstre.
+
+<!-- TODO web: "Tabel 3.2 opsummerer" – tabellen står lige under. -->
+
+::: {.tabel-ramme .tabel-beskrivende}
++---------------------------------+--------------------------------------------------------+---------------------------------------------------------+
+|                                 | **2012**                                               | **2022**                                                |
++---------------------------------+--------------+-------------+-------------+-------------+--------------+-------------+-------------+--------------+
+|                                 | **Gnm.snit** | **Median**  | **SD**      | **Min–max** | **Gnm.snit** | **Median**  | **SD**      | **Min–max**  |
++=================================+==============+=============+=============+=============+==============+=============+=============+==============+
+| ***Panel A: Niveau (andele i procent)***                                                                                                           |
++---------------------------------+--------------+-------------+-------------+-------------+--------------+-------------+-------------+--------------+
+| Andel kvinder (%)               | 51           | 53          | 26          | 0–100       | 51           | 54          | 26          | 0–100        |
++---------------------------------+--------------+-------------+-------------+-------------+--------------+-------------+-------------+--------------+
+| Andel indvandrere/efterk. (%)   | 8            | 5           | 10          | 0–100       | 13           | 8           | 14          | 0–100        |
++---------------------------------+--------------+-------------+-------------+-------------+--------------+-------------+-------------+--------------+
+| Andel seniorer 55+ (%)          | 20           | 20          | 11          | 0–82        | 28           | 26          | 13          | 0–100        |
++---------------------------------+--------------+-------------+-------------+-------------+--------------+-------------+-------------+--------------+
+| Andel indv. kvinder (%)         | 4            | 2           | 6           | 0–75        | 7            | 4           | 9           | 0–100        |
++---------------------------------+--------------+-------------+-------------+-------------+--------------+-------------+-------------+--------------+
+| Andel senior indv. kv. (%)      | \<1          | \<1         | \<1         | 0–19        | 1            | \<1         | 2           | 0–28         |
++---------------------------------+--------------+-------------+-------------+-------------+--------------+-------------+-------------+--------------+
+| Novemberansættelser             | 153          | 86          | 305         | 50–9.160    | 162          | 90          | 365         | 5–11.364     |
++---------------------------------+--------------+-------------+-------------+-------------+--------------+-------------+-------------+--------------+
+| Novemberbijob                   | 9            | 3           | 22          | 0–622       | 9            | 3           | 29          | 0–915        |
++---------------------------------+--------------+-------------+-------------+-------------+--------------+-------------+-------------+--------------+
+| ***Panel B: Forandring 2012–2022 (procentpoint)***                                                                                                 |
++---------------------------------+--------------+-------------+-------------+-------------+--------------+-------------+-------------+--------------+
+| Δ Andel kvinder (pp)            | –            | –           | –           | –           | 0,37         | 0,26        | 8,77        | −79,57–66,67 |
++---------------------------------+--------------+-------------+-------------+-------------+--------------+-------------+-------------+--------------+
+| Δ Andel indvandrere/efterk (pp) | –            | –           | –           | –           | 4,80         | 3,02        | 8,35        | −57,48–85,95 |
++---------------------------------+--------------+-------------+-------------+-------------+--------------+-------------+-------------+--------------+
+| Δ Andel seniorer (pp)           | –            | –           | –           | –           | 6,95         | 6,25        | 11,00       | −72,31–84,93 |
++---------------------------------+--------------+-------------+-------------+-------------+--------------+-------------+-------------+--------------+
+| Δ Novemberansættelser           | –            | –           | –           | –           | 7,18         | −1          | 176,90      | −4.933–7.901 |
++---------------------------------+--------------+-------------+-------------+-------------+--------------+-------------+-------------+--------------+
+
+: Tabel 3.2: Deskriptiv statistik for medarbejdersammensætning på de 7.225 store arbejdspladser, 2012 og 2022
+:::
+
+Ser vi på sammensætningsforandringer, er den gennemsnitlige ændring i andelen af kvindelige ansatte beskedne 0,37 procentpoint (median = 0,26 pp). Kønssammensætningen er med andre ord bemærkelsesværdigt stabil på tværs af arbejdspladserne som helhed. Den minimale gennemsnitlige bevægelse dækker dog over betragtelig variation på arbejdspladsniveau. Spændet i ændringen går fra −79,57 pp til +66,67 pp med en standardafvigelse på 8,77 pp, hvilket viser, at flere individuelle arbejdspladser har oplevet betydelige forskydninger i kønsbalancen, selv om de i gennemsnitet udligner hinanden. Det er desuden værd at bemærke, at andelen af kvinder med indvandrerbaggrund er steget fra 4% (median = 2%) til 7% (median = 4%).
+
+Andelen af ansatte med indvandrerbaggrund på større arbejdspladser er steget markant med gennemsnitligt 4,80 procentpoint (median = 3,02 pp), fra 8% (median = 5%) i 2012 til 13% (median = 8%) i 2022. Denne stigning er konsistent og relativt bredt funderet på tværs af arbejdspladser, om end medianen igen afslører en vis højreskævhed i fordelingen—nogle arbejdspladser har oplevet en langt kraftigere stigning end andre.
+
+Andelen af seniorer (55+ år) er steget med gennemsnitligt 6,95 procentpoint (median = 6,25 pp), fra 20% (median = 20%) i 2012 til 28% (median = 26%) i 2022. Stigningen i seniorandelen er dermed den mest markante af de tre dimensioner og er samtidig den mest jævnt fordelte på tværs af arbejdspladser. Denne udvikling afspejler dels den demografiske aldring af arbejdsstyrken og dels en generel tendens til, at flere ældre forbliver i beskæftigelse længere. Det er dog værd at bemærke, at variationen fortsat er betydelig med en standardafvigelse på 11,00 pp og et spænd fra −72,31 pp til +84,93 pp, hvilket indikerer, at nogle arbejdspladser har formået at fastholde en yngre profil, mens andre er aldret markant hurtigere end gennemsnittet.
+
+Samlet set tegner de tre dimensioner således et billede af et arbejdsmarked, hvor kønssammensætningen på de store arbejdspladser er forblevet næsten uforandret, mens der er sket væsentlige forskydninger i andelen af seniorer og indvandrere/efterkommere. Disse overordnede tendenser dækker imidlertid over stor variation på arbejdspladsniveau. En variation, som er central for rapportens videre analyser.
+
+[^5]: [Beskriv DB07]{.mark}.
+
+<!-- TODO: Fodnote 5 er en pladsholder ("Beskriv DB07"). -->
+
+[^6]: Af vores 7225 arbejdspladser, skifter 780 branche mellem 2012 og 2022. (e.g., forskellig branche kode i t~0~ sammenlignet med koden i t~1~). Mange af disse er skift i tredje eller fjerde decimal i DB07 klassifikationen. \[[argument: dvs ingen substantiel betydning…\]]{.mark}
+
+<!-- TODO: Fodnote 6 slutter med en gulmarkeret intern note og bruger "e.g." og "7225" (uden tusindtalspunktum). -->
+
+[^7]: Den store forskel mellem gennemsnit og median indikerer, at væksten er skævt fordelt. Medianen på −1 viser, at over halvdelen af arbejdspladserne faktisk oplevede en lille tilbagegang eller status quo, mens et mindre antal store arbejdspladser trækker gennemsnittet op. Med en standardafvigelse på 176,90 og et spænd fra −4.933 til +7.901 i nettoændringen er der tale om en ganske heterogen udvikling, hvor enkelte arbejdspladser har gennemgået dramatiske ændringer i størrelse.

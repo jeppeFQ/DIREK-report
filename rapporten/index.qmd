@@ -1,0 +1,33 @@
+---
+title: "{{< var rapport.titel >}}"
+subtitle: "{{< var rapport.undertitel >}}"
+pagetitle: "Rapporten"
+toc: false
+---
+
+```{r}
+#| include: false
+source("R/side_opsaetning.R")
+```
+
+{{< var rapport.forfattere >}}, {{< var rapport.aar >}}
+
+<!-- TODO: Teksten på denne side er ny tekst skrevet af Claude (bortset fra titel, undertitel og kapiteltitler). Gennemse. -->
+
+## Indhold
+
+```{r}
+kapitelliste(sti = "")
+```
+
+## Om rapporten på nettet
+
+TODO?
+
+<!-- TODO: Link til rapporten som PDF, når den er udgivet. -->
+
+## Sådan citerer du rapporten
+
+```{r}
+citation_boks()
+```

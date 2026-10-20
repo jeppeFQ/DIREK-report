@@ -1,0 +1,127 @@
+# Bygger siden og publicerer den på GitHub Pages ved hvert push til main.
+#
+# Første gang: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+#
+# Jobbet "byg" afprøver R-funktionerne, bygger siden (inkl. barometer-appen med
+# shinylive) og gemmer den. "publicer" lægger den ud. "browsertest" åbner den
+# byggede app i en browser (webR) og kontrollerer, at den viser de samme tal som
+# funktionerne i R; det kører ved siden af publiceringen og forsinker den ikke.
+
+name: Byg og publicér
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  LANG: C.UTF-8
+  LC_ALL: C.UTF-8
+
+jobs:
+  byg:
+    runs-on: ubuntu-latest
+    env:
+      # Stop bygningen, hvis barometer-appen ikke kan eksporteres.
+      BAROMETER_KRAEV_APP: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Systembiblioteker til ragg og systemfonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libfontconfig1-dev libfreetype-dev libharfbuzz-dev \
+            libfribidi-dev libpng-dev libtiff-dev libjpeg-dev libwebp-dev libcurl4-openssl-dev
+
+      # Med renv.lock bruges de låste versioner; ellers pakkerne i DESCRIPTION.
+      - uses: r-lib/actions/setup-renv@v2
+        if: hashFiles('renv.lock') != ''
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        if: hashFiles('renv.lock') == ''
+        with:
+          cache-version: 1
+
+      - name: Afprøv R-funktionerne
+        run: Rscript -e 'testthat::test_dir("tests/testthat", stop_on_failure = TRUE)'
+
+      - name: Byg siden
+        run: quarto render
+
+      - name: Forventede tal til browsertesten
+        run: Rscript tests/browser/forventet.R > forventet.json
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: forventet
+          path: forventet.json
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  publicer:
+    needs: byg
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicering.outputs.page_url }}
+    steps:
+      - id: publicering
+        uses: actions/deploy-pages@v5
+
+  browsertest:
+    needs: byg
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: github-pages
+          path: artefakt
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: forventet
+
+      - name: Pak siden ud
+        run: mkdir -p _site && tar -xf artefakt/artifact.tar -C _site
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Installér Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Afprøv barometeret i browseren
+        run: |
+          python -m http.server --directory _site 8000 > /dev/null 2>&1 &
+          sleep 2
+          python tests/browser/test_barometer.py http://127.0.0.1:8000/barometer-app/ \
+            --forventet forventet.json --timeout 420 --skaermbillede barometer.png
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: skaermbillede-af-barometeret
+          path: barometer.png
+          if-no-files-found: ignore

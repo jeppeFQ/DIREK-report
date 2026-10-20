@@ -1,0 +1,49 @@
+---
+title: "Om"
+subtitle: "Om Diversitetsbarometeret, rapporten bag og forfatterne."
+---
+
+<!-- TODO: .... -->
+
+```{r}
+#| include: false
+source("R/side_opsaetning.R")
+```
+
+## Diversitetsbarometeret
+
+Diversitetsbarometeret samler to ting: rapporten *{{< var rapport.titel >}}* i en webudgave og et barometer, hvor en arbejdsplads kan sammenligne sin andel af kvinder, seniorer og ansatte med indvandrerbaggrund med lignende arbejdssteder.
+
+Rapporten beskriver stabilitet og forandring på de større danske arbejdspladser fra 2012 til 2022. Barometeret bygger videre på rapportens afgrænsninger og grænser og bruger aggregerede tal fra Danmarks Statistik. Se [Data og metode](data-og-metode.qmd) for, hvordan tallene er lavet.
+
+## Forfattere
+
+{{< var rapport.forfattere >}}.
+
+<!-- TODO: stillinger og institution, evt. med links. Institutionens navn og logo er ikke lagt ind. -->
+
+## Sådan citerer du rapporten {#citer}
+
+```{r}
+citation_boks()
+```
+
+Anvendes tal fra barometeret, så henvis til rapporten og skriv, at tallene er Diversitetsbarometerets aggregerede tal fra Danmarks Statistik.
+
+## Kontakt
+
+{{< var kontakt.navn >}}, {{< var kontakt.email >}}
+
+## Data
+
+Barometerets tal er beregnet af forfatterne ud fra Danmarks Statistiks registre.
+
+<!-- TODO: tilføj evt. projektnummer hos Forskningsservice og finansiering. -->
+
+## Licens
+
+<!-- TODO: skriv den her og i README.md. -->
+
+Licensen er ikke fastlagt endnu.
+
+<!-- TODO: Link til kildekoden på GitHub (site.kildekode i _variables.yml). -->

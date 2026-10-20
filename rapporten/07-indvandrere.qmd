@@ -1,0 +1,156 @@
+---
+title: "Kapitel 7: Stabilitet og forandring på arbejdspladser med få indvandrere og efterkommere"
+---
+
+```{r}
+#| include: false
+source("R/side_opsaetning.R")
+```
+
+I dette kapitel beskriver vi fordelingen af indvandrere og efterkommere på de større danske arbejdspladser. Vi starter med en generel beskrivelse af, hvordan medarbejdere med indvandrerbaggrund er fordelt på arbejdspladserne, hvorefter vi afgrænser de arbejdspladser, der i 2012 havde under én procent ansatte med indvandrerbaggrund (dem vi betegner som de indfødt-dominerede arbejdspladser). I det første afsnit beskriver vi denne fordeling samt arbejdspladsernes branchemæssige og geografiske profil. I det andet afsnit beskriver vi forandringen i indvandrerandelen fra 2012 til 2022, og vi er i særdeleshed interesseret i de arbejdspladser, der gik fra næsten ingen medarbejdere med indvandrerbaggrund til en betydeligt højere andel. I det tredje afsnit beskriver vi resultaterne fra en statistisk model, der belyser, hvilke forhold der hænger sammen med stigningen i indvandrerandelen på disse arbejdspladser.
+
+## Fordelingen af indvandrere og efterkommere 
+
+Vi fokuserer i særdeleshed på de arbejdspladser, hvor indvandrere og efterkommere (1. og 2. generation) udgør en markant minoritet; her defineret som en andel under 1%.
+
+Det overordnede billede viser en klar bevægelse mod højere indvandrerrepræsentation. I 2012 var der 679 arbejdspladser med en indvandrerandel under 1%, mod 469 i 2022,[^10] se figure 7.1. Bevægelsen er dermed tydelig og afspejler den generelle stigning i indvandrerandelen på det danske arbejdsmarked, som dokumenteret i [kapitel 3](03-store-arbejdspladser.qmd).
+
+<!-- TODO: "se figure 7.1" (engelsk stavemåde). TODO web: figuren står lige under. Kapitelhenvisningen er gjort til et link. -->
+
+```{r}
+rapportfigur(
+  titel = "Figur 7.1: Fordeling af indvandrerandelen på store arbejdspladser, 2012 (top) og 2022 (bund)",
+  filer = c("figurer/figur-7-1-a.svg", "figurer/figur-7-1-b.svg"),
+  alt = c("Histogram for 2012 over andelen af ansatte med indvandrerbaggrund på de store arbejdspladser. En stiplet lodret linje markerer 1 %. De fleste arbejdspladser har en lav andel, og fordelingen har en lang hale mod højere andele.", "Histogram for 2022 over samme fordeling. Fordelingen er rykket mod højre, og færre arbejdspladser ligger under 1 %.")
+)
+```
+
+Geografisk er de 679 arbejdssteder med lav indvandrerrepræsentation i 2012 fordelt med en markant koncentration uden for hovedstadsområdet. Region Midtjylland (215) og Region Syddanmark (168) er de mest repræsenterede, efterfulgt af Region Nordjylland (116), Region Sjælland (101) og Region Hovedstaden (79). Region Hovedstaden rummer altså kun 12% af disse arbejdspladser, se figur 7.2. Den geografiske profil er dermed nærmest et spejlbillede af senioranalysen, hvor arbejdspladser med lav seniorrepræsentation var stærkt koncentreret i hovedstaden (se [kapitel 6](06-seniorer.qmd)). Den lave indvandrerrepræsentation er i stedet et fænomen, der primært kendetegner arbejdspladser i de jyske regioner og på Sjælland. Dette hænger formentlig sammen med, at indvandrere og efterkommere er geografisk koncentreret i og omkring de største byer, hvilket gør det vanskeligere for arbejdspladser i mere perifere områder at rekruttere fra denne gruppe.
+
+<!-- TODO web: "se figur 7.2" – figuren står lige under. Kapitelhenvisningen er gjort til et link. -->
+
+```{r}
+rapportfigur(
+  titel = "Figur 7.2: Regional fordeling af arbejdspladser med lav indvandrerrepræsentation (<1%)",
+  filer = c("figurer/figur-7-2.svg"),
+  alt = c("To kort over regionerne. Kort A viser de 679 arbejdspladser med under 1 % indvandrere og efterkommere i 2012: 215 i Region Midtjylland, 168 i Region Syddanmark, 116 i Region Nordjylland, 101 i Region Sjælland og 79 i Region Hovedstaden. Kort B viser de 521, der hævede andelen til over 1 %.")
+)
+```
+
+Branchefordelingen viser en bred spredning over mange sektorer. Undervisning tegner sig for den største enkeltkategori med 120 arbejdspladser, efterfulgt af handel (94), bygge og anlæg (67), offentlig administration, forsvar og politi (60), finansiering og forsikring (47), transport (41), sociale institutioner (40), rådgivning (30), sundhedsvæsen (22), føde-, drikke- og tobaksvareindustri (19), rejsebureauer, rengøring og anden operationel service (17), maskinindustri (16), plast-, glas- og betonindustri (14), andre serviceydelser (14) og reklame og øvrig erhvervsservice (12). De resterende brancher havde færre end ti arbejdspladser, se figur 7.3. At undervisning og offentlig administration er så fremtrædende, er bemærkelsesværdigt idet det er sektorer med stor offentlig bevågenhed omkring mangfoldighed, men som altså i 2012 rummede et betydeligt antal arbejdspladser med næsten ingen ansatte med indvandrerbaggrund.
+
+<!-- TODO web: "se figur 7.3" – figuren står lige under. -->
+
+```{r}
+rapportfigur(
+  titel = "Figur 7.3: Branchefordeling af arbejdspladser med lav indvandrerrepræsentation, 2012",
+  filer = c("figurer/figur-7-3.svg"),
+  alt = c("Vandret søjlediagram over arbejdspladser med lav indvandrerrepræsentation i 2012 fordelt på brancher. Undervisning har flest (120), efterfulgt af handel (94), bygge og anlæg (67) og offentlig administration, forsvar og politi (60).")
+)
+```
+
+## Forandringen i andelen af indvandrere på arbejdspladser med meget få indvandrere 
+
+Af de 679 arbejdspladser med en indvandrerandel under 1% i 2012 øgede 521 deres andel til over 1% i løbet af perioden, se figur 7.5. Yderligere 142 øgede deres indvandrerandel, men forblev under grænsen. Kun 16 arbejdssteder fik en endnu lavere indvandrerandel. Det tyder på, at den stigende tilgængelighed af arbejdskraft med indvandrerbaggrund har haft en næsten universel effekt på de arbejdspladser, der i udgangspunktet havde den laveste repræsentation.
+
+<!-- TODO: Figurnummereringen springer fra 7.3 til 7.5 (der er ingen figur 7.4). TODO web: "se figur 7.5" – figuren står lige under. -->
+
+<!-- TODO: VIGTIGT: Søjlerne i figur 7.5 er identiske med søjlerne i figur 6.4 (seniorandelen); kun aksetitlen er forskellig. Tjek, om figuren er lavet med de rigtige data. -->
+
+```{r}
+rapportfigur(
+  titel = "Figur 7.5: Forandring i indvandrerandelen på arbejdspladser med lav repræsentation, 2012–2022",
+  filer = c("figurer/figur-7-5.svg"),
+  alt = c("Histogram over forandringen i andelen af ansatte med indvandrerbaggrund fra 2012 til 2022 for arbejdspladser med lav repræsentation, fra omkring −0,05 til 0,2. De fleste arbejdspladser fik en lidt højere andel.")
+)
+```
+
+På tværs af alle 679 arbejdssteder med lav indvandrerrepræsentation i 2012 var den gennemsnitlige ændring i indvandrerandelen +4 procentpoint (fra 0,1% til 4%). Den gennemsnitlige ændring i antallet af ansatte med indvandrerbaggrund var +4, og den gennemsnitlige ændring i arbejdspladsstørrelsen var +9 (fra 87 til 96 ansatte). Disse arbejdspladser er altså generelt vokset, og væksten overstiger tilgangen af indvandrere, hvilket indikerer, at de også har rekrutteret medarbejdere med dansk herkomst.
+
+Ser vi på de arbejdssteder, der har hævet deres indvandrerandel med mindst 10 procentpoint, identificerer vi 70 sådanne arbejdspladser. Den gennemsnitlige ændring i indvandrerandelen for denne gruppe var +16 procentpoint, fra 0,1% til 16%. Den gennemsnitlige ændring i antallet af ansatte med indvandrerbaggrund var +14, og den gennemsnitlige ændring i arbejdspladsstørrelsen var +6 (fra 72 til 78 ansatte).
+
+Mønsteret i denne gruppe adskiller sig fra den bredere gruppe af “gode eksempler”. Arbejdspladserne er vokset mindre (+6 ansatte), dog er antallet af indvandrere er steget med 14. Det indikerer, gennemsnitligt, at ca. 8 medarbejdere med dansk herkomst er erstattet af medarbejdere med indvandrerbaggrund. For disse arbejdspladser er den markante stigning i indvandrerandelen altså ikke primært et produkt af vækst, men snarere en udskiftning i medarbejderstaben. Det er også bemærkelsesværdigt, at disse arbejdspladser i udgangspunktet var mindre end gennemsnittet for gruppen med lav indvandrerrepræsentation (72 mod 87 ansatte).
+
+Geografisk er de 70 arbejdspladser fordelt med Region Syddanmark (26) som den mest repræsenterede, efterfulgt af Region Midtjylland (18), Region Hovedstaden (12), Region Sjælland (10) og Region Nordjylland (4), se figur 7.6. Det er bemærkelsesværdigt, at Region Syddanmark her er klart overrepræsenteret (37% af denne gruppe mod 25% af udgangspopulationen), mens Region Nordjylland er næsten fraværende (6% mod 17%). Region Hovedstaden er proportionelt mere repræsenteret i denne ekstreme gruppe (17%) end i udgangspopulationen (12%), hvilket kan afspejle hovedstadens bredere adgang til arbejdskraft med indvandrerbaggrund. At Region Syddanmark dominerer kan hænge sammen med specifikke lokale arbejdsmarkedsforhold, herunder tilstedeværelsen af virksomheder og brancher med aktivt rekrutteringsfokus på udenlandsk arbejdskraft.
+
+<!-- TODO web: "se figur 7.6" – figuren står lige under. -->
+
+```{r}
+rapportfigur(
+  titel = "Figur 7.6: Regional fordeling af arbejdspladser der hævede indvandrerandelen med ≥10 pp",
+  filer = c("figurer/figur-7-6.svg"),
+  alt = c("To kort over regionerne. Kort A viser de 679 arbejdspladser med under 1 % indvandrere og efterkommere i 2012. Kort B viser de 70, der hævede andelen med mindst 10 procentpoint: 26 i Region Syddanmark, 18 i Region Midtjylland, 12 i Region Hovedstaden, 10 i Region Sjælland og 4 i Region Nordjylland.")
+)
+```
+
+Branchefordelingen er for denne gruppe væsentligt anderledes end for de øvrige grupper. Ingen enkelt branche dominerer: plast-, glas- og betonindustri (9), handel (9), transport (8) og undervisning (8) er de største kategorier, efterfulgt af sociale institutioner (7), bygge og anlæg (5) og andre serviceydelser (5). Alle øvrige brancher havde færre end fem arbejdspladser, se figur 7.7. Den jævne fordeling er i sig selv et fund, idet de mest markante forskydninger i indvandrerandelen finder sted spredt over mange brancher, uden at nogen enkelt sektor driver udviklingen. At plast-, glas- og betonindustri er repræsenteret med 9 arbejdspladser i en gruppe på kun 70 er dog bemærkelsesværdigt og kan afspejle, at denne industribranche i stigende grad har rekrutteret udenlandsk arbejdskraft, herunder fra Østeuropa.
+
+<!-- TODO web: "se figur 7.7" – figuren står lige under. -->
+
+```{r}
+rapportfigur(
+  titel = "Figur 7.7: Branchefordeling af arbejdspladser der hævede indvandrerandelen med ≥10 pp",
+  filer = c("figurer/figur-7-7.svg"),
+  alt = c("Vandret søjlediagram over de 70 arbejdspladser, der hævede andelen med mindst 10 procentpoint, fordelt på brancher: plast-, glas- og betonindustri (9), handel (9), transport (8), undervisning (8), sociale institutioner (7), bygge og anlæg (5) og andre serviceydelser (5).")
+)
+```
+
+## Estimering af indvandrerandelen på større arbejdspladser
+
+For herkomstdimensionen estimerer vi hybridmodellen med andelen af indvandrere og efterkommere som afhængig variabel. Som ved aldersdimensionen er der en klar positiv tidstendens (0,539 procentpoint om året), og som ved kønsdimensionen er den i totalen primært en forskel mellem arbejdspladser (ICC 0,7). Men herkomsten skiller sig ud på ét afgørende punkt, hvor forskellen på within og between er central. Størrelse within er positiv (1,392 procentpoint), hvilket betyder, at vækst i sig selv trækker mod flere indvandrere. I modsætning til både køn og alder, hvor within-effekten af størrelse var nul eller negativ. Herkomst er dermed den eneste dimension, hvor det at vokse *i sig selv* gør arbejdspladsen mere divers. Offentlige arbejdspladser har en lavere indvandrerandel end private (sektor −2,244 procentpoint), igen det modsatte mønster af de to andre dimensioner.
+
+Ancienniteten fungerer som en kanal for udskiftning. Effekten er negativ både mellem arbejdspladser (between −0,231 procentpoint) og inden for dem (within −0,282 procentpoint). Faldende anciennitet, det vil sige høj udskiftning, fører altså til flere indvandrere. Sammen med en positiv between-effekt af personaleomsætning (0,112 procentpoint) peger det på personaleomsætningen som den centrale kanal til indvandrerrekruttering. Det er gennem udskiftning af staben, at nye medarbejdere med indvandrerbaggrund kommer ind. Krydsdimensionerne viser et svagt trade-off mod køn (Δ kvindeandel within −0,023 procentpoint), mens between-effekten af kvindeandelen er positiv (0,034 procentpoint). Seniorandelen trækker primært mellem arbejdspladser, idet arbejdspladser med mange seniorer har færre indvandrere (between −0,122 procentpoint).
+
+Model 5 viser, at den krydsede rekruttering kun bidrager begrænset for herkomstdimensionen. Tilgang af kvindelige seniorer hænger svagt negativt sammen med indvandrerandelen (within −0,065 procentpoint). Da tilgangsvariablene er indbyrdes korrelerede (jf. [kapitel 2](02-metode.qmd)), bør de enkelte koefficienter ikke aflæses isoleret; det samlede billede er, at sammensætningen af tilgangen kun forklarer lidt ud over det generelle niveau. Det understreges af between-effekterne, der viser, at arbejdspladser, hvis tilgang generelt indeholder mange indvandrere, ikke nødvendigvis selv har en høj indvandrerandel (endnu). Det er et udtryk for, at rekrutteringssammensætningen og det samlede niveau ikke følges præcist ad. Sektorinteraktionen i Model 6 er signifikant (sektor × Δ kvindeandel = −0,060 procentpoint), hvilket betyder, at trade-off’en mellem herkomst og køn er stærkere i den offentlige sektor. Det er konsistent med mønstret for de øvrige dimensioner, hvor netop den offentlige sektor er det sted, hvor dimensionerne interagerer kraftigst. Model 7 viser desuden en svag, men signifikant sektorforskel for samspillet med alder (sektor × Δ seniorandel = 0,034 procentpoint).
+
+<!-- TODO: I tabel 7.1 står "Seniorrandel (between)" (stavefejl), og i tabel 7.2 også. Tabellerne bruger decimalpunktum, teksten decimalkomma. -->
+
+```{r}
+regressionstabel(
+  "rapporten/tabeller/tabel-7-1.csv",
+  titel = "Tabel 7.1: Hybridmodel for indvandrerandelen på alle store arbejdspladser, 2012–2022"
+)
+```
+
+*Note: Afhængig variabel er andel indvandrere/efterkommere (1. og 2. generation, procentpoint, 0–100). Koefficienter med standardfejl i parentes. Tidsvarierende variable er dekomponeret i en between-komponent (arbejdspladsens gennemsnit over perioden) og en within-komponent (de årlige afvigelser fra gennemsnittet). Model 1–7 inkluderer faste effekter for branche, region og kommunetype.*
+
+\* p \< 0,05 \*\* p \< 0,01 \*\*\* p \< 0,001. Kilde: Danmarks Statistik, egne beregninger.
+
+### Estimering af indvandere på indfødt-dominerede arbejdspladser (\<1 % indvandrere i 2012)
+
+<!-- TODO web: Overskriften og "Sammenfatning" har niveau 3 i Word, mens kapitlets øvrige afsnit har niveau 2. Overvej niveau 2. -->
+
+<!-- TODO: Stavefejl i overskriften: "indvandere". -->
+
+Denne subgruppe omfatter de 679 arbejdspladser med en indvandrerandel under 1 procent i 2012. Det substantielt mest interessante fund er, hvor lidt der er signifikant ud over tid og anciennitet. Tidstendensen er stærk og lineær (0,446 procentpoint om året) og forbliver næsten uændret på tværs af alle modeller. Det er den mest stabile tidseffekt i hele analysen, og ingen af de tilføjede variable absorberer den. Det står i markant kontrast til seniormodellen, hvor ancienniteten absorberede tidstendensen, og til kønsmodellen, hvor der stort set ingen tidstendens var. Stigningen i indvandrerandelen på disse arbejdspladser er altså drevet af en udefrakommende tidstendens (formentlig den generelle stigning i arbejdsudbuddet af indvandrere og efterkommere) som ikke forklares af ændringer i størrelse, anciennitet, omsætning eller de øvrige dimensioner.
+
+Også her er random intercept-variationen nul, så ICC nærmer sig nul. Halvdelen og mere af variationen skyldes altså forandring inden for arbejdspladserne over tid, ikke stabile forskelle mellem dem, hvilket giver god mening, når de alle starter fra næsten nul og variationen primært handler om, hvor hurtigt de bevæger sig opad. Det er værd at bemærke den skarpe kontrast til den fulde population, hvor størrelse within var positiv. På de indfødt-dominerede arbejdspladser er størrelse within ikke signifikant, så det er ikke væksten, der driver indvandrerandelen opad, men den underliggende tidstendens. Den deskriptive analyse viste ganske vist, at de “gode eksempler” var vokset, men panelmodellen afslører, at det ikke er denne vækst, der driver indvandrerandelen.
+
+Ancienniteten within er den eneste forklarende within-variabel tæt på robust signifikans (−0,173 til −0,232 procentpoint), hvilket bekræfter, at personaleomsætningen er kanalen til indvandrerrekruttering, også inden for denne subgruppe. Within-effekten af personaleomsætning er ikke signifikant. Between-koefficienten er signifikant (0,106–0,121 procentpoint), men da der i denne gruppe stort set ingen stabile niveauforskelle er mellem arbejdspladserne, hviler between-leddet på begrænset variation, og vi tolker det ikke som et selvstændigt fund (jf. noten til tabel 7.2). Det, der med sikkerhed driver indvandrerandelen i denne gruppe, er tidstendensen og udskiftningen af personale, som within-effekten af faldende anciennitet afspejler. Hverken samspillet med køn eller med alder er signifikant i grundmodellen. Det trade-off mellem dimensionerne, der er tydeligt i den fulde population, eksisterer ikke på de indfødt-dominerede arbejdspladser, simpelthen fordi der med en indvandrerandel tæt på nul er for lidt variation i den afhængige variabel til, at krydseffekterne kan manifestere sig. Between-koefficienten for seniorandel er negativ (−0,039 til −0,040 procentpoint) og dermed på linje med fortegnet i den fulde population, men givet den begrænsede niveauvariation i denne subgruppe bør den ikke tillægges selvstændig vægt.
+
+Den krydsede rekruttering i Model 5 bekræfter dette billede med én undtagelse. Den eneste tilgangsvariabel tæt på signifikans er tilgangen af kvindelige seniorer, der hænger svagt negativt sammen med indvandrerandelen (−0,097 procentpoint), mens tilgangen af kvinder ikke er signifikant. Givet at tilgangsvariablene er indbyrdes korrelerede (jf. [kapitel 2](02-metode.qmd)), bør dette enkeltestimat ikke overtolkes; hovedindtrykket er, at rekrutteringssammensætningen spiller en beskeden rolle på disse arbejdspladser, hvor stigningen i indvandrerandelen i stedet drives af den underliggende tidstendens. Sektorinteraktionerne i Model 6 og 7 er begge insignifikante. I modsætning til den fulde population, hvor sektorinteraktionen for køn var signifikant, gør det altså ingen forskel på de indfødt-dominerede arbejdspladser, om de er offentlige eller private. Stigningen i indvandrerandelen er bredt funderet og uafhængig af, hvem der ellers rekrutteres.
+
+```{r}
+regressionstabel(
+  "rapporten/tabeller/tabel-7-2.csv",
+  titel = "Tabel 7.2: Hybridmodel for indvandrerandelen på indfødt-dominerede arbejdspladser, 2012–2022"
+)
+```
+
+*Note: Den forklarede variabel er andelen af medarbejdere med indvandrerbaggrund (1. og 2. generation), målt i procentpoint fra 0 til 100, beregnet for de 679 arbejdspladser, der i 2012 havde under 1 % ansatte med indvandrerbaggrund. Tal i parentes er standardfejl (et mål for, hvor sikkert det enkelte estimat er). Hver tidsvarierende variabel er delt i to: en between-del, der fanger de stabile forskelle mellem arbejdspladser, og en within-del, der fanger forandringen over tid inden for den samme arbejdsplads. Model 1–7 tager højde for faste forskelle mellem brancher, regioner og kommunetyper.*
+
+*Som i tabel 6.2 er de stabile niveauforskelle mellem arbejdspladserne så små, at de statistisk set ikke kan skelnes fra nul (arbejdspladsernes spredning, SD, står som 0,000). Det afspejler, at arbejdspladserne i denne gruppe alle starter fra et udgangspunkt tæt på nul og primært adskiller sig i, hvor hurtigt de bevæger sig opad, ikke i deres niveau. Modellen beskriver derfor i praksis næsten kun forandring over tid (within), mens tallene i between-kolonnerne bygger på meget lidt variation og bør læses med forsigtighed. Vi har kontrolleret, at within-resultaterne er stort set de samme i en enklere model uden dette led. ICC, som angiver, hvor stor en del af variationen der ligger mellem arbejdspladser frem for inden for dem over tid, er af samme grund nul. Det betyder, at variationen næsten udelukkende handler om forandring over tid.*
+
+*\* p \< 0,05 \*\* p \< 0,01 \*\*\* p \< 0,001. Kilde: Danmarks Statistik, egne beregninger.*
+
+<!-- TODO: I Word er denne note formateret som overskrift 3; her vises den som almindelig tekst. Tabel 7.2 har ingen ICC (kolonnerne står som "-"). -->
+
+### Sammenfatning
+
+Herkomstanalysen adskiller sig på flere punkter fra både køns- og senioranalyserne. Udgangspunktet er ekstremt, idet de 679 arbejdspladser med en indvandrerandel under 1 procent i 2012 stort set ingen ansatte med indvandrerbaggrund havde. Bevægelsen væk fra denne position er næsten universel, og den geografiske profil er nærmest et spejlbillede af senioranalysen. Hvor lav seniorrepræsentation var et storbyfænomen, er lav indvandrerrepræsentation primært et fænomen uden for de største byer, koncentreret i de jyske regioner og på Sjælland, fordi indvandrere og efterkommere er geografisk koncentreret i og omkring de store byer.
+
+Det mest slående modelfund er, hvor lidt der er signifikant ud over tid og anciennitet. Tidstendensen er den mest stabile i hele analysen og forbliver næsten uændret på tværs af alle modeller, idet ingen variabel absorberer den. Stigningen drives altså af en udefrakommende tidstendens, formentlig den generelle vækst i arbejdsudbuddet af indvandrere og efterkommere, der siver ind via den naturlige personaleomsætning, som faldende anciennitet within afspejler. Et vigtigt fund er kontrasten i within-effekten af størrelse. I den fulde population trækker vækst mod flere indvandrere, men på de indfødt-dominerede arbejdspladser gør den det ikke. Her er det tiden og udskiftningen, ikke væksten, der rykker. Vejen fra indfødt-domineret til mere etnisk divers handler dermed ikke primært om, hvad arbejdspladsen gør, men om hvad den udsættes for. Specifikt et ændret arbejdsudbud, hvor den eneste forudsætning er tilstrækkelig personaleomsætning til at åbne stillinger. Den bredere gruppe hører til den vækstdrevne idealtype, mens de mest markante forskydninger nærmer sig den kompositionelle udskiftningstype (se kapitel 9).
+
+<!-- TODO: "(se kapitel 9)" – rapporten har kun otte kapitler. Begreberne "den vækstdrevne idealtype" og "den kompositionelle udskiftningstype" bruges ikke andre steder. -->
+
+[^10]: I den modsatte ende af fordelingen steg antallet af arbejdspladser med en indvandrerandel over 50% fra 93 i 2012 til 215 i 2022.

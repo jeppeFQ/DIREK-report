@@ -1,0 +1,20 @@
+**Trin**,,**Definition og operationalisering**,
+**Model 0**,Lineært og kvadratisk tidsled,"Tidsled for år (2012 = 0; 2022 = 10) samt dets kvadrat, der tillader en ikke-lineær udvikling over perioden.","Estimerer den rå tidstendens i andelen af gruppen på arbejdspladsen samt udgangsniveauet (intercept) og ICC, dvs. hvor stor en del af variationen der ligger mellem arbejdspladser."
+**Model 1**,Strukturelle variable,"*Branche* (DB07, 36-gruppering), *region* (fem regioner) og *sektor* (offentlig/privat).
+
+Tidskonstante; tilskrevet i 2012.","Estimerer hvor meget af variationen mellem arbejdspladser, der forklares af struktur."
+**Model 2**,"==Arbejdspladsstørrelse, anciennitet og bijob-andel==","*Størrelse* (antal novemberansættelser). *Anciennitet* (arbejdspladsens gennemsnitlige anciennitet). *Bijob-andel* (andelen af ansættelser klassificeret som bijobs).
+
+Tidsvarienrende; observeres årligt.","Estimerer om vækst/skrumpning og medarbejdernes anciennitet ændrer sammensætningen på arbejdspladsen. *Størrelse* fanger skellet mellem vækst- og nedskaleringsdrevet diversificering. *Anciennitet* fanger mekanisk aldring frem for egentlig rekruttering af ansatte. *Bijob-andel* medtages, da disse stillinger kan have en anden køns- og herkomstsammensætning end primære ansættelser."
+**Model 3**,Personaleomsætning,"*Tilgang* (andelen af nytilkomne af den samlede stab i et givet år). *Afgang* (andelen, der var på arbejdspladsen året før, men ikke er der året efter). *Personaleomsætning* (samlet mål for udskiftning. Tilgang og afgang er ikke uafhængige: vækst giver typisk stor tilgang og lille afgang, nedgang det modsatte).
+
+Tidsvarienrende; observeres årligt.","Estimerer om generel udskiftning af personale hænger sammen med diversitet, og om diversitet opnås via vækst og rekruttering eller via reduktion i arbejdsstyrken."
+**Model 4**,Krydsdimensioner,"De to øvrige diversitetsandele indgår som forklarende variable (fx ændringen i senior- og indvandrerandel i modellen for kvindeandelen).
+
+Tidsvarienrende; observeres årligt.","Estimere om der er et trade-off mellem køn, alder og herkomst. Dvs. om diversificering langs én dimension hænger sammen med diversificering eller det modsatte langs en anden."
+**Model 5**,Krydset rekruttering,"Sammensætningen af selve tilgangen og afgangen (fx andelen af hhv. mandlige og kvindelige indvandrere blandt de nytilkomne) interageret med omfanget af tilgangen/afgangen.
+
+Tidsvarienrende; observeres årligt.","Estimerer om diversitet drives af, hvem der konkret rekrutteres. Afdækker kompositionseffekter, hvor fx en stigende indvandrerandel og en faldende kvindeandel begge kan følge af, at de nytilkomne overvejende er mænd."
+**Model 6**,Sektorinteraktion,"Forandringsvariable interageres med en indikator for offentlig sektor*.
+
+Tidsvarienrende; observeres årligt.",Om sammenhængene er forskellige i offentlig og privat sektor.

@@ -1,0 +1,36 @@
+Type: Project
+Package: diversitetsbarometeret
+Title: Diversitetsbarometeret og rapporten om diversitet paa arbejdspladsen
+Version: 0.1.0
+Description: Quarto-side med rapporten og et barometer (en Shiny-app, der
+    eksporteres med shinylive). Filen angiver kun de R-pakker, projektet
+    bruger (til renv og GitHub Actions); projektet er ikke en R-pakke.
+Encoding: UTF-8
+Depends:
+    R (>= 4.3.0)
+Imports:
+    bslib,
+    DBI,
+    dbplyr,
+    dplyr (>= 1.1.0),
+    duckdb,
+    ggplot2,
+    htmltools,
+    jsonlite,
+    knitr,
+    purrr,
+    ragg,
+    readr,
+    rlang,
+    rmarkdown,
+    scales,
+    shiny,
+    shinylive,
+    stringr,
+    systemfonts,
+    testthat (>= 3.0.0),
+    tibble,
+    tidyr,
+    withr,
+    yaml
+Config/testthat/edition: 3

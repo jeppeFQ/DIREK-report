@@ -1,0 +1,5 @@
+# Fælles indstillinger for rapportens sider.
+#
+# Rapportens tekst vises præcis som i Word-filen: Pandoc må ikke lave lige
+# apostroffer og anførselstegn om til typografiske (fx 1970'erne -> 1970’erne).
+from: markdown-smart

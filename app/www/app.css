@@ -1,0 +1,142 @@
+/* Diversitetsbarometeret – udseende i appen (samme farver og skrift som siden). */
+
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  --papir: #ffffff;
+  --flade: #f4f6f6;
+  --blaek: #1e2a32;
+  --blaek-2: #47545d;
+  --daempet: #5d6a73;
+  --linje: #dfe4e6;
+  --bs-body-font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --bs-body-color: var(--blaek);
+  --bs-body-bg: var(--papir);
+  --bs-link-color: var(--blaek);
+  --bs-link-color-rgb: 30, 42, 50;
+  --bs-border-color: var(--linje);
+  --bs-primary: var(--blaek);
+  --bs-primary-rgb: 30, 42, 50;
+}
+
+body {
+  font-family: var(--bs-body-font-family);
+  color: var(--blaek);
+  font-size: 16px;
+}
+
+.dim-kvinder { --dim: #0d9298; }
+.dim-seniorer { --dim: #a76c12; }
+.dim-indvandrere { --dim: #6e3d71; }
+
+/* Indtastning */
+.bslib-sidebar-layout > .sidebar {
+  background: var(--flade);
+  border-right: 1px solid var(--linje);
+}
+.panel-titel {
+  font-size: 1.05rem;
+  font-weight: 650;
+  margin: 0 0 .5rem;
+}
+.form-label, .control-label { font-weight: 500; font-size: .9rem; color: var(--blaek); }
+.form-control, .form-select, .selectize-input {
+  border-color: #c9d0d3;
+  border-radius: 2px;
+  font-size: .95rem;
+}
+.form-control:focus, .form-select:focus, .selectize-input.focus {
+  border-color: var(--blaek);
+  box-shadow: 0 0 0 2px rgba(30, 42, 50, .2);
+}
+.antal-felter { border-top: 1px solid var(--linje); padding-top: .75rem; margin-top: .25rem; }
+.lille { font-size: .82rem; color: var(--daempet); margin: .25rem 0 0; }
+
+/* Faner */
+.nav-underline .nav-link { color: var(--blaek-2); font-weight: 500; }
+.nav-underline .nav-link.active { color: var(--blaek); border-bottom-color: var(--blaek); font-weight: 600; }
+.tab-content { padding-top: 1rem; }
+.fane-intro { color: var(--blaek-2); max-width: 46rem; }
+
+/* Banner og beskeder */
+.syntetisk-banner {
+  font-size: .9rem;
+  margin: 0 0 1rem;
+  padding: .7rem 1rem;
+  border-left: 4px solid var(--blaek);
+  background: repeating-linear-gradient(135deg, var(--flade) 0 9px, #e8eced 9px 18px);
+}
+.besked {
+  font-size: .92rem;
+  line-height: 1.45;
+  padding: .65rem .9rem;
+  margin: 0 0 .75rem;
+  border-left: 3px solid var(--blaek-2);
+  background: var(--flade);
+  max-width: 52rem;
+}
+.besked-fejl { border-left-color: #b3261e; background: #fbeeed; }
+.besked-advarsel { border-left-color: var(--blaek); }
+
+/* Placeringer: tre rækker, én pr. dimension */
+.placeringer { margin: .5rem 0 1.25rem; max-width: 52rem; }
+.placering {
+  display: grid;
+  grid-template-columns: 8.5rem 6.5rem 1fr;
+  gap: .25rem 1rem;
+  align-items: baseline;
+  padding: .7rem 0 .7rem .9rem;
+  border-bottom: 1px solid var(--linje);
+  border-left: 4px solid var(--dim);
+}
+.placering-dimension { font-weight: 600; }
+.placering-tal { font-size: 1.6rem; font-weight: 650; letter-spacing: -.01em; font-variant-numeric: proportional-nums; }
+.placering-tekst strong { display: block; font-weight: 600; }
+.placering-tekst span { color: var(--blaek-2); font-size: .9rem; }
+@media (max-width: 575.98px) {
+  .placering { grid-template-columns: 1fr auto; }
+  .placering-tekst { grid-column: 1 / -1; }
+  /* På mobil står indtastningen over resultaterne og ruller med siden. */
+  .bslib-sidebar-layout[data-bslib-sidebar-open="always"] {
+    display: flex !important;
+    flex-direction: column;
+  }
+  .bslib-sidebar-layout[data-bslib-sidebar-open="always"] > .sidebar {
+    order: -1;
+    max-height: none;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--linje);
+  }
+}
+
+/* Figurer og forklaringer */
+.figur-ramme { max-width: 56rem; }
+.figur-forklaring { font-size: .85rem; color: var(--daempet); max-width: 52rem; margin-top: .25rem; }
+.forklaringer { max-width: 46rem; }
+.forklaringer h3 { font-size: 1rem; font-weight: 650; margin-top: 1.25rem; }
+.forklaringer p { line-height: 1.55; }
+.tidligere-felter {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0 1rem;
+  max-width: 56rem;
+}
+
+/* Tabel */
+.tal-tabel { margin: .5rem 0 1.5rem; font-size: .9rem; }
+.tal-tabel summary { cursor: pointer; text-decoration: underline; text-underline-offset: .18em; color: var(--blaek-2); }
+.tabel-ramme { overflow-x: auto; margin-top: .6rem; }
+.datatabel { border-collapse: collapse; font-size: .85rem; white-space: nowrap; }
+.datatabel th, .datatabel td { padding: .35rem .6rem; border-bottom: 1px solid var(--linje); text-align: right; }
+.datatabel td { font-variant-numeric: tabular-nums; }
+.datatabel th:first-child, .datatabel td:first-child { text-align: left; }
+.datatabel thead th { border-bottom: 1.5px solid var(--blaek); font-weight: 600; }
+
+:focus-visible { outline: 2px solid var(--blaek); outline-offset: 2px; }

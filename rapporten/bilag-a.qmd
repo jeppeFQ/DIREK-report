@@ -1,0 +1,18 @@
+---
+title: "Bilag"
+---
+
+```{r}
+#| include: false
+source("R/side_opsaetning.R")
+```
+
+## A: Formel specifikation
+
+Lad *y~it~* betegne andelen af den pågældende gruppe (kvinder, mænd, seniorer eller indvandrere/efterkommere) på arbejdsplads *i* i år *t*. For hver tidsvarierende forklarende variabel *x~it~* danner vi arbejdspladsens gennemsnit over hele perioden, *x̄~i~* (between-komponenten), og den årlige afvigelse herfra, *x~it~* − *x̄~i~* (within-komponenten). Hybridmodellen estimeres herfra som:
+
+*y~it~* = *β~0~* + *β~W~*(*x~it~* − *x̄~i~*) + *β~B~x̄~i~* + *γ*′*z~i~* + *δ~1~t~it~* + *δ~2~t*²*~it~* + *u~i~* + *ε~it~*
+
+hvor *β~W~* er within-koefficienten, som angiver, hvordan en ændring i *x* på den samme arbejdsplads hænger sammen med en ændring i andelen af en given gruppe på arbejdspladsen, og *β~B~* er between-koefficienten, som angiver, hvordan arbejdspladser med forskellige niveauer af *x* adskiller sig (fx [\_\_\_\_\_\_\_\_\_]{.mark}). Vektoren *z~i~* rummer de tidskonstante strukturelle variable (branche, region og sektor). Tidsudviklingen modelleres med et lineært og et kvadratisk tidsled (*t~it~* og *t*²*~it~*) for at [\_\_\_\_\_\_]{.mark}. Leddet *u~i~* er random intercept på arbejdspladsniveau, og *ε~it~* er fejlleddet. ICC beregnes som *σ*^²^*~u~* / (*σ*^²^*~u~* + *σ*^²^*~ε~*), det vil sige den andel af den samlede residualvariation, der ligger mellem arbejdspladser.
+
+<!-- TODO: To pladsholdere (gulmarkerede streger) mangler tekst: eksemplet efter "(fx" og formålet med det kvadratiske tidsled efter "for at". Tabellerne i kapitel 4-7 viser kun et lineært tidsled. -->

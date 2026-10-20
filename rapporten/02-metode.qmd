@@ -1,0 +1,100 @@
+---
+title: "Kapitel 2: Metode"
+---
+
+```{r}
+#| include: false
+source("R/side_opsaetning.R")
+```
+
+Vi studerer over perioden 2012 til 2022 de arbejdssteder, der i 2012 havde minimum 50 stillinger (som defineret af Danmarks Statistik, DST), og som fortsat eksisterede og havde minimum 5 stillinger i 2022[^1]. En stilling er defineret som et “novemberjob” iht. klassifikationen i arbejdsmarkedsregistrene fra DST. Et novemberjob indbefatter de(t) job, en person bestrider sidste arbejdsdag i november. Med disse afgrænsninger var der i 2022 over 1,5 millioner personer med fast eller deltidsansættelse på disse større arbejdssteder. Vi medtager kun arbejdssteder, der har eksisteret både i 2012 og 2022. Vi medtager således ikke arbejdssteder, der er åbnet eller lukket i perioden. Dermed afgrænses vores data til 7.225 arbejdspladser. Disse arbejdssteder har samlet haft over 1,6 millioner unikke personer i ansættelse i de to år. \[[én linje mere med argumenter]{.mark} [om generaliserbarhed? Hvordan vi forholder os til “resten” af arbejdsmarkedet\]]{.mark}
+
+<!-- TODO: Afsnittet slutter med en gulmarkeret intern note i kantede parenteser ("én linje mere med argumenter om generaliserbarhed? ..."). -->
+
+Vi begrænser analysen til arbejdssteder med minimum 50 stillinger i 2012, fordi andelsmål for diversitet bliver ustabile og vanskelige at fortolke på små arbejdspladser. På et arbejdssted med ganske få ansatte vil tilgangen eller afgangen af en enkelt medarbejder kunne forrykke den procentvise sammensætning dramatisk, uden at det afspejler en meningsfuld forandring i arbejdspladsens rekrutterings- eller fastholdelsesmønstre op vil derfor i højere grad afspejler reelle kompositionelle forskydninger frem for tilfældig støj. Dertil kommer, at større arbejdspladser oftere har en formaliseret HR-funktion og en egentlig rekrutteringsstrategi.
+
+Vi anvender Danmarks Statistiks registre og standardkategorier til at beskrive diversiteten på arbejdsstedet. Vi skelner mellem mænd og kvinder, mellem “yngre” (18–54 år) og “ældre” (55+ år) samt mellem dansk herkomst og indvandrere/efterkommere.
+
+Analysens primære enhed er arbejdspladsen, og vi fokuserer specifikt på ændringer i medarbejdersammensætningens diversitet over perioden 2012–2022. Mere præcist er vi interesseret i de arbejdspladser, der i løbet af perioden har oplevet en forskydning i andelen af kvinder, seniorer eller personer med indvandrerbaggrund. Det vil sige arbejdspladser, der er blevet enten mere eller mindre diverse langs disse dimensioner. Vi måler forandring som forskellen i den procentvise andel af henholdsvis kvinder, seniorer og personer med indvandrerbaggrund mellem 2012 (t₀) og 2022 (t₁).
+
+Mere specifikt er vi særligt interesseret i arbejdssteder i den ekstreme ende af fordelingen. Dvs. arbejdssteder, der i udgangspunktet var “meget lidt” diverse og som i løbet af perioden er blevet mere diverse. Dette skæringspunkt er empirisk bestemt i de enkelte analyseafsnit, der følger.
+
+Med afsæt i denne opdeling undersøger vi, hvad der kendetegner disse arbejdspladsers strukturelle og geografiske karakteristika, herunder branche, arbejdspladsens størrelse, sektor samt geografisk placering målt ved region og kommunetype.
+
+## Operationalisering og modellering af forandringsmekanismer
+
+Den relative sammensætning af en medarbejderstab (vores afhængige variabel) kan forandres ved, at nye medarbejdere, der er “anderledes” end dem, der allerede er ansat, kommer ind på arbejdspladsen, eller, at specifikke grupper forlader arbejdspladsen. Den simple mekanisme er illustreret i figur 2.1. Her forøges andelen af grønne på arbejdspladsen, det kunne f.eks. være kvinder, både ved, at andelen af kvinder er større blandt dem, der kommer ind på arbejdspladsen, og mindre blandt dem, der forlader arbejdspladsen.
+
+<!-- TODO web: "illustreret i figur 2.1" – figuren står lige under. Figuren er tegnet om i ggplot2 efter Word-filens diagram (tekster og andele som i originalen). -->
+
+```{r}
+#| fig-cap: "Figur 2.1: Forandring i sammensætning af en arbejdsplads"
+#| fig-alt: "Diagram med tre cirkler forbundet af pile. Til venstre medarbejdere der kommer ind på arbejdspladsen, hvor de grønne udgør omkring to tredjedele. I midten den eksisterende medarbejderstab, hvor de grønne udgør en fjerdedel. Til højre medarbejdere der forlader arbejdspladsen, hvor der ingen grønne er."
+#| fig-width: 7
+#| fig-height: 3.1
+figur_forandringsmekanisme()
+```
+
+De deskriptive analyser sammenligner to tidspunkter, 2012 og 2022, og viser, hvilke arbejdspladser der har bevæget sig, og hvor meget. For at komme bag om disse mønstre og adskille de forskellige veje til diversitet, der blev skitseret ovenfor, anvender vi en statistisk model, der udnytter alle elleve årlige observationer (2012–2022) for hver arbejdsplads[^2]. Vi estimerer separate modeller for hver af de tre dimensioner, hvor den afhængige variabel er henholdsvis andelen af kvinder/mænd, andelen af seniorer (55+ år) og andelen af medarbejdere med indvandrerbaggrund på arbejdspladsen i et givet år.
+
+### Statistisk modellering
+
+Større danske arbejdspladser er indbyrdes meget forskellige med hensyn til branche, uddannelseskrav, størrelse, geografisk placering og adgang til udenlandsk arbejdskraft, og har desuden vidt forskellige udgangspunkter for medarbejdersammensætningen. En naiv sammenligning på tværs af arbejdspladser (fx om arbejdspladser med større tilgang bliver mere diverse end arbejdspladser med mindre tilgang) risikerer derfor at forveksle effekten af forandring med stabile, bagvedliggende forskelle mellem virksomhederne. Vores interesse er ikke kun hvorvidt diverse og ikke-diverse arbejdspladser adskiller sig, men hvorvidt en forandring på *den samme* arbejdsplads (fx en stigning i personaleomsætningen) hænger sammen med en ændring i dens sammensætning.
+
+Til dette formål anvender vi en hybridmodel[^3] (Andreβ, Golsch & Schmidt, 2013:119), der dekomponerer hver tidsvarierende forklarende variabel i to dele, der besvarer to forskellige spørgsmål. Illustreret med et konkret eksempel om betydningen af arbejdspladsens størrelse. Det første spørgsmål er, hvorvidt arbejdspladser med mange ansatte adskiller sig fra arbejdspladser med få ansatte, uanset hvad der ellers sker over tid? Det andet spørgsmål er, hvad sker der med den enkelte arbejdsplads, når den selv vokser eller skrumper fra det ene år til det næste? De to spørgsmål kan have vidt forskellige svar, og det er netop forskellen mellem dem, modellen indfanger.
+
+Vi kalder det første en *between*-effekt (forskelle *mellem* arbejdspladser) og det andet en *within*-effekt (forandring *inden for* den samme arbejdsplads over tid). Illustreret med et andet konkret eksempel. En between-effekt kan vise, at arbejdspladser, der generelt har en høj personaleomsætning, også har en højere kvindeandel end andre. En within-effekt viser derimod, om den *samme* arbejdsplads får en højere kvindeandel i de år, hvor netop dens egen personaleomsætning stiger. Det er gennemgående within-effekten (forandringen på den enkelte arbejdsplads) vi er mest interesserede i, fordi det er den, der fortæller noget om, hvad der reelt rykker en arbejdsplads. Between-effekten bruger vi mest til at beskrive, hvordan arbejdspladser med forskellige [niveauer]{.mark} ligner og adskiller sig fra hinanden.
+
+[Vi inkluderer også enkelte variable, der ikke varierer over tid.]{.mark} [Det kan for eksempel være branche og sektor, der ikke forandres fra år til år.]{.mark} [For disse variable kan der kun estimeres som between-effekt. Denne bruges ligesom for de tidsvarierende variable til at beskrive]{.mark} [forskellige på tværs af arbejdspladser.]{.mark}
+
+<!-- TODO: Hele afsnittet er gulmarkeret i Word. Sidste sætning ser ufærdig ud ("til at beskrive forskellige på tværs af arbejdspladser"). -->
+
+Vi rapporterer også et tal kaldet ICC (intraklasse-korrelation), der ligger mellem 0 og 1. Det kan læses som svaret på spørgsmålet om hvor stor en del af variationen handler om, at arbejdspladser er forskellige fra hinanden, frem for at den enkelte arbejdsplads forandrer sig? En ICC tæt på 1 betyder, at den diversitet, vi ser på (køn, alder, herkomst), nærmest er en fast egenskab ved arbejdspladsen. En lavere ICC betyder, at der er mere bevægelse inden for arbejdspladserne, og dermed mere for within-delen af modellen at forklare. For eksempel er kønssammensætningen meget tæt på en fast egenskab (høj ICC, se [kapitel 4](04-mandsdominerede.qmd) og [5](05-kvindedominerede.qmd)), mens seniorandelen bevæger sig langt mere over tid (lavere ICC, se [kapitel 6](06-seniorer.qmd)).
+
+### Trinvis modelopbygning og udvidede modeller
+
+Vi opbygger modellen trinvist fra en ren tidstendens (Model 0) over strukturelle og størrelsesmæssige forhold (Model 1–2) og personaleomsætning (Model 3) til [krydsdimensioner]{.mark} (Model 4) og endelig de krydsede rekrutteringsmål og sektorinteraktioner (Model 5–6). Den fulde opbygning og operationaliseringen af de enkelte variable fremgår af Tabel 2.1.
+
+<!-- TODO: Teksten nævner Model 0-6, men tabellerne i kapitel 4-7 har Model 0-7 (sektorinteraktionerne er delt på Model 6 og 7). "krydsdimensioner" er gulmarkeret i Word. -->
+
+Ud over modellen for alle 7.225 arbejdspladser estimerer vi den samme model for de subgrupper, der er rapportens egentlige interesse\-\-\-de arbejdspladser, der i 2012 var ekstremt skævt sammensat. Det drejer sig om de mandsdominerede (under 20 % kvinder), de kvindedominerede (over 80 % kvinder), arbejdspladser med lav seniorandel (under 5 % seniorer), arbejdspladser med lav indvandrerrepræsentation (under 1 % indvandrere) samt de indvandrerdominerede (over 50 % indvandrere).[^4]
+
+<!-- TODO: Word-teksten har tre bindestreger ("interesse---de"), formentlig ment som tankestreg. De vises, som de står. -->
+
+```{r}
+rapporttabel(
+  "rapporten/tabeller/tabel-2-1.csv",
+  titel = "Tabel 2.1: Trinvis opbygning af den statistiske model og operationalisering af de forklarende variable",
+  klasse = "tabel-model"
+)
+```
+
+<!-- TODO: Tabel 2.1 har to tomme kolonneoverskrifter; Model 0 nævner et kvadratisk tidsled, som ikke står i tabellerne i kapitel 4-7; "Tidsvarienrende" (fire steder) og "Estimere om" (Model 4); Model 2-overskriften er gulmarkeret i Word; tabellen stopper ved Model 6. -->
+
+Note: Hvert trin tilføjer variable til det foregående. Alle tidsvarierende variable indgår på within/between-form, jf. hybridmodellen.
+
+\* Da branche, region og sektor er stærkt korrelerede (eksempelvis er sociale institutioner næsten udelukkende offentlige), bør sektorhovedeffekten i den fulde model fortolkes med forbehold for, at en del af sektorvariationen allerede er optaget af branche. Dette er en af grundene til, at sektor ikke er signifikant i flere af subgruppemodellerne, hvor der er begrænset sektorvariation.
+
+Tabel 2.2 opsummerer alle de variable, der indgår på tværs af modellerne i [kapitel 4–7](04-mandsdominerede.qmd). For hver tidsvarierende variabel dekomponeres den rå variabel i en within-komponent (de årlige afvigelser fra arbejdspladsens eget gennemsnit, der fanger forandring inden for den samme arbejdsplads over tid) og en between-komponent (arbejdspladsens gennemsnit over hele perioden, der fanger de stabile forskelle mellem arbejdspladser). [Tidskonstante variable (tid, sektor) og sektorinteraktionerne indgår ikke på within/between-form og er markeret med en tankestreg. Alle andele er målt i procentpoint (0–100).]{.mark}
+
+<!-- TODO: De to sidste sætninger er gulmarkeret i Word og er måske tænkt som note til tabellen. "Tidskonstante variable (tid, sektor)": tid varierer over tid. -->
+
+```{r}
+rapporttabel(
+  "rapporten/tabeller/tabel-2-2.csv",
+  titel = "Tabel 2.2 Oversigt over variable i den statistiske model",
+  klasse = "tabel-variable"
+)
+```
+
+<!-- TODO: Titlen på Tabel 2.2 mangler kolon efter tabelnummeret (de øvrige tabeller har "Tabel x.y:"). I cellen for "Mandlige indvandrertilgange" mangler en slutparentes ("i procent (0-100"). -->
+
+*Kilde: Danmarks Statistik, egne beregninger.*
+
+[^1]: Fordi en formindskelse i arbejdspladsens antal stillinger i sig selv kan være en forklaring på ændringer i diversitet, fastholder vi arbejdspladser fra 2012-udvælgelsen, selvom de frem mod 2022 får færre end 50 stillinger. Hermed tager vi højde for, at ændringer i arbejdspladsstørrelse kan udgøre en selvstændig drivkraft bag ændringer i medarbejdersammensætningen. Nogle arbejdspladser kan eksempelvis fremstå mere diverse, fordi medarbejdere fra en overrepræsenteret gruppe forlader arbejdspladsen, uden at der nødvendigvis rekrutteres bredere. Andre arbejdspladser bliver mere diverse via aktive rekrutteringer, der udvider arbejdsstyrken. Arbejdssteder med færre end 5 stillinger i 2022 fjernes, fordi andelsmål på dette niveau bliver meningsløse: med under fem ansatte kan en enkelt persons tilstedeværelse alene rykke en andel med 20 procentpoint eller mere. En sådan nedre grænse balancerer hensynet til at fastholde arbejdspladser i tilbagegang (jf. ovenfor) mod hensynet til, at de beregnede andele fortsat skal være statistisk fortolkelige.
+
+[^2]: Analysen bygger på et balanceret panel, hvor vi udelukkende medtager arbejdspladser med gyldige observationer i samtlige elleve år.
+
+[^3]: Mere specifikt en *multilevel*-model med *random intercept* for hver arbejdsplads.
+
+[^4]: Som robusthedstjek estimerer vi parallelt en fixed effects-model (FE), der ligesom hybridmodellen renser for al tidskonstant forskel mellem arbejdspladser, men gør det uden at modellere arbejdsplads-gennemsnittene. Vi rapporterer FE-modellens forklaringsgrad (R²) som et mål for, hvor stor en del af within-variationen der forklares, og anvender klyngerobuste standardfejl (klyngedannet på arbejdsplads). Når en koefficient er konsistent mellem hybrid- og FE-modellen og forbliver signifikant med klyngerobuste standardfejl, betragter vi den som robust.

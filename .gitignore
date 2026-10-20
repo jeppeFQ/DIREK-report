@@ -1,0 +1,27 @@
+# Bygget af Quarto og R/byg_app.R
+/_site/
+/_byg/
+/.quarto/
+*_files/
+*.knit.md
+
+# R og Positron/RStudio
+.Rhistory
+.RData
+.Rproj.user/
+.positron/
+
+# renv (selve pakkebiblioteket hører ikke til i repoet)
+renv/library/
+renv/staging/
+renv/sandbox/
+
+# Fra kørsel af R/01_aggreger_dst.R (hjemtages og lægges i data/ efter kontrol)
+/data_til_hjemtagelse/
+/intern_dokumentation/
+
+# Diverse
+.DS_Store
+__pycache__/
+
+**/*.quarto_ipynb

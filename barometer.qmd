@@ -1,0 +1,64 @@
+---
+title: "Barometer"
+subtitle: "Sammenlign arbejdspladser."
+page-layout: full
+toc: false
+---
+
+<!-- TODO: ... -->
+
+```{r}
+#| include: false
+source("R/side_opsaetning.R")
+```
+
+```{r}
+syntetisk_banner(metadata)
+```
+
+::: {.barometer-ramme}
+<iframe id="barometer-app" src="barometer-app/" title="Diversitetsbarometeret: sammenlign en arbejdsplads med lignende arbejdssteder" loading="eager"></iframe>
+:::
+
+*Barometeret indlæses i browseren og kan tage lidt tid første gang. De tal, I indtaster, bliver i jeres browser og sendes ikke videre.*
+
+## Sådan læser du barometeret
+
+Barometeret sammenligner jeres arbejdsplads med arbejdssteder i samme branche, sektor, region og størrelse i det valgte år. For hver af de tre dimensioner viser det, hvor jeres andel ligger i fordelingen blandt de andre arbejdssteder. Bemærk at de tre placeringer langt dimensionerne køn, alder og herkomst ikke lægges sammen til én score.
+
+- **Den lyse bjælke** viser, hvor de midterste 80 % af arbejdsstederne ligger (fra 10. til 90. percentil).
+- **Den mørke bjælke** viser den midterste halvdel (fra 25. til 75. percentil).
+- **Den lodrette streg** er medianen: halvdelen af arbejdsstederne har en lavere andel, og halvdelen en højere.
+- **Prikken** er jeres arbejdsplads.
+- **Den stiplede linje** er rapportens grænse for en meget skæv fordeling, fx under 20 % kvinder.
+
+Hvis der er for få arbejdssteder til at vise tal for præcis jeres gruppe, bruger barometeret en bredere gruppe og skriver, hvilken. Arbejdspladser med under `r MIN_ANSATTE` ansatte ligger uden for grundlaget; for dem er sammenligningen kun vejledende.
+
+Under fanen *Jeres udvikling* kan I sammenligne jeres udvikling over 1, 5 eller 10 år med udviklingen på arbejdssteder, der lignede jer i startåret.
+
+Læs mere om tallene under [Data og metode](data-og-metode.qmd).
+
+```{=html}
+<script>
+// Tilpas rammens højde til appens indhold (appen kører i en indlejret ramme
+// fra samme adresse). Falder tilbage til den faste højde fra stilarket.
+(function () {
+  const ramme = document.getElementById("barometer-app");
+  if (!ramme) return;
+  function hoejde() {
+    try {
+      const ydre = ramme.contentDocument;
+      if (!ydre) return;
+      const indre = ydre.querySelector("iframe");
+      const dok = indre && indre.contentDocument ? indre.contentDocument : ydre;
+      const h = Math.max(dok.documentElement.scrollHeight, dok.body ? dok.body.scrollHeight : 0);
+      if (h > 400) {
+        ramme.style.height = (h + 24) + "px";
+        if (indre) indre.style.height = h + "px";
+      }
+    } catch (e) { /* anden adresse eller ikke indlæst endnu */ }
+  }
+  setInterval(hoejde, 700);
+})();
+</script>
+```

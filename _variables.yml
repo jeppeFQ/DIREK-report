@@ -1,0 +1,25 @@
+# Oplysninger, der bruges flere steder på siden (forside, rapport, footer og
+# Om-siden). Ret dem her, så ændres de overalt.
+# I .qmd-filer hentes de med {{< var rapport.titel >}} osv.
+
+rapport:
+  # TODO: Bekræft titlen.
+  titel: "Veje mod diversitet på arbejdspladsen"
+  undertitel: "En beskrivelse af stabilitet og forandring i andelen af mænd, kvinder, seniorer og indvandrere/efterkommere på større danske arbejdspladser i perioden fra 2012 til 2022"
+  forfattere: "Jeppe Fjeldgaard Qvist og Christian Albrekt Larsen"
+  forfattere_apa: "Qvist, J. F., & Larsen, C. A."
+  aar: "2026"
+  # TODO: Udgiver/institution: ISBN eller DOI.
+  udgiver: "[Udgiver]"
+
+kontakt:
+  # TODO: Navn og e-mail til kontaktpersonen.
+  navn: "Jeppe Fjeldgaard Qvist"
+  email: "qvist@society.aau.dk"
+
+site:
+  navn: "Diversitetsbarometeret"
+  # TODO: Adressen, når siden er publiceret (fx https://<bruger>.github.io/DIREK/).
+  url: "[adresse]"
+  # TODO: Adressen på kildekoden på GitHub.
+  kildekode: "[GitHub-adresse]"
