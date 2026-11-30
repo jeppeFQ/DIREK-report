@@ -1,5 +1,5 @@
 ---
-title: "Kapitel 5: Stabilitet og forandring på kvindedominerede arbejdspladser"
+title: "Kapitel 5: Stabilitet og forandring p\u00e5 kvindedominerede arbejdspladser"
 ---
 
 ```{r}
@@ -7,123 +7,90 @@ title: "Kapitel 5: Stabilitet og forandring på kvindedominerede arbejdspladser"
 source("R/side_opsaetning.R")
 ```
 
-I dette kapitel beskriver vi de kvindedominerede arbejdspladser. Vi starter med en beskrivelse af, hvad der kendetegner de kvindedominerede arbejdspladser. Herefter beskriver vi, hvad der kendetegner de kvindedominerende arbejdspladser (målt i 2012), der i den tiårige periode frem til 2022 forøgede andelen af mænd på arbejdspladsen, herunder dem, der forøgede andelen betydeligt. Endeligt beskriver vi resultaterne fra en statistisk model, der modellerer forskellige faktorers betydning for andelen af mænd på de større arbejdspladser, der i 2012 var kvindedominerede.
+I dette kapitel beskriver vi de kvindedominerede arbejdspladser. Vi starter med en beskrivelse af, hvad der kendetegner de kvindedominerede arbejdspladser. Herefter beskriver vi, hvad der kendetegner de kvindedominerede arbejdspladser (målt i 2012), der i den tiårige periode frem til 2022 forøgede andelen af mænd på arbejdspladsen, herunder dem, der forøgede andelen betydeligt. Endelig beskriver vi resultaterne fra en statistisk model, der modellerer forskellige faktorers betydning for andelen af mænd på de større arbejdspladser, der i 2012 var kvindedominerede.
 
-## De kvindedominerende arbejdspladser i 2012
+## De kvindedominerede arbejdspladser i 2012
 
-På tværs af alle 1.065 kvindedominerede arbejdspladser (\<20% mandlige ansatte, se [kapitel 2](02-metode.qmd)) er den gennemsnitlige forandring i mandeandelen mellem 2012 og 2022 blot 3 procentpoint (fra en gennemsnitlig andel på 10% i 2012 til 13% i 2022). Den gennemsnitlige forandring i antallet af mandlige ansatte blandt disse 1.065 arbejdspladser er 4, og den gennemsnitlige ændring i arbejdspladsstørrelsen er −3 (fra gennemsnitligt 164 til 161 ansatte). Overordnet for de kvindedominerede arbejdspladser fremstår de bemærkelsesværdigt stabile. Arbejdspladserne forbliver stærkt kvindedominerede, og hverken størrelsen eller det absolutte antal mænd ændrer sig væsentligt.
+På tværs af alle 1.065 kvindedominerede arbejdspladser (over 80 procent kvinder, se kapitel 2) er den gennemsnitlige forandring i mandeandelen mellem 2012 og 2022 blot 3 procentpoint (fra en gennemsnitlig andel på 10 procent i 2012 til 13 procent i 2022). Den gennemsnitlige forandring i antallet af mandlige ansatte blandt disse 1.065 arbejdspladser er 4, og den gennemsnitlige ændring i arbejdspladsstørrelsen er −3 (fra gennemsnitligt 164 til 161 ansatte). Overordnet for de kvindedominerede arbejdspladser fremstår de bemærkelsesværdigt stabile. Arbejdspladserne forbliver stærkt kvindedominerede, og hverken størrelsen eller det absolutte antal mænd ændrer sig væsentligt.
 
-<!-- TODO: "se kapitel 2" – definitionen på kvindedominerede arbejdspladser står i kapitel 4 (og kort i kapitel 2). "Overordnet for de kvindedominerede arbejdspladser fremstår de" kan sprogligt strammes. -->
-
-Geografisk er de kvindedominerede arbejdspladser fordelt med en vis overvægt i Region Hovedstaden (285), efterfulgt af Region Syddanmark (253), Region Midtjylland (242), Region Sjælland (149) og Region Nordjylland (136), se figur 5.1. Sammenlignet med de mandsdominerede arbejdspladser, der er overrepræsenterede i Syddanmark og Midtjylland, se [kapitel 4](04-mandsdominerede.qmd), er de kvindedominerede arbejdspladser altså i højere grad lokaliseret i hovedstadsområdet.
-
-<!-- TODO web: "se figur 5.1" – figuren står lige under. -->
-
-<!-- TODO: Figur 5.1 har et panel B ("N = 168 der gik fra >80% til <80% kvinder"), som ikke svarer til teksten (86 med mindst 10 procentpoint, heraf 68 over grænsen) og ikke nævnes i figurteksten. -->
+Geografisk er de kvindedominerede arbejdspladser fordelt med en vis overvægt i Region Hovedstaden (285), efterfulgt af Region Syddanmark (253), Region Midtjylland (242), Region Sjælland (149) og Region Nordjylland (136), se [figur 5.1](#figur-5-1). Sammenlignet med de mandsdominerede arbejdspladser, der er overrepræsenterede i Syddanmark og Midtjylland, se kapitel 4, er de kvindedominerede arbejdspladser altså i højere grad lokaliseret i hovedstadsområdet.
 
 ```{r}
-rapportfigur(
-  titel = "Figur 5.1: Regional fordeling af alle kvindedominerede arbejdspladser",
-  filer = c("figurer/figur-5-1.svg"),
-  alt = c("To kort over regionerne. Kort A viser de 1.065 kvindedominerede arbejdspladser i 2012: 285 i Region Hovedstaden, 253 i Region Syddanmark, 242 i Region Midtjylland, 149 i Region Sjælland og 136 i Region Nordjylland. Kort B viser 168 arbejdspladser, der gik fra over 80 % til under 80 % kvinder.")
-)
+#| label: figur-5-1
+rapportfigur("5.1", titel = "Regional fordeling af alle kvindedominerede arbejdspladser")
 ```
 
-De kvinderdominerede arbejdspladser er koncentreret i nogle specifikke brancher. Sociale institutioner [(som f.eks.]{.mark} […)]{.mark} tegner sig for 776 af de 1.065 kvindedominerede arbejdspladser—altså næsten tre ud af fire, se figur 5.2. Herefter følger sundhedsvæsen (101), undervisning (43), handel (40), offentlig administration, forsvar og politi (39) og rejsebureauer, rengøring og anden operationel service (35). De resterende brancher havde færre end ti arbejdspladser. Koncentrationen er påfaldende sammenlignet med de mandsdominerede arbejdspladser. Der tegner sig altså et billede af at de kvindedominerede arbejdspladser i alt væsentlighed er et fænomen inden for den offentlige velfærdssektor
+::: note
+Note: Tallene på kortet angiver antal arbejdspladser i regionen og i parentes regionens andel af alle arbejdspladser i gruppen, ikke af regionens arbejdspladser i alt.
+:::
 
-<!-- TODO: Pladsholder "(som f.eks. …)" (gulmarkeret). Sidste sætning mangler punktum. Stavefejl: "kvinderdominerede". TODO web: "se figur 5.2" – figuren står lige under. -->
+De kvindedominerede arbejdspladser er koncentreret i nogle specifikke brancher. Sociale institutioner (fx daginstitutioner, plejehjem og botilbud) tegner sig for 776 af de 1.065 kvindedominerede arbejdspladser – altså næsten tre ud af fire (73 procent), se [figur 5.2](#figur-5-2). Koncentrationen er påfaldende sammenlignet med de mandsdominerede arbejdspladser beskrevet i forrige kapitel. Der tegner sig altså et billede af at de kvindedominerede arbejdspladser i alt væsentlighed er et fænomen inden for den offentlige velfærdssektor.
 
 ```{r}
-rapportfigur(
-  titel = "Figur 5.2: Branchefordeling af kvindedominerede arbejdspladser, 2012",
-  filer = c("figurer/figur-5-2.svg"),
-  alt = c("Vandret søjlediagram over de kvindedominerede arbejdspladser i 2012 fordelt på brancher. Sociale institutioner dominerer med 776 arbejdspladser, efterfulgt af sundhedsvæsen, undervisning, handel, offentlig administration, forsvar og politi samt rejsebureauer, rengøring og anden operationel service.")
-)
+#| label: figur-5-2
+rapportfigur("5.2", titel = "Branchefordeling af kvindedominerede arbejdspladser, 2012")
 ```
 
 ### Forandring i andelen af mænd på de kvindedominerede arbejdspladser
 
-<!-- TODO web: Overskriften har niveau 3 i Word, mens de tilsvarende afsnit i kapitel 4, 6 og 7 har niveau 2. Overvej niveau 2. -->
-
-Vores hovedinteresse er de kvindedomineredearbejdspladser, der i løbet af perioden “lykkes” med at opnå en mere lige kønsbalance ved at få flere mænd på arbejdspladsen eller få færre kvinder. I Figur 5.3 vises forandring i andelen af kvinder på arbejdspladsen fra 2012 til 2022.
-
-<!-- TODO: Stavefejl: "kvindedomineredearbejdspladser" (mangler mellemrum). TODO web: "I Figur 5.3" – figuren står lige under. -->
-
-<!-- TODO: Figur 5.3 har aksetitlen "Forandring i andel mandlige ansatte", mens figurteksten handler om kvindeandelen. -->
+Vores hovedinteresse er de kvindedominerede arbejdspladser, der i løbet af perioden får en mere lige kønsbalance ved at få flere mænd på arbejdspladsen eller få færre kvinder. I [Figur 5.3](#figur-5-3) vises forandring i andelen af kvinder på arbejdspladsen fra 2012 til 2022.
 
 ```{r}
-rapportfigur(
-  titel = "Figur 5.3: Forandring i kvindeandelen på kvindedominerede arbejdspladser, 2012–2022",
-  filer = c("figurer/figur-5-3.svg"),
-  alt = c("Histogram over forandringen fra 2012 til 2022 på de kvindedominerede arbejdspladser, fra omkring −0,1 til 0,1. Aksetitlen lyder \"Forandring i andel mandlige ansatte\". De fleste arbejdspladser ligger tæt på nul.")
-)
+#| label: figur-5-3
+rapportfigur("5.3", titel = "Forandring i kvindeandelen på kvindedominerede arbejdspladser, 2012–2022")
 ```
 
-Vi definerer en betydelig stigning, som en 10 procentpoint eller mere forøgelse i andelen af mænd. Det gælder for 86 af de 1.065 kvindedominerede arbejdspladser fra 2012. Af disse krydsede 68 “grænsen” for at være kvindedominerede og fik en andel af mandlige ansatte over 20% i 2022, mens de resterende 18 fortsat havde en kvindeandel over 80% trods den markante forskydning. For disse 86 arbejdspladser var den gennemsnitlige forandring i mandeandelen 18 procentpoint, fra 12% til 30%.
+Vi definerer en betydelig stigning som en forøgelse på mindst 10 procentpoint i andelen af mænd. Det gælder for 86 af de 1.065 kvindedominerede arbejdspladser fra 2012. Af disse krydsede 68 “grænsen” og fik en andel af mandlige ansatte over 20 procent i 2022, mens de resterende 18 fortsat havde en kvindeandel over 80 procent trods den ellers markante forskydning. For disse 86 arbejdspladser var den gennemsnitlige forandring i mandeandelen 18 procentpoint, fra 12 procent til 30 procent.
 
-På regionalt niveau er fordelingen af disse arbejdspladser fordelt med flest i Region Syddanmark (24), efterfulgt af Region Hovedstaden (22), Region Midtjylland (19), Region Sjælland (11) og Region Nordjylland (10), se figur 5.4.
-
-<!-- TODO web: "se figur 5.4" – figuren står lige under. -->
-
-<!-- TODO: Undertitlen på kort B i figur 5.4 siger "N = 111 af 1.065", men teksten og tallene i kortet giver 86. -->
+På regionalt niveau er fordelingen af disse arbejdspladser fordelt med flest i Region Syddanmark (24), efterfulgt af Region Hovedstaden (22), Region Midtjylland (19), Region Sjælland (11) og Region Nordjylland (10), se [figur 5.4](#figur-5-4).
 
 ```{r}
-rapportfigur(
-  titel = "Figur 5.4: Regional fordeling af kvindedominerede arbejdspladser der sænkede kvindeandelen med ≥10 pp",
-  filer = c("figurer/figur-5-4.svg"),
-  alt = c("To kort over regionerne. Kort A viser de 1.065 kvindedominerede arbejdspladser. Kort B viser dem, der sænkede kvindeandelen med mindst 10 procentpoint: 24 i Region Syddanmark, 22 i Region Hovedstaden, 19 i Region Midtjylland, 11 i Region Sjælland og 10 i Region Nordjylland. Undertitlen på kort B angiver 111 arbejdspladser.")
-)
+#| label: figur-5-4
+rapportfigur("5.4", titel = "Regional fordeling af kvindedominerede arbejdspladser der sænkede kvindeandelen med ≥10 pp")
 ```
 
-Branchefordelingen er endnu mere koncentreret end i den bredere gruppe. Her tegner sociale institutioner sig alene for 49 af de 86 arbejdspladser, efterfulgt af undervisning (10). De resterende brancher havde færre end ti arbejdspladser, se figur 5.5.
+::: note
+Note: Tallene på kortet angiver antal arbejdspladser i regionen og i parentes regionens andel af alle arbejdspladser i gruppen, ikke af regionens arbejdspladser i alt.
+:::
 
-<!-- TODO web: "se figur 5.5" – figuren står lige under. -->
+Branchefordelingen er endnu mere koncentreret end i den bredere gruppe. Her tegner sociale institutioner sig alene for 49 af de 86 arbejdspladser, efterfulgt af undervisning (10). De resterende brancher havde færre end ti arbejdspladser, se [figur 5.5](#figur-5-5).
 
 ```{r}
-rapportfigur(
-  titel = "Figur 5.5: Branchefordeling af kvindedominerede arbejdspladser der øgede andelen af mandlige ansættelser med ≥10 pp",
-  filer = c("figurer/figur-5-5.svg"),
-  alt = c("Vandret søjlediagram over de kvindedominerede arbejdspladser, der øgede andelen af mænd med mindst 10 procentpoint, fordelt på brancher: sociale institutioner (49), undervisning (10) og offentlig administration, forsvar og politi.")
-)
+#| label: figur-5-5
+rapportfigur("5.5", titel = "Branchefordeling af kvindedominerede arbejdspladser der øgede andelen af mandlige ansættelser med ≥10 pp")
 ```
 
-## Estimering af andelen af mænd på kvindedominerede arbejdspladser 
+## Estimering af andelen af mænd på kvindedominerede arbejdspladser
 
-Som beskrevet i [kapitel 4](04-mandsdominerede.qmd) er kønssammensætningen i den fulde population nærmest en fast egenskab ved den enkelte arbejdsplads. Tidstendensen er ganske vist svagt positiv og statistisk signifikant, men substantielt meget lille, og omkring fire femtedele af variationen i kvindeandelen skyldes forskelle mellem arbejdspladser snarere end forandring inden for den enkelte arbejdsplads over tid. Branche, region og sektor forklarer en stor del af disse forskelle mellem arbejdspladser, og arbejdspladser i den offentlige sektor har en kvindeandel, der er omkring 6 procentpoint højere end i den private. Mod denne baggrund er det netop bemærkelsesværdigt, at de kvindedominerede arbejdspladser, som vi nu vender os mod, faktisk bevæger sig systematisk over tid.
+Som beskrevet i kapitel 4, fremstår kønssammensætningen blandt alle store arbejdspladser nærmest som en fast egenskab ved den enkelte arbejdsplads. Tidstendensen er ganske vist positiv og statistisk signifikant, men meget lille, og omkring ni tiendedele af variationen i kvindeandelen skyldes forskelle mellem arbejdspladser snarere end forandring på den enkelte arbejdsplads over tid. Branche, region og kommunetype forklarer en stor del af disse forskelle. Mod denne baggrund er det netop bemærkelsesværdigt, at de kvindedominerede arbejdspladser faktisk ændrer sig systematisk over tid.
 
-De deskriptive analyser viste, at de kvindedominerede arbejdspladser, der opnår en større kønsbalance, i gennemsnit er skrumpet, hvilket er en helt anden profil end de mandsdominerede. For at efterprøve, om nedskalering faktisk er den drivende mekanisme, estimerer vi den samme hybridmodel for de 1.065 arbejdspladser, der i 2012 havde over 80 procent kvinder ansat. For at spejle kapitel 4 er den afhængige variabel her mandeandelen, altså minoritetens andel, så en positiv koefficient trækker mod balance, og en negativ forstærker kvindedominansen.
+De deskriptive analyser viste, at de kvindedominerede arbejdspladser, der opnår en større kønsbalance, i gennemsnit er skrumpet. For at efterprøve, om nedskalering hænger sammen med en større andel af mænd, estimerer vi en model for de 1.065 arbejdspladser, der i 2012 havde over 80 procent kvinder ansat. For at spejle kapitel 4 er den afhængige variabel her andelen af mænd, så en positiv koefficient betyder en bevægelse mod balance, og en negativ en stærkere kvindedominans.
 
-Ligesom de mandsdominerede arbejdspladser bevæger de kvindedominerede sig systematisk over tid. Mandeandelen stiger med mellem 0,26 og 0,31 procentpoint om året i alle modeller, hvor den fulde population af større arbejdspladser stort set ingen tidsbevægelse havde. De to kønsskæve grupper er dermed de eneste, der udviser en systematisk tidsbaseret bevægelse i kønssammensætningen, og ICC er da også her nede på 0,4 (jf. [Kapitel 2](02-metode.qmd)). Der er altså reel within-variation at forklare. Bevægelsen er konsistent med det deskriptive fald i den gennemsnitlige kvindeandel fra 90 til 87 procent. Den er empirisk reel, men substantielt beskeden.
+Ligesom de mandsdominerede arbejdspladser bevæger de kvindedominerede sig systematisk over tid. Når der tages højde for størrelse, anciennitet og bijobs (Model 2–4), stiger andelen af mænd med omkring 0,2 procentpoint om året, og kontrolmodellen viser, at andelen af mænd på den samme arbejdsplads i 2022 i gennemsnit var 2,7 procentpoint højere end i 2012. ICC er 0,7, så der er reel forandring at forklare. Bevægelsen svarer til det deskriptive fald i den gennemsnitlige kvindeandel fra 90 til 87 procent. Den er reel, men beskeden.
 
-Også her er forskellen på within og between afgørende for fortolkningen. Mellem arbejdspladserne har de største en højere mandeandel (between 1,0–1,2 procentpoint), men inden for den enkelte arbejdsplads vender effekten. Størrelse within er negativ (−1,5 til −1,6 procentpoint i de fulde modeller). Når en kvindedomineret arbejdsplads vokser, falder mandeandelen, og kvindedominansen forstærkes altså. Det virker umiddelbart kontraintuitivt i lyset af, at de deskriptive “gode eksempler” netop skrumpede, men det er præcis pointen. Vækst på en allerede kvindedomineret arbejdsplads sker typisk via rekruttering inden for de samme kvindedominerede erhverv, for eksempel nye stillinger på en social institution, og forstærker dermed skævheden. Når disse arbejdspladser alligevel opnår en bedre balance, sker det derfor ikke gennem vækst, men gennem nedskalering, hvor den dominerende gruppe (kvinderne) forsvinder hurtigere end mændene. Det er den samme indsigt, som de deskriptive tal pegede på, hvor de 86 arbejdspladser med det største fald skrumpede fra 162 til 83 ansatte.
+Her adskiller resultaterne sig fra de mandsdominerede arbejdspladser. Mellem arbejdspladserne har de største kvindedominerede arbejdspladser generelt en højere andel af mænd (1,0–1,3 procentpoint pr. standardafvigelse). Men når den samme arbejdsplads vokser eller skrumper, ændrer andelen af mænd sig stort set ikke (0,1–0,2 procentpoint og ikke signifikant), og det gælder også i kontrolmodellen. Modellen understøtter altså ikke, at nedskalering i sig selv giver flere mænd. At de 86 arbejdspladser med det største fald i kvindeandelen samtidig skrumpede kraftigt (fra 154 til 85 ansatte), er derfor snarere et kendetegn ved en lille gruppe end et generelt mønster for de kvindedominerede arbejdspladser.
 
-Her ligger også den skarpeste kontrast til de mandsdominerede arbejdspladser. Vækst forstærker den eksisterende skævhed i begge lejre, fordi begge typer primært rekrutterer inden for deres egen kønstypede branche, når de udvider. Men vejen til balance er forskellig. På de mandsdominerede kom diversificeringen fra vækst og aktiv rekruttering af kvinder, mens den på de kvindedominerede kommer fra nedskalering og afgang af kvinder. Det ene mønster kan tolkes som en aktiv bevægelse mod mangfoldighed, det andet snarere som en strukturel bieffekt af tilbagegang.
+Her ligger også den skarpeste kontrast til de mandsdominerede arbejdspladser. Dér går vækst sammen med flere kvinder, mens vækst på de kvindedominerede arbejdspladser ikke går sammen med flere mænd. En mulig forklaring er, at en voksende kvindedomineret arbejdsplads, for eksempel en social institution, typisk rekrutterer inden for de samme kvindedominerede fag. Vejen til balance er altså forskellig. På de mandsdominerede arbejdspladser hænger den sammen med vækst, mens den på de kvindedominerede først og fremmest hænger sammen med, hvem der bliver, jf. næste afsnit.
 
-Fastholdelse forstærker dominansen på kvindedominerede arbejdspladser. Anciennitet within er negativ (−0,24 til −0,34 procentpoint), hvilket indikerer at de kvinder, der allerede er ansat, fastholdes bedre end de få mænd på disse arbejdspladser. Det er spejlbilledet af de mandsdominerede, hvor stigende anciennitet sænkede kvindeandelen. På begge typer arbejdspladser fastholdes den dominerende gruppe altså bedst, og diversificering forudsætter, at denne fastholdelse brydes. Bijob-andelen trækker derimod mod mænd, både mellem arbejdspladser (between 0,13 procentpoint) og inden for dem (within 0,09 procentpoint), i samme retning som i den fulde population. Personaleomsætningen er ligeledes positiv (within 0,16–0,17 procentpoint), hvilket understreger, at udskiftning af personale åbner staben for det underrepræsenterede køn.
+Fastholdelse går sammen med en stærkere kvindedominans. Når den gennemsnitlige anciennitet stiger på den samme arbejdsplads, falder andelen af mænd (−1,2 til −1,4 procentpoint pr. standardafvigelse), og sammenhængen holder i kontrolmodellen. Det tyder på, at de kvinder, der allerede er ansat, bliver længere end de få mænd. Det er spejlbilledet af de mandsdominerede arbejdspladser, hvor stigende anciennitet gik sammen med en lavere kvindeandel, om end den sammenhæng ikke var robust. Personaleomsætning hænger derimod ikke sammen med andelen af mænd på de kvindedominerede arbejdspladser.
 
-En ændring i indvandrerandelen er ikke signifikant i within, men between-effekten er negativ (−0,065 procentpoint). Arbejdspladser med generelt mange indvandrere har altså en lavere mandeandel, hvilket kan afspejle, at de mest kvindedominerede brancher i stigende grad også har medarbejdere med indvandrerbaggrund. En stigende seniorandel trækker derimod svagt mod flere mænd (within 0,050 procentpoint), idet seniortilgange overvejende er mænd, mens between-effekten på −0,101 procentpoint igen viser, at de mest kvindedominerede arbejdspladser også er dem med flest ældre medarbejdere.
-
-Sektorinteraktionen i Model 6 er ikke signifikant, og det samme gælder samspillet med alder i Model 7 (−0,012). I modsætning til de mandsdominerede arbejdspladser, hvor den offentlige sektor gjorde en markant forskel for, om indvandrerrekruttering blev til kønsdiversificering, kan vi her ikke påvise en sådan sektorforskel. Det skal ses i lyset af, at de kvindedominerede arbejdspladser næsten udelukkende ligger i offentlig sektor (knap tre fjerdedele er sociale institutioner) så der er ganske enkelt for lidt sektorvariation til at estimere interaktionen. Det forklarer også, hvorfor sektorens hovedeffekt ikke er signifikant for denne subgruppe, i skarp kontrast til den fulde population, hvor offentlig sektor løftede kvindeandelen med omkring 6 procentpoint.
-
-<!-- TODO: Tabel 5.1 har rækkerne "inflow_andel_senior_immi_wi" og "inflow_andel_senior_immi_bw" med variabelnavne fra koden. Tabelnoten nævner ikke de faste effekter for branche, region og kommunetype, som de øvrige tabelnoter gør. -->
+En ændring i indvandrerandelen på den samme arbejdsplads hænger ikke sammen med andelen af mænd. Mellem arbejdspladser har dem med generelt mange indvandrere og efterkommere en lavere andel af mænd (−0,8 procentpoint), hvilket kan afspejle, at de mest kvindedominerede brancher også har mange indvandrere og efterkommere. En stigende seniorandel på den samme arbejdsplads hænger derimod sammen med flere mænd (0,6 procentpoint), og sammenhængen holder i kontrolmodellen. Mellem arbejdspladser er billedet det omvendte (−1,4 procentpoint): De mest kvindedominerede arbejdspladser er også dem med flest ældre medarbejdere.
 
 ```{r}
-regressionstabel(
-  "rapporten/tabeller/tabel-5-1.csv",
-  titel = "Tabel 5.1: Hybridmodel for mandeandelen på kvindedominerede arbejdspladser, 2012–2022"
-)
+#| label: tabel-5-1
+rapporttabel("5.1", titel = "Hybridmodel for mandeandelen på kvindedominerede arbejdspladser, 2012–2022")
 ```
 
-*Note: Afhængig variabel er andel mænd (procentpoint, 0–100), estimeret på de 1.065 arbejdspladser, der i 2012 havde over 80 % kvinder. En positiv koefficient trækker mod balance (flere mænd), en negativ forstærker kvindedominansen. Koefficienter med standardfejl i parentes. Tidsvarierende variable er dekomponeret i en between-komponent (arbejdspladsens gennemsnit over perioden) og en within-komponent (de årlige afvigelser fra gennemsnittet).*
+::: note
+Note: Afhængig variabel er andel mænd i procentpoint (0–100), estimeret på de 1.065 arbejdspladser, der i 2012 havde over 80 % kvinder. En positiv koefficient betyder en bevægelse mod balance (flere mænd). De forklarende variable er standardiseret, så koefficienterne viser ændringen i procentpoint, når en variabel stiger med én standardafvigelse. “Mellem” angiver forskelle mellem arbejdspladser (arbejdspladsens gennemsnit over perioden), og “over tid” angiver forandring på den samme arbejdsplads (de årlige afvigelser fra gennemsnittet). Standardfejl i parentes. Estimater er afrundet til én decimal, så meget små værdier vises som 0,0. Model 1–4 inkluderer faste effekter for branche, region og kommunetype.
 
 \* p \< 0,05 \*\* p \< 0,01 \*\*\* p \< 0,001. Kilde: Danmarks Statistik, egne beregninger.
+:::
 
-### Sammenfatning 
+### Sammenfatning
 
-<!-- TODO web: "Sammenfatning" har niveau 3 i Word (også i kapitel 4, 6 og 7), mens kapitlets øvrige afsnit har niveau 2. Overvej niveau 2. -->
+De kvindedominerede arbejdspladser tegner et spejlvendt og mere tvetydigt billede end de mandsdominerede. Som gruppe er de bemærkelsesværdigt stabile (den gennemsnitlige kvindeandel faldt blot fra 90 til 87 procent) med en systematisk, men meget svag bevægelse i kønssammensætningen over tid (andelen af mænd på den samme arbejdsplads var i 2022 i gennemsnit 2,7 procentpoint højere end i 2012).
 
-De kvindedominerede arbejdspladser tegner et spejlvendt og mere tvetydigt billede end de mandsdominerede. Som gruppe er de bemærkelsesværdigt stabile (den gennemsnitlige kvindeandel faldt blot fra 90 til 87 procent) men de er, sammen med deres mandsdominerede modstykke, de eneste arbejdspladser med en systematisk tidsbaseret bevægelse i kønssammensætningen (mandeandelen stiger med 0,26–0,31 procentpoint om året).
+Deskriptivt er vejen til en bedre balance forbundet med nedskalering. For de 86 arbejdspladser, hvor kvindeandelen faldt mest, var nedskaleringen dramatisk, fra 154 til 85 ansatte. Panelmodellen viser dog, at størrelse ikke hænger sammen med andelen af mænd, når man følger den samme arbejdsplads over tid. Den mest robuste sammenhæng er i stedet fastholdelse. Når ancienniteten stiger, falder andelen af mænd (−1,2 til −1,4 procentpoint pr. standardafvigelse). Mere balance opstår derfor, når de kvinder, der dominerer staben, ikke bliver lige så længe, for eksempel i forbindelse med nedskalering.
 
-Det afgørende fund er, at vejen til en bedre balance her primært er forbundet med nedskalering. For de 86 arbejdspladser, hvor kvindeandelen faldt mest, var nedskaleringen dramatisk, fra 162 til 83 ansatte, og næsten udelukkende drevet af afgang af kvindelige ansatte snarere end af aktiv rekruttering af mænd. Panelmodellen bekræfter mekanismen. Vækst sænker mandeandelen (within −1,5 til −1,6 procentpoint), fordi en voksende kvindedomineret arbejdsplads rekrutterer inden for de samme kvindedominerede erhverv, mens stigende anciennitet ligeledes sænker mandeandelen (within −0,24 til −0,34 procentpoint), fordi de allerede ansatte kvinder fastholdes bedre end de få mænd. Mere balance opstår derfor, når denne fastholdelse brydes gennem nedskalering.
-
-Til forskel fra de mandsdominerede arbejdspladser, hvor mandlige indvandrertilgange ikke rykkede kønsbalancen, er herkomst på de kvindedominerede primært en forskel mellem arbejdspladser snarere end en bevægelse over tid. Branchefordelingen er stærkt koncentreret, idet sociale institutioner alene udgjorde knap tre fjerdedele af de kvindedominerede arbejdspladser og dominerer endnu kraftigere blandt dem, der mister deres kvindelige dominans.
+Som på de mandsdominerede arbejdspladser hænger ændringer i indvandrerandelen på den samme arbejdsplads ikke signifikant sammen med kønsbalancen ([tabel 4.2](04-mandsdominerede.qmd#tabel-4-2) og 5.1). På de kvindedominerede arbejdspladser er herkomst primært en forskel mellem arbejdspladser snarere end en bevægelse over tid. Branchefordelingen er stærkt koncentreret, idet sociale institutioner alene udgjorde knap tre fjerdedele af de kvindedominerede arbejdspladser og dominerer endnu kraftigere blandt dem, der bliver mindre kvindeligt dominerede.

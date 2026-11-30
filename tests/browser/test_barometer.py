@@ -113,7 +113,7 @@ def vent_paa(ramme, betingelse, timeout):
 def koer_tilfaelde(side, url, t, forventet, timeout):
     side.goto(url)
     ramme = find_appens_ramme(side, timeout)
-    for id_, vaerdi in [("aar", t["aar"]), ("branche", t["branche"]), ("sektor", t["sektor"]), ("region", t["region"])]:
+    for id_, vaerdi in [("branche", t["branche"]), ("sektor", t["sektor"]), ("region", t["region"])]:
         ramme.evaluate(SAET_VALG, [id_, vaerdi])
     udfyld_antal(ramme, t["antal"])
 
@@ -134,11 +134,7 @@ def koer_tilfaelde(side, url, t, forventet, timeout):
             fejl.append(f"medianen {f} står ikke i teksten {m!r}")
 
     if "forandring" in forventet:
-        ramme.click("a[data-value='Jeres udvikling']")
-        ramme.wait_for_selector("#aar_fra", state="attached", timeout=timeout * 1000)
-        ramme.evaluate(SAET_VALG, ["aar_fra", t["aar_fra"]])
-        udfyld_antal(ramme, t["antal_fra"], suffiks="_fra")
-
+        # Fanen "Forandring 2014–2024" bruger de samme valg; tallene ligger i testdata.
         def forandring_klar(d):
             f = d.get("forandring")
             return isinstance(f, list) and not forskelle(f, forventet["forandring"], "forandring")

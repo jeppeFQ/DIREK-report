@@ -8,21 +8,34 @@
   src: url("fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
 }
 
+/* <wada-farver> */
+/* Dannet af R/byg_tema.R ud fra Wada-kombination 247 (tema.yml). Ret ikke her. */
 :root {
-  --papir: #ffffff;
-  --flade: #f4f6f6;
-  --blaek: #1e2a32;
-  --blaek-2: #47545d;
-  --daempet: #5d6a73;
-  --linje: #dfe4e6;
+  --papir: #FFFFFF;
+  --flade: #F5F6F6;
+  --stribe: #EBECED;
+  --linje: #E1E3E4;
+  --kant: #C6CBCD;
+  --daempet: #677479;
+  --blaek-2: #526167;
+  --blaek: #34454C;
+  --accent: #FFDD00;
+  --markering: #FFF3A6;
+  --bs-link-color-rgb: 52, 69, 76;
+  --bs-primary-rgb: 52, 69, 76;
+}
+.dim-kvinder { --dim: #00978D; }
+.dim-seniorer { --dim: #BB7125; }
+.dim-indvandrere { --dim: #1C4286; }
+/* </wada-farver> */
+
+:root {
   --bs-body-font-family: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --bs-body-color: var(--blaek);
   --bs-body-bg: var(--papir);
   --bs-link-color: var(--blaek);
-  --bs-link-color-rgb: 30, 42, 50;
   --bs-border-color: var(--linje);
   --bs-primary: var(--blaek);
-  --bs-primary-rgb: 30, 42, 50;
 }
 
 body {
@@ -31,9 +44,6 @@ body {
   font-size: 16px;
 }
 
-.dim-kvinder { --dim: #0d9298; }
-.dim-seniorer { --dim: #a76c12; }
-.dim-indvandrere { --dim: #6e3d71; }
 
 /* Indtastning */
 .bslib-sidebar-layout > .sidebar {
@@ -47,7 +57,7 @@ body {
 }
 .form-label, .control-label { font-weight: 500; font-size: .9rem; color: var(--blaek); }
 .form-control, .form-select, .selectize-input {
-  border-color: #c9d0d3;
+  border-color: var(--kant);
   border-radius: 2px;
   font-size: .95rem;
 }
@@ -70,7 +80,7 @@ body {
   margin: 0 0 1rem;
   padding: .7rem 1rem;
   border-left: 4px solid var(--blaek);
-  background: repeating-linear-gradient(135deg, var(--flade) 0 9px, #e8eced 9px 18px);
+  background: repeating-linear-gradient(135deg, var(--flade) 0 9px, var(--stribe) 9px 18px);
 }
 .besked {
   font-size: .92rem;

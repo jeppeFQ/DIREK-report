@@ -1,13 +1,13 @@
 {
-  "syntetisk": true,
-  "kilde": "Syntetiske tal dannet af R/00_syntetiske_data.R. Tallene er ikke rigtige.",
-  "dannet": "2026-10-07",
-  "aar_fra": 2012,
-  "aar_til": 2022,
+  "syntetisk": false,
+  "kilde": "Danmarks Statistik, egne beregninger (udtræk 709904 af 30. november 2026)",
+  "dannet": "2026-11-30",
+  "aar_fra": 2014,
+  "aar_til": 2024,
   "min_ansatte": 50,
   "min_ansatte_slut": 5,
   "percentiler": [10, 25, 50, 75, 90],
-  "horisonter": [1, 5, 10],
+  "horisonter": [10],
   "forandring_graense_pp": 10,
   "diskretion": {
     "min_arbejdssteder": 20,
@@ -15,10 +15,5 @@
     "afrunding_antal": 5,
     "min_celle": 3
   },
-  "raekker": {
-    "referencetal": 22785,
-    "forandring": 38527,
-    "diskretionering": 2109
-  },
-  "beskrivelse": "Foreløbige, syntetiske tal til udvikling og afprøvning af siden. De erstattes af aggregerede tal fra Danmarks Statistik (R/01_aggreger_dst.R)."
+  "beskrivelse": "Aggregerede tal fra Danmarks Statistik: niveauer for 2024 og forandringen 2014-2024. TODO: Bekræft diskretionsreglerne; de er projektets standardværdier (DISKRETION i R/konstanter.R)."
 }

@@ -1,0 +1,54 @@
+<!-- Forklaringer i rapportens tabeller (se R/rapport_tabeller.R). -->
+<script>
+// Viser forklaringen i data-tip, når man holder musen over eller tabber til
+// et element med klassen .tip (rapportens tabeller). Boblen placeres fast på
+// skærmen, så den ikke skæres af tabellens rulleramme.
+(function () {
+  let boble = null;
+  function vis(el) {
+    const tekst = el.getAttribute("data-tip");
+    if (!tekst) return;
+    if (!boble) {
+      boble = document.createElement("div");
+      boble.className = "forklaring-boble";
+      boble.setAttribute("role", "tooltip");
+      boble.id = "forklaring-boble";
+      document.body.appendChild(boble);
+    }
+    boble.textContent = tekst;
+    boble.style.display = "block";
+    el.setAttribute("aria-describedby", "forklaring-boble");
+    const r = el.getBoundingClientRect();
+    const b = boble.getBoundingClientRect();
+    let x = r.right - b.width;
+    if (x < 8) x = 8;
+    if (x + b.width > window.innerWidth - 8) x = window.innerWidth - b.width - 8;
+    let y = r.top - b.height - 8;
+    if (y < 8) y = r.bottom + 8;
+    boble.style.left = x + "px";
+    boble.style.top = y + "px";
+  }
+  function skjul(el) {
+    if (boble) boble.style.display = "none";
+    if (el) el.removeAttribute("aria-describedby");
+  }
+  document.addEventListener("mouseover", (e) => {
+    const el = e.target.closest(".tip");
+    if (el) vis(el);
+  });
+  document.addEventListener("mouseout", (e) => {
+    const el = e.target.closest(".tip");
+    if (el && !el.contains(e.relatedTarget)) skjul(el);
+  });
+  document.addEventListener("focusin", (e) => {
+    const el = e.target.closest(".tip");
+    if (el) vis(el);
+  });
+  document.addEventListener("focusout", (e) => {
+    const el = e.target.closest(".tip");
+    if (el) skjul(el);
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") skjul(null); });
+  window.addEventListener("scroll", () => skjul(null), { passive: true });
+})();
+</script>

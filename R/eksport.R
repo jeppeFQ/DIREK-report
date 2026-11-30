@@ -1,3 +1,4 @@
+
 # =============================================================================
 # eksport.R
 # Skriver de aggregerede tabeller til data/ i det fælles format.

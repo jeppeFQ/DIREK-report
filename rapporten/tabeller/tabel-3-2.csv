@@ -1,0 +1,12 @@
+panel,variabel,gns_2012,median_2012,sd_2012,minmax_2012,gns_2022,median_2022,sd_2022,minmax_2022
+Panel A: Niveau (andele i procent),Andel kvinder (%),51,53,26,0–100,51,54,26,0–100
+Panel A: Niveau (andele i procent),Andel indvandrere/efterk. (%),8,5,10,0–100,13,8,14,0–100
+Panel A: Niveau (andele i procent),Andel seniorer 55+ (%),20,20,11,0–82,28,26,13,0–100
+Panel A: Niveau (andele i procent),Andel indv. kvinder (%),4,2,6,0–75,7,4,9,0–100
+Panel A: Niveau (andele i procent),Andel senior indv. kv. (%),<1,<1,<1,0–19,1,<1,2,0–28
+Panel A: Niveau (andele i procent),Novemberansættelser,153,86,305,50–9.160,162,90,365,5–11.364
+Panel A: Niveau (andele i procent),Novemberbijob,9,3,22,0–622,9,3,29,0–915
+Panel B: Forandring 2012–2022 (procentpoint),Δ Andel kvinder (pp),–,–,–,–,"0,37","0,26","8,77","−79,57–66,67"
+Panel B: Forandring 2012–2022 (procentpoint),Δ Andel indvandrere/efterk (pp),–,–,–,–,"4,80","3,02","8,35","−57,48–85,95"
+Panel B: Forandring 2012–2022 (procentpoint),Δ Andel seniorer (pp),–,–,–,–,"6,95","6,25","11,00","−72,31–84,93"
+Panel B: Forandring 2012–2022 (procentpoint),Δ Novemberansættelser,–,–,–,–,"7,18",−1,"176,90",−4.933–7.901

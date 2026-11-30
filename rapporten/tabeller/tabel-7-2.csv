@@ -1,55 +1,86 @@
-,Model 0,Model 1,Model 2,Model 3,Model 4,Model 5,Model 6,Model 7
-(Intercept),0.142,0.790,0.912,-5.025**,-3.470,-4.605*,-5.123**,-3.430
-,(0.150),(1.143),(1.477),(1.787),(1.855),(1.844),(1.787),(1.841)
-Tid (lineær),0.417***,0.417***,0.451***,0.444***,0.446***,0.567***,0.447***,0.453***
-,(0.021),(0.020),(0.022),(0.022),(0.023),(0.060),(0.022),(0.024)
-sektor (offentlig),,-0.001,-0.006,0.038,0.225,-0.023,0.016,0.244
-,,(0.352),(0.354),(0.349),(0.356),(0.352),(0.351),(0.352)
-Størrelse (between),,,0.304,0.521*,0.443*,0.454*,0.518*,0.445*
-,,,(0.203),(0.204),(0.204),(0.204),(0.203),(0.204)
-Størrelse (within),,,0.604,-0.092,-0.083,-0.189,0.008,-0.008
-,,,(0.360),(0.623),(0.620),(0.620),(0.622),(0.631)
-Anciennitet (between),,,-0.212***,-0.064,-0.035,-0.052,-0.060,-0.038
-,,,(0.036),(0.044),(0.045),(0.044),(0.044),(0.045)
-Anciennitet (within),,,-0.232**,-0.195*,-0.173*,-0.183*,-0.202**,-0.171*
-,,,(0.073),(0.077),(0.083),(0.078),(0.076),(0.084)
-Bijob-andel (between),,,-0.005,-0.007,-0.004,-0.006,-0.006,-0.005
-,,,(0.012),(0.012),(0.012),(0.012),(0.012),(0.012)
-Bijob-andel (within),,,-0.017,-0.013,-0.011,-0.016,-0.022,-0.012
-,,,(0.025),(0.025),(0.025),(0.025),(0.025),(0.025)
-Personaleomsætning (between),,,,0.121***,0.106***,0.116***,0.119***,0.107***
-,,,,(0.021),(0.021),(0.021),(0.021),(0.021)
-Personaleomsætning (within),,,,0.074,0.068,0.083,0.059,0.066
-,,,,(0.054),(0.054),(0.054),(0.055),(0.055)
-Δ Kvindeandel (within),,,,,0.035,,0.078,
-,,,,,(0.022),,(0.066),
-Kvindeandel (between),,,,,0.003,,0.003,
-,,,,,(0.007),,(0.007),
-Δ Seniorandel (within),,,,,-0.011,,,0.013
-,,,,,(0.018),,,(0.044)
-Seniorrandel (between),,,,,-0.039***,,,-0.040***
-,,,,,(0.012),,,(0.012)
-Kvindelige seniorer tilgange (within),,,,,,-0.097*,,
-,,,,,,(0.040),,
-Kvinde tilgange (within),,,,,,-2.211,,
-,,,,,,(1.184),,
-Indvandrerandel tilgange (within),,,,,,4.493,,
-,,,,,,(3.002),,
-Kvindelige seniorer tilgange (between),,,,,,-0.076,,
-,,,,,,(0.043),,
-Kvinde tilgange (between),,,,,,-0.452,,
-,,,,,,(1.615),,
-Indvandrerandel tilgange (between),,,,,,1.201,,
-,,,,,,(3.312),,
-sektor (off.) × Δ Kvindeandel (within),,,,,,,-0.039,
-,,,,,,,(0.046),
-sektor (off.) × Δ Seniorandel (within),,,,,,,,-0.002
-,,,,,,,,(0.032)
-==SD (Intercept LBNR)==,==0.000==,==0.000==,==0.000==,==0.000==,==0.000==,==0.000==,==0.000==,==0.000==
-SD (Observations),3.914,3.712,3.632,3.586,3.567,3.562,3.568,3.560
-Num.Obs.,1358,1358,1358,1358,1358,1358,1358,1358
-ICC,-,-,-,-,-,-,-,-
-RMSE,3.91,3.71,3.63,3.59,3.57,3.56,3.57,3.56
-Branche FE,Nej,Ja,Ja,Ja,Ja,Ja,Ja,Ja
-Region FE,Nej,Ja,Ja,Ja,Ja,Ja,Ja,Ja
-Kommunetype FE,Nej,Ja,Ja,Ja,Ja,Ja,Ja,Ja
+type,led,model,estimat,se,stjerner
+koefficient,Konstant,Model 0,0.3,0.1,*
+koefficient,Konstant,Model 1,0.8,1.1,
+koefficient,Konstant,Model 2,1.1,1.0,
+koefficient,Konstant,Model 3,1.1,1.1,
+koefficient,Konstant,Model 4,1.2,1.1,
+koefficient,Tid (lineær),Model 0,0.4,0.0,***
+koefficient,Tid (lineær),Model 1,0.5,0.0,***
+koefficient,Tid (lineær),Model 2,0.5,0.0,***
+koefficient,Tid (lineær),Model 3,0.5,0.0,***
+koefficient,Tid (lineær),Model 4,0.5,0.0,***
+koefficient,Tid (kvadratisk),Model 0,0.0,0.0,
+koefficient,Tid (kvadratisk),Model 1,0.0,0.0,
+koefficient,Tid (kvadratisk),Model 2,0.0,0.0,*
+koefficient,Tid (kvadratisk),Model 3,0.0,0.0,*
+koefficient,Tid (kvadratisk),Model 4,0.0,0.0,*
+koefficient,Offentlig sektor,Model 1,0.0,0.0,*
+koefficient,Offentlig sektor,Model 2,0.0,0.0,
+koefficient,Offentlig sektor,Model 3,0.0,0.0,
+koefficient,Offentlig sektor,Model 4,0.0,0.0,
+koefficient,Størrelse – mellem,Model 2,0.3,0.2,
+koefficient,Størrelse – mellem,Model 3,0.1,0.3,
+koefficient,Størrelse – mellem,Model 4,0.2,0.3,
+koefficient,Størrelse – over tid,Model 2,0.8,0.1,***
+koefficient,Størrelse – over tid,Model 3,0.9,0.2,***
+koefficient,Størrelse – over tid,Model 4,0.9,0.2,***
+koefficient,Anciennitet – mellem,Model 2,-0.7,0.1,***
+koefficient,Anciennitet – mellem,Model 3,-0.6,0.1,***
+koefficient,Anciennitet – mellem,Model 4,-0.6,0.1,***
+koefficient,Anciennitet – over tid,Model 2,-0.8,0.1,***
+koefficient,Anciennitet – over tid,Model 3,-0.8,0.1,***
+koefficient,Anciennitet – over tid,Model 4,-0.7,0.1,***
+koefficient,Bijob-andel – mellem,Model 2,0.0,0.1,
+koefficient,Bijob-andel – mellem,Model 3,0.0,0.1,
+koefficient,Bijob-andel – mellem,Model 4,0.0,0.1,
+koefficient,Bijob-andel – over tid,Model 2,0.0,0.1,
+koefficient,Bijob-andel – over tid,Model 3,0.0,0.1,
+koefficient,Bijob-andel – over tid,Model 4,0.0,0.1,
+koefficient,Personaleomsætning – mellem,Model 3,0.8,0.7,
+koefficient,Personaleomsætning – mellem,Model 4,0.5,0.7,
+koefficient,Personaleomsætning – over tid,Model 3,-0.3,0.2,
+koefficient,Personaleomsætning – over tid,Model 4,-0.3,0.2,
+koefficient,Kvindeandel – mellem,Model 4,0.1,0.2,
+koefficient,Kvindeandel – over tid,Model 4,-0.2,0.2,
+koefficient,Seniorandel – mellem,Model 4,-0.2,0.1,
+koefficient,Seniorandel – over tid,Model 4,-0.2,0.1,**
+statistik,Spredning mellem arbejdspladser (SD),Model 0,2.8,,
+statistik,Spredning mellem arbejdspladser (SD),Model 1,2.1,,
+statistik,Spredning mellem arbejdspladser (SD),Model 2,2.0,,
+statistik,Spredning mellem arbejdspladser (SD),Model 3,2.0,,
+statistik,Spredning mellem arbejdspladser (SD),Model 4,2.0,,
+statistik,Spredning over tid (SD),Model 0,2.2,,
+statistik,Spredning over tid (SD),Model 1,2.2,,
+statistik,Spredning over tid (SD),Model 2,2.2,,
+statistik,Spredning over tid (SD),Model 3,2.2,,
+statistik,Spredning over tid (SD),Model 4,2.2,,
+statistik,Antal arbejdsplads-år,Model 0,5294,,
+statistik,Antal arbejdsplads-år,Model 1,5294,,
+statistik,Antal arbejdsplads-år,Model 2,5294,,
+statistik,Antal arbejdsplads-år,Model 3,5294,,
+statistik,Antal arbejdsplads-år,Model 4,5294,,
+statistik,ICC,Model 0,0.6,,
+statistik,ICC,Model 1,0.5,,
+statistik,ICC,Model 2,0.5,,
+statistik,ICC,Model 3,0.5,,
+statistik,ICC,Model 4,0.5,,
+statistik,RMSE,Model 0,2.0,,
+statistik,RMSE,Model 1,2.0,,
+statistik,RMSE,Model 2,2.0,,
+statistik,RMSE,Model 3,2.0,,
+statistik,RMSE,Model 4,2.0,,
+statistik,Kontrol for branche,Model 0,Nej,,
+statistik,Kontrol for branche,Model 1,Ja,,
+statistik,Kontrol for branche,Model 2,Ja,,
+statistik,Kontrol for branche,Model 3,Ja,,
+statistik,Kontrol for branche,Model 4,Ja,,
+statistik,Kontrol for region,Model 0,Nej,,
+statistik,Kontrol for region,Model 1,Ja,,
+statistik,Kontrol for region,Model 2,Ja,,
+statistik,Kontrol for region,Model 3,Ja,,
+statistik,Kontrol for region,Model 4,Ja,,
+statistik,Kontrol for kommunetype,Model 0,Nej,,
+statistik,Kontrol for kommunetype,Model 1,Ja,,
+statistik,Kontrol for kommunetype,Model 2,Ja,,
+statistik,Kontrol for kommunetype,Model 3,Ja,,
+statistik,Kontrol for kommunetype,Model 4,Ja,,

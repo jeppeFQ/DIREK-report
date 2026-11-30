@@ -1,0 +1,34 @@
+---
+title: "Bilag B: Kontrolmodeller (fixed effects)"
+---
+
+```{r}
+#| include: false
+source("R/side_opsaetning.R")
+```
+
+Tabellerne viser kontrolmodellerne (fixed effects), som teksten henviser til som "kontrolmodellen". Modellerne sammenligner kun den samme arbejdsplads med sig selv over tid, så alle forhold ved arbejdspladsen, der ikke ændrer sig, er holdt konstant. Specifikationen står i [bilag A](bilag-a.qmd).
+
+```{r}
+#| label: tabel-b-1
+rapporttabel("B.1", titel = "Kontrolmodel for kvindeandelen, alle store og mandsdominerede arbejdspladser, 2012–2022")
+```
+
+```{r}
+#| label: tabel-b-2
+rapporttabel("B.2", titel = "Kontrolmodel for mandeandelen på kvindedominerede arbejdspladser, 2012–2022")
+```
+
+```{r}
+#| label: tabel-b-3
+rapporttabel("B.3", titel = "Kontrolmodel for seniorandelen, alle store arbejdspladser og arbejdspladser med lav seniorandel, 2012–2022")
+```
+
+```{r}
+#| label: tabel-b-4
+rapporttabel("B.4", titel = "Kontrolmodel for indvandrerandelen, alle store arbejdspladser og arbejdspladser med meget få indvandrere, 2012–2022")
+```
+
+::: note
+Note: Afhængig variabel i procentpoint (0–100). Størrelse, anciennitet, bijob-andel og personaleomsætning er standardiseret som i hybridmodellen. Andelene af de øvrige grupper indgår som andele (0–1), så koefficienten viser ændringen i procentpoint, hvis andelen går fra 0 til 1. Årsindikatorerne viser forskellen til 2012 på den samme arbejdsplads. Klyngerobuste standardfejl (arbejdsplads) i parentes. \* p \< 0,05; \*\* p \< 0,01; \*\*\* p \< 0,001.
+:::

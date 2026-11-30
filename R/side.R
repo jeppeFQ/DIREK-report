@@ -85,89 +85,7 @@ tabel_ramme <- function(tabel, titel) {
   )
 }
 
-# Rapportens tabeller ---------------------------------------------------------------------
-
-#' En af rapportens beskrivende tabeller fra en CSV-fil. Første række er
-#' kolonneoverskrifter; første kolonne er rækkeoverskrifter.
-rapporttabel <- function(fil, titel, klasse = NULL) {
-  d <- laes_rapporttabel(fil)
-  hoved <- unlist(d[1, ], use.names = FALSE)
-  krop <- d[-1, ]
-  thead <- htmltools::tags$thead(htmltools::tags$tr(
-    purrr::map(hoved, \(h) htmltools::tags$th(scope = "col", htmltools::HTML(celle_html(h))))
-  ))
-  tbody <- htmltools::tags$tbody(purrr::map(seq_len(nrow(krop)), \(i) {
-    celler <- unlist(krop[i, ], use.names = FALSE)
-    htmltools::tags$tr(
-      htmltools::tags$th(scope = "row", htmltools::HTML(celle_html(celler[1]))),
-      purrr::map(celler[-1], \(x) htmltools::tags$td(htmltools::HTML(celle_html(x))))
-    )
-  }))
-  tabel_ramme(
-    htmltools::tags$table(
-      class = paste(c("rapporttabel", klasse), collapse = " "),
-      `data-quarto-disable-processing` = "true",
-      htmltools::tags$caption(titel),
-      thead, tbody
-    ),
-    titel
-  )
-}
-
-# Rækker under koefficienterne i regressionstabellerne (modelstatistik).
-STATISTIKRAEKKER <- c("SD (Intercept LBNR)", "SD (Observations)", "Num.Obs.", "ICC", "RMSE",
-                      "Branche FE", "Region FE", "Kommunetype FE")
-
-#' En af rapportens regressionstabeller fra en CSV-fil. Rækker uden navn er
-#' standardfejl og vises under koefficienten.
-regressionstabel <- function(fil, titel) {
-  d <- laes_rapporttabel(fil)
-  hoved <- unlist(d[1, ], use.names = FALSE)
-  krop <- d[-1, ]
-  navne <- gsub("==", "", krop[[1]], fixed = TRUE)
-  foerste_statistik <- which(navne %in% STATISTIKRAEKKER)[1]
-
-  raekker <- purrr::map(seq_len(nrow(krop)), \(i) {
-    celler <- unlist(krop[i, ], use.names = FALSE)
-    klasse <- c(
-      if (celler[1] == "") "standardfejl",
-      if (!is.na(foerste_statistik) && i == foerste_statistik) "foerste-statistik",
-      if (!is.na(foerste_statistik) && i >= foerste_statistik) "statistik"
-    )
-    htmltools::tags$tr(
-      class = if (length(klasse)) paste(klasse, collapse = " "),
-      htmltools::tags$th(scope = "row", htmltools::HTML(celle_html(celler[1]))),
-      purrr::map(celler[-1], \(x) htmltools::tags$td(htmltools::HTML(celle_html(x))))
-    )
-  })
-  tabel_ramme(
-    htmltools::tags$table(
-      class = "rapporttabel regressionstabel",
-      `data-quarto-disable-processing` = "true",
-      htmltools::tags$caption(titel),
-      htmltools::tags$thead(htmltools::tags$tr(
-        purrr::map(hoved, \(h) htmltools::tags$th(scope = "col", h))
-      )),
-      htmltools::tags$tbody(raekker)
-    ),
-    titel
-  )
-}
-
-# Rapportens figurer ----------------------------------------------------------------------
-
-#' En af rapportens figurer (originalfigurerne som SVG) med billedtekst og
-#' alternativ tekst. Flere filer vises under hinanden i samme figur.
-rapportfigur <- function(titel, filer, alt) {
-  stopifnot(length(filer) == length(alt))
-  htmltools::tags$figure(
-    class = "rapportfigur",
-    htmltools::tags$figcaption(titel),
-    purrr::map2(filer, alt, \(f, a) {
-      htmltools::tags$img(src = f, alt = a, loading = "lazy", decoding = "async")
-    })
-  )
-}
+# Rapportens tabeller og figurer ligger i rapport.R og rapport_tabeller.R.
 
 # Figurer i to udgaver -------------------------------------------------------------------------
 
@@ -226,7 +144,7 @@ responsiv_figur <- function(lav, titel, alt, bred = c(9, 3.6), smal = c(3.8, 8),
 #' @param titel Overskrift på boksen.
 tal_som_tabel <- function(df, titel = "Vis tallene som tabel") {
   # Kolonner, hvor alle celler er tal (eller "–"), højrestilles med tabelcifre.
-  er_tal <- purrr::map_lgl(df, \(x) all(grepl("^[−+0-9]", x) | x == "–"))
+  er_tal <- purrr::map_lgl(df, \(x) all(grepl("^[−+0-9]", x) | x %in% c("–", "Skjult")))
   er_tal[1] <- FALSE
   htmltools::tags$details(
     class = "tal-tabel",
@@ -263,7 +181,9 @@ KAPITLER <- tibble::tribble(
   "06-seniorer.qmd",              "seniorer",
   "07-indvandrere.qmd",           "indvandrere",
   "08-veje-mod-diversitet.qmd",   NA,
-  "bilag-a.qmd",                  NA
+  "bilag-a.qmd",                  NA,
+  "bilag-b.qmd",                  NA,
+  "referencer.qmd",               NA
 )
 
 #' Liste over rapportens kapitler med links.
@@ -383,7 +303,7 @@ dataformat_tabel <- function(tabel, metadata) {
 #' @param kode Vis første kolonne som kode (fx kolonnenavne).
 #' @param datatal Cellerne er tal fra barometerets data (klassen datatal).
 simpel_tabel <- function(df, titel, kode = FALSE, datatal = FALSE, klasse = "datatabel") {
-  er_tal <- purrr::map_lgl(df, \(x) all(grepl("^[−+0-9]", x) | x == "–"))
+  er_tal <- purrr::map_lgl(df, \(x) all(grepl("^[−+0-9]", x) | x %in% c("–", "Skjult")))
   er_tal[1] <- FALSE
   celleklasse <- \(tal) {
     k <- c(if (datatal) "datatal", if (tal) "tal")

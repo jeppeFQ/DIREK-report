@@ -1,0 +1,33 @@
+type,led,model,estimat,se,stjerner
+variabel,Størrelse (log),Alle store arbejdspladser,0.9142,0.1514,***
+variabel,Anciennitet,Alle store arbejdspladser,-0.7359,0.112,***
+variabel,Bijob-andel,Alle store arbejdspladser,0.168,0.072,*
+variabel,Personaleomsætning,Alle store arbejdspladser,0.0419,0.0724,
+variabel,Kvindeandel,Alle store arbejdspladser,-1.5612,1.2117,
+variabel,Seniorandel,Alle store arbejdspladser,-2.3856,0.6724,***
+aar,År 2013,Alle store arbejdspladser,0.2865,0.0417,***
+aar,År 2014,Alle store arbejdspladser,0.7456,0.0505,***
+aar,År 2015,Alle store arbejdspladser,1.1794,0.0603,***
+aar,År 2016,Alle store arbejdspladser,1.6111,0.0719,***
+aar,År 2017,Alle store arbejdspladser,2.2528,0.0811,***
+aar,År 2018,Alle store arbejdspladser,2.6227,0.0889,***
+aar,År 2019,Alle store arbejdspladser,3.039,0.0989,***
+aar,År 2020,Alle store arbejdspladser,3.7602,0.1089,***
+aar,År 2021,Alle store arbejdspladser,4.5845,0.1194,***
+aar,År 2022,Alle store arbejdspladser,5.4705,0.1236,***
+variabel,Størrelse (log),Meget få indvandrere,0.9314,0.3613,**
+variabel,Anciennitet,Meget få indvandrere,-0.697,0.2486,**
+variabel,Bijob-andel,Meget få indvandrere,0.0107,0.086,
+variabel,Personaleomsætning,Meget få indvandrere,-0.3073,0.3481,
+variabel,Kvindeandel,Meget få indvandrere,-0.6618,1.7546,
+variabel,Seniorandel,Meget få indvandrere,-2.1933,2.1671,
+aar,År 2013,Meget få indvandrere,0.7951,0.1268,***
+aar,År 2014,Meget få indvandrere,1.177,0.1328,***
+aar,År 2015,Meget få indvandrere,1.5147,0.1346,***
+aar,År 2016,Meget få indvandrere,1.9195,0.1558,***
+aar,År 2017,Meget få indvandrere,2.4998,0.209,***
+aar,År 2018,Meget få indvandrere,2.787,0.2208,***
+aar,År 2019,Meget få indvandrere,3.0778,0.2367,***
+aar,År 2020,Meget få indvandrere,3.3161,0.2628,***
+aar,År 2021,Meget få indvandrere,3.8388,0.3052,***
+aar,År 2022,Meget få indvandrere,4.3596,0.2964,***

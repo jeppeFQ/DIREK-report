@@ -1,5 +1,5 @@
 ---
-title: "Kapitel 6: Stabilitet og forandring på arbejdspladser med få seniorer"
+title: "Kapitel 6: Stabilitet og forandring p\u00e5 arbejdspladser med f\u00e5 seniorer"
 ---
 
 ```{r}
@@ -7,144 +7,114 @@ title: "Kapitel 6: Stabilitet og forandring på arbejdspladser med få seniorer"
 source("R/side_opsaetning.R")
 ```
 
-I dette kapitel beskriver vi fordelingen af seniorer på de større danske arbejdspladser. Vi afgrænser seniorer til 55+ årige (se [kapitel 2](02-metode.qmd)). I det første afsnit beskriver vi andelen af 55+ årige på de større danske arbejdspladser, herunder de arbejdspladser, der i 2012 havde under 5% seniorer ansat. Dernæst beskriver vi forandringen i seniorandelen fra 2012 til 2022 på disse arbejdspladser. Vores hovedinteresse er, hvilke arbejdspladser, der “lykkes” med at forøge andelen af seniorer over en tiårig periode. I det tredje afsnit beskriver vi faktorer, der kan være med til at forklare stigningen i andelen af seniorer på disse (tidligere) nærmest seniorfri arbejdssteder.
+I dette kapitel beskriver vi fordelingen af seniorer på de større danske arbejdspladser. Vi afgrænser seniorer til 55+ årige (se kapitel 2). I det første afsnit beskriver vi andelen af 55+ årige på de større danske arbejdspladser, herunder de arbejdspladser, der i 2012 havde under 5 procent seniorer ansat. Dernæst beskriver vi forandringen i seniorandelen fra 2012 til 2022 på disse arbejdspladser. Vores hovedinteresse er, hvilke arbejdspladser der øger andelen af seniorer over en tiårig periode. I det tredje afsnit beskriver vi faktorer, der kan være med til at forklare stigningen i andelen af seniorer på disse nærmest seniorfri arbejdspladser.
 
-## Andelen af seniorer på de større danske arbejdspladser 
+## Andelen af seniorer på de større danske arbejdspladser
 
-Mens kønssammensætningen på de store danske arbejdspladser er forblevet bemærkelsesværdigt stabil over perioden (se kapitel 2), har alderssammensætningen som vist i [kapitel 3](03-store-arbejdspladser.qmd) gennemgået en markant forandring, se figur 6.1. Andelen af seniorer (55+ år) er steget med gennemsnitligt 6,95 procentpoint på tværs af alle 7.225 større arbejdspladser i vores analyse. I dette kapitel fokuserer vi specifikt på de 657 arbejdspladser, hvor seniorer udgør en mærkbar minoritet (defineret som en seniorandel under 5%) og undersøger, i hvilken grad disse arbejdspladser har bevæget sig mod en mere aldersmæssigt balanceret sammensætning.
-
-<!-- TODO: "(se kapitel 2)" – kønssammensætningens stabilitet beskrives i kapitel 3 (og 4). TODO web: "se figur 6.1" – figuren står lige under. -->
+Mens kønssammensætningen på de store danske arbejdspladser er forblevet bemærkelsesværdigt stabil over perioden (se kapitel 3 og 4), har alderssammensætningen som vist i kapitel 3 gennemgået en markant forandring, se [figur 6.1](#figur-6-1). Andelen af seniorer (55+ år) er steget med gennemsnitligt 6,95 procentpoint på tværs af alle 7.225 større arbejdspladser i vores analyse. I dette kapitel fokuserer vi specifikt på de 657 arbejdspladser, hvor seniorer udgør et meget lille mindretal (defineret som en seniorandel under 5 procent) og undersøger, i hvilken grad disse arbejdspladser har bevæget sig mod en mere aldersmæssigt balanceret sammensætning.
 
 ```{r}
-rapportfigur(
-  titel = "Figur 6.1: Fordeling af seniorandelen på store arbejdspladser, 2012 (top) og 2022 (bund)",
-  filer = c("figurer/figur-6-1-a.svg", "figurer/figur-6-1-b.svg"),
-  alt = c("Histogram for 2012 over andelen af seniorer (55 år og derover) på de store arbejdspladser. En stiplet lodret linje markerer 5 %. De fleste arbejdspladser har en seniorandel mellem 10 og 30 %.", "Histogram for 2022 over samme fordeling. Fordelingen er rykket mod højre, så flere arbejdspladser har en højere seniorandel end i 2012.")
-)
+#| label: figur-6-1
+rapportfigur("6.1", titel = "Fordeling af seniorandelen på store arbejdspladser, 2012 (top) og 2022 (bund)")
 ```
 
-I 2012 var der 657 arbejdssteder med en seniorandel under 5%, men dette tal faldt til 348 i 2022.[^9] Sammenlignet med kønsanalyserne er der altså tale om en langt mere dynamisk udvikling, hvor en stor del af arbejdspladserne har bevæget sig væk fra en meget lav seniorrepræsentation. Denne bevægelse afspejler i vid udstrækning den demografiske udvikling, hvor arbejdsstyrken er aldret, og hvor flere seniorer forbliver i beskæftigelse, men som vi skal se, varierer hastigheden og omfanget af denne forandring betydeligt på tværs af brancher og geografi.
+I 2012 var der 657 arbejdspladser med en seniorandel under 5 procent, men dette tal faldt til 348 i 2022.[^1] Sammenlignet med kønsanalyserne er der altså tale om en langt mere dynamisk udvikling, hvor en stor del af arbejdspladserne har bevæget sig væk fra en meget lav seniorrepræsentation. Denne bevægelse afspejler i vid udstrækning den demografiske udvikling, hvor arbejdsstyrken er aldret, og hvor flere seniorer forbliver i beskæftigelse, men som vi viser her, varierer hastigheden og omfanget af denne forandring betydeligt på tværs af brancher og geografi.
 
-Geografisk er de 657 arbejdssteder med lav seniorrepræsentation i 2012 fordelt med en markant koncentration i Region Hovedstaden (291), efterfulgt af Region Midtjylland (143), Region Syddanmark (114), Region Sjælland (63) og Region Nordjylland (45). Hovedstadsområdet rummer altså 44% af disse arbejdspladser, se figur 6.2. Dette hænger formentlig sammen med, at hovedstadsområdet har en yngre erhvervsstruktur med en koncentration af brancher som it, medier, reklame og hotel- og restaurationsvirksomhed, der traditionelt tiltrækker en yngre arbejdsstyrke.
-
-<!-- TODO web: "se figur 6.2" – figuren står lige under. -->
+Geografisk er de 657 arbejdspladser med lav seniorrepræsentation i 2012 fordelt med en markant koncentration i Region Hovedstaden (291), efterfulgt af Region Midtjylland (143), Region Syddanmark (114), Region Sjælland (63) og Region Nordjylland (45). Hovedstadsområdet rummer altså 44 procent af disse arbejdspladser, se [figur 6.2](#figur-6-2). Dette hænger formentlig sammen med, at hovedstadsområdet har en yngre erhvervsstruktur med en koncentration af brancher som it, medier, reklame og hotel- og restaurationsvirksomhed, der traditionelt tiltrækker en yngre arbejdsstyrke.
 
 ```{r}
-rapportfigur(
-  titel = "Figur 6.2: Regional fordeling af arbejdspladser med lav seniorrepræsentation (<5%)",
-  filer = c("figurer/figur-6-2.svg"),
-  alt = c("To kort over regionerne. Kort A viser de 657 arbejdspladser med under 5 % seniorer i 2012: 291 i Region Hovedstaden, 143 i Region Midtjylland, 114 i Region Syddanmark, 63 i Region Sjælland og 45 i Region Nordjylland. Kort B viser de 373, der hævede seniorandelen til over 5 %.")
-)
+#| label: figur-6-2
+rapportfigur("6.2", titel = "Regional fordeling af arbejdspladser med lav seniorrepræsentation (<5%)")
 ```
 
-Branchefordelingen bekræfter dette billede. Handel tegner sig for hele 270 af de 657 arbejdssteder (over 40%) efterfulgt af hoteller og restauranter (99), kultur og fritid (38), it- og informationstjenester (31), rejsebureauer, rengøring og anden operationel service (31), forlag, tv og radio (27), sociale institutioner (23), reklame og øvrig erhvervsservice (22), rådgivning (20), transport (18), føde-, drikke- og tobaksvareindustri (12) og undervisning (10). De resterende brancher havde færre end ti arbejdspladser, se figur 6.3. Det er bemærkelsesværdigt, at branchefordelingen er langt bredere end for de kønsskæve arbejdspladser. Lav seniorrepræsentation er derfor ikke begrænset til én eller to sektorer, men er et fænomen, der går på tværs af en vifte af brancher.
+::: note
+Note: Tallene på kortet angiver antal arbejdspladser i regionen og i parentes regionens andel af alle arbejdspladser i gruppen, ikke af regionens arbejdspladser i alt.
+:::
 
-<!-- TODO web: "se figur 6.3" – figuren står lige under. -->
+Branchefordelingen understøtter dette billede. Handel tegner sig for hele 270 af de 657 arbejdspladser (over 40 procent) efterfulgt af hoteller og restauranter (99), kultur og fritid (38), it- og informationstjenester (31), se [figur 6.3](#figur-6-3). Det er bemærkelsesværdigt, at branchefordelingen er langt bredere end for de kønsskæve arbejdspladser. Lav seniorrepræsentation er derfor ikke begrænset til én eller to sektorer, men er et fænomen, der går på tværs af en række af brancher.
 
 ```{r}
-rapportfigur(
-  titel = "Figur 6.3: Branchefordeling af arbejdspladser med lav seniorrepræsentation, 2012",
-  filer = c("figurer/figur-6-3.svg"),
-  alt = c("Vandret søjlediagram over arbejdspladser med lav seniorrepræsentation i 2012 fordelt på brancher. Handel har flest (270), efterfulgt af hoteller og restauranter (99), kultur og fritid samt it- og informationstjenester.")
-)
+#| label: figur-6-3
+rapportfigur("6.3", titel = "Branchefordeling af arbejdspladser med lav seniorrepræsentation, 2012")
 ```
 
-## Forandringen af andel af seniorer på arbejdspladser med meget få seniorer 
+## Forandringen af andel af seniorer på arbejdspladser med meget få seniorer
 
-Af de 657 arbejdssteder med en seniorandel under 5% i 2012 øgede 373 deres seniorandel til over 5% i løbet af perioden, se figur 6.4. Yderligere 205 øgede deres seniorandel, men forblev under grænsen. Omvendt fik 79 arbejdssteder en endnu lavere seniorandel, hvilket viser, at der trods den overordnede tendens fortsat er arbejdspladser, der bevæger sig i den modsatte retning, se figur 5.2.
+Af de 657 arbejdspladser med en seniorandel under 5 procent i 2012 øgede 373 deres seniorandel til over 5 procent i løbet af perioden, se [figur 6.4](#figur-6-4). Yderligere 205 øgede deres seniorandel, men forblev under grænsen. Omvendt fik 79 arbejdspladser en endnu lavere seniorandel, hvilket viser, at der trods den overordnede tendens fortsat er arbejdspladser, der bevæger sig i den modsatte retning.
 
-<!-- TODO: "se figur 5.2" i slutningen af afsnittet passer ikke – figur 5.2 handler om kvindedominerede arbejdspladser (formentlig figur 6.4). TODO web: "se figur 6.4" – figuren står efter næste afsnit. -->
-
-På tværs af alle 657 arbejdssteder med lav seniorrepræsentation i 2012 var den gennemsnitlige ændring i seniorandelen +6 procentpoint (fra 2% til 8%). Den gennemsnitlige ændring i antallet af senioransatte var +7, og den gennemsnitlige ændring i arbejdspladsstørrelsen var +8 (fra 120 til 128 ansatte). Stigningen i antallet af seniorer (+7) er næsten identisk med stigningen i den samlede størrelse (+8). “Senior” er dog i modsætning til de andre kategorier dynamisk. Vi kan derfor ikke med disse data alene afgøre om det er nyansatte seniorer eller ansatte, der naturligt bliver ældrer, som driver de ændringer vi ser over perioden.
+På tværs af alle 657 arbejdspladser med lav seniorrepræsentation i 2012 var den gennemsnitlige ændring i seniorandelen +6 procentpoint (fra 2 procent til 8 procent). Den gennemsnitlige ændring i antallet af senioransatte var +7, og den gennemsnitlige ændring i arbejdspladsstørrelsen var +16 (fra 120 til 136 ansatte). Stigningen i antallet af seniorer (+7) er næsten identisk med stigningen i den samlede størrelse (+8). “Senior” er dog i modsætning til de andre kategorier dynamisk. Vi kan derfor ikke med disse data alene afgøre, om det er nyansatte seniorer, eller ansatte, der naturligt bliver ældre (en “mangel” på forandring), der står bag de ændringer, vi ser over perioden.
 
 ```{r}
-rapportfigur(
-  titel = "Figur 6.4: Forandring i seniorandelen på arbejdspladser med lav seniorrepræsentation, 2012–2022",
-  filer = c("figurer/figur-6-4.svg"),
-  alt = c("Histogram over forandringen i seniorandelen fra 2012 til 2022 for arbejdspladser med lav seniorrepræsentation, fra omkring −0,05 til 0,2. De fleste arbejdspladser fik en lidt højere seniorandel.")
-)
+#| label: figur-6-4
+rapportfigur("6.4", titel = "Forandring i seniorandelen på arbejdspladser med lav seniorrepræsentation, 2012–2022")
 ```
 
-Ser vi endeligt på de arbejdssteder, der har hævet deres seniorandel med mindst 10 procentpoint, identificerer vi 155 sådanne arbejdspladser. Den gennemsnitlige ændring i seniorandelen for denne gruppe var +17 procentpoint, fra 3% til 20%. Den gennemsnitlige ændring i antallet af senioransatte var +14, og den gennemsnitlige ændring i arbejdspladsstørrelsen var −3 (fra 99 til 96 ansatte).
+Ser vi endeligt på de arbejdspladser, der har hævet deres seniorandel med mindst 10 procentpoint, identificerer vi 155 sådanne arbejdspladser. Den gennemsnitlige ændring i seniorandelen for denne gruppe var +17 procentpoint, fra 3 procent til 20 procent. Den gennemsnitlige ændring i antallet af senioransatte var +14, og den gennemsnitlige ændring i arbejdspladsstørrelsen var +2 (fra 97 til 99 ansatte).
 
 Mønsteret fra den bredere gruppe forstærkes her. Arbejdspladserne er skrumpet en smule, mens antallet af seniorer er steget markant. En stigning på 14 seniorer kombineret med et samlet fald på 3 ansatte indikerer en mekanisk aldring af arbejdspladsen. Der er altså tale om en betydelig kompositionel udvikling, hvor arbejdspladsen fastholder sin størrelse nogenlunde, men ændrer sin aldersprofil markant.
 
-Geografisk er de 155 arbejdspladser fordelt med Region Hovedstaden (65) som den mest repræsenterede, efterfulgt af Region Midtjylland (33), Region Syddanmark (29), Region Sjælland (16) og Region Nordjylland (12). Region Hovedstaden tegner sig for 42% af denne gruppe, se figur 6.5.
-
-<!-- TODO web: "se figur 6.5" – figuren står lige under. -->
+Geografisk er de 155 arbejdspladser fordelt med Region Hovedstaden (65) som den mest repræsenterede, efterfulgt af Region Midtjylland (33), Region Syddanmark (29), Region Sjælland (16) og Region Nordjylland (12). Region Hovedstaden tegner sig for 42 procent af denne gruppe, se [figur 6.5](#figur-6-5).
 
 ```{r}
-rapportfigur(
-  titel = "Figur 6.5: Regional fordeling af arbejdspladser der hævede seniorandelen med ≥10 pp",
-  filer = c("figurer/figur-6-5.svg"),
-  alt = c("To kort over regionerne. Kort A viser de 657 arbejdspladser med under 5 % seniorer i 2012. Kort B viser de 155, der hævede seniorandelen med mindst 10 procentpoint: 65 i Region Hovedstaden, 33 i Region Midtjylland, 29 i Region Syddanmark, 16 i Region Sjælland og 12 i Region Nordjylland.")
-)
+#| label: figur-6-5
+rapportfigur("6.5", titel = "Regional fordeling af arbejdspladser der hævede seniorandelen med ≥10 pp")
 ```
 
-Branchefordelingen er her mere koncentreret end for den bredere gruppe. Handel tegner sig for 53 af de 155 arbejdspladser (34%), efterfulgt af hoteller og restauranter (9), forlag, tv og radio (9) og rejsebureauer, rengøring og anden operationel service (9). De resterende brancher havde færre end ni arbejdspladser, se figur 6.6. At handel dominerer er konsistent med, at branchen udgør den største enkeltkategori blandt arbejdspladser med lav seniorrepræsentation i udgangspunktet.
+::: note
+Note: Tallene på kortet angiver antal arbejdspladser i regionen og i parentes regionens andel af alle arbejdspladser i gruppen, ikke af regionens arbejdspladser i alt.
+:::
 
-<!-- TODO web: "se figur 6.6" – figuren står lige under. -->
+Branchefordelingen er her mere koncentreret end for den bredere gruppe. Handel tegner sig for 53 af de 155 arbejdspladser (34 procent), se [figur 6.6](#figur-6-6). At handel dominerer er konsistent med, at branchen udgør den største enkeltkategori blandt arbejdspladser med lav seniorrepræsentation i udgangspunktet.
 
 ```{r}
-rapportfigur(
-  titel = "Figur 6.6: Branchefordeling af arbejdspladser der hævede seniorandelen med ≥10 pp",
-  filer = c("figurer/figur-6-6.svg"),
-  alt = c("Vandret søjlediagram over de 155 arbejdspladser, der hævede seniorandelen med mindst 10 procentpoint, fordelt på brancher. Handel har flest (53), efterfulgt af hoteller og restauranter, forlag, tv og radio samt rejsebureauer, rengøring og anden operationel service med 9 hver.")
-)
+#| label: figur-6-6
+rapportfigur("6.6", titel = "Branchefordeling af arbejdspladser der hævede seniorandelen med ≥10 pp")
 ```
 
 ## Estimering af andelen af seniorer på større arbejdspladser
 
-For aldersdimensionen estimerer vi hybridmodellen med andelen af 55+-årige som afhængig variabel, først med den fulde population af større arbejdspladser og dernæst for de “junior-dominerede” i isolation. Til forskel fra køn og herkomst er seniorstatus dynamisk, hvor en medarbejder kan blive senior, mens vedkommende er ansat, og det er derfor centralt at skelne mellem mekanisk aldring af den eksisterende arbejdsstyrke og egentlig rekruttering af seniorer udefra.
+For aldersdimensionen estimerer vi andelen af 55+-årige som afhængig variabel, først med den fulde population af større arbejdspladser og dernæst for de “junior-dominerede” alene. Til forskel fra køn og herkomst er seniorstatus dynamisk, hvor en medarbejder kan blive senior, mens vedkommende er ansat, og det er derfor centralt at skelne mellem mekanisk aldring af den eksisterende arbejdsstyrke og egentlig rekruttering af seniorer udefra.
 
-For seniorandelen tegner modellen et fundamentalt andet billede end for køn. Hvor kønssammensætningen var nærmest en fast egenskab ved arbejdspladsen, har alderen betydelig within-variation, og ICC er 0,5 (jf. [Kapitel 2](02-metode.qmd)). Altså omtrent halvdelen af variationen, der ligger inden for arbejdspladserne over tid.
+For seniorandelen tegner modellen et andet billede end for køn. Seniorandelen stiger markant: Kontrolmodellen viser, at seniorandelen på den samme arbejdsplads i 2022 i gennemsnit var 4,5 procentpoint højere end i 2012. ICC er 0,8 og dermed lidt lavere end for køn (0,9), så en lidt større del af variationen er forandring på den samme arbejdsplads over tid.
 
-Ancienniteten er den helt dominerende mekanisme, og her er forskellen på within og between særligt sigende. Between-effekten er stærk (1,117 procentpoint pr. års gennemsnitlig anciennitet), men within-effekten er endnu stærkere (1,936 procentpoint). At within-effekten overstiger between-effekten betyder, at når ancienniteten stiger inden for den samme arbejdsplads, stiger seniorandelen endnu mere, end niveauforskellen mellem arbejdspladser ellers tilsiger. Det bekræfter, at stigningen i seniorandelen primært skyldes mekanisk aldring, hvor den eksisterende arbejdsstyrke gradvist bliver ældre, snarere end ekstern rekruttering. Det er en vigtig kontrast til kønsdimensionen, hvor diversificering krævede enten vækst eller udskiftning. Aldringen sker nærmest af sig selv, så længe medarbejderne bliver. Størrelsen trækker mod en lavere seniorandel, både mellem arbejdspladser (between −1,674 procentpoint) og inden for dem (within −2,087 procentpoint), idet større arbejdspladser har en lavere seniorandel, og vækst yderligere sænker den. Personaleomsætningen har en negativ between- (−0,302 procentpoint) og en positiv within-effekt (0,124 procentpoint). Mellem arbejdspladser betyder den negative between-effekt, at arbejdspladser med generelt høj udskiftning har en lavere seniorandel, hvilket giver god mening, eftersom brancher med stor gennemstrømning af personale, typisk har en yngre medarbejderstab. Inden for den enkelte arbejdsplads peger den positive within-effekt derimod den modsatte vej. I de år, hvor en arbejdsplads øger sin udskiftning, stiger seniorandelen en smule, formentlig fordi en højere omsætning også åbner stillinger, som ældre medarbejdere kan besætte. Den samme variabel beskriver altså to forskellige forhold, nemlig at lav-omsætningsarbejdspladser samlet set har flere seniorer, mens en stigning i omsætningen på en given arbejdsplads svagt øger dens seniorandel.
+Ancienniteten er den helt dominerende forklaring. Arbejdspladser, hvor medarbejderne generelt har lang anciennitet, har en højere seniorandel (4,7 procentpoint pr. standardafvigelse), og når den gennemsnitlige anciennitet stiger på den samme arbejdsplads, stiger seniorandelen endnu mere (5,5 procentpoint). Sammenhængen holder i kontrolmodellen og er langt den stærkeste i rapporten. Når anciennitet tages med i modellen (fra Model 2), falder tidstendensen fra 0,5 til 0,1 procentpoint om året. Det er i overensstemmelse med, at stigningen i seniorandelen primært hænger sammen med, at den eksisterende arbejdsstyrke bliver ældre, snarere end med ekstern rekruttering. Det er en vigtig kontrast til kønsdimensionen. Aldringen sker nærmest af sig selv, så længe medarbejderne bliver. Størrelse og personaleomsætning spiller en mindre rolle. Arbejdspladser med generelt høj personaleomsætning har en lavere seniorandel (−1,3 procentpoint), hvilket giver god mening, eftersom brancher med stor gennemstrømning af personale typisk har en yngre medarbejderstab. Når den samme arbejdsplads vokser eller øger sin omsætning, ændrer seniorandelen sig derimod kun lidt (0,1–0,2 procentpoint), og ingen af disse sammenhænge holder i kontrolmodellen. Arbejdspladser med mange bijobs har en lidt højere seniorandel (1,6 procentpoint).
 
-Krydsdimensionerne viser et trade-off mod køn. En stigende kvindeandel hænger sammen med en lavere seniorandel (within −0,086 procentpoint), hvilket kan afspejle, at kvindelige tilgange typisk er yngre end gennemsnittet. Indvandrerandelen trækker primært mellem arbejdspladser. Arbejdspladser med generelt mange indvandrere har markant færre seniorer (between −0,082 procentpoint), hvilket afspejler den yngre aldersprofil i indvandrergruppen, mens within-effekten ikke er signifikant.
-
-Rekrutteringssammensætningen i Model 5 viser, at det især er de nytilkomnes alder, der afgør, om seniorandelen stiger. Variablene måler ikke alderen direkte, men køns- og herkomstsammensætningen af tilgangen, og begge peger samme vej. Når tilgangen i højere grad består af yngre profiler, falder seniorandelen. Det ses tydeligst for kvindetilgange (within −11,33 procentpoint) og, i samme retning, for indvandrertilgange (within −5,53 procentpoint), hvilket er konsistent med, at begge grupper i gennemsnit er yngre end den eksisterende stab. De krydsede tilgangsvariable er imidlertid stærkt indbyrdes korrelerede, da de beskriver sammensætningen af den samme tilgang (jf. [kapitel 2](02-metode.qmd)). De to koefficienter skal derfor ikke læses som isolerede, additive bidrag, men samlet som udtryk for, at en yngre tilgangsprofil (uanset hvordan den er sammensat) trækker seniorandelen ned. Selve størrelsen af de enkelte estimater bør tolkes med tilbageholdenhed. Det bekræfter, at den mekaniske aldring forudsætter, at staben ikke løbende fornys med yngre medarbejdere. Sektorinteraktionen i Model 6 er negativ (sektor × Δ indvandrerandel = −0,200 procentpoint), hvilket betyder, at trade-off’en mellem alder og herkomst er kraftigere i den offentlige sektor end i den private. En nærliggende forklaring er, at offentlige arbejdspladser i forvejen har en ældre medarbejderstab, så rekruttering af typisk yngre indvandrere skaber en større aldersmæssig kontrast. Model 7 viser et tilsvarende, om end svagere, mønster for samspillet med køn (sektor × Δ kvindeandel = −0,077 procentpoint). For seniorandelen er den offentlige sektor altså det sted, hvor dimensionerne mest spiller sammen.
-
-<!-- TODO: Tabel 6.1 og 6.2 har rækkerne "inflow_andel_kv_immi_wi" og "inflow_andel_kv_immi_bw" med variabelnavne fra koden. -->
+De øvrige dimensioner viser en tydelig afvejning mod køn. Når kvindeandelen stiger på den samme arbejdsplads, falder seniorandelen (−2,0 procentpoint pr. standardafvigelse), og sammenhængen holder i kontrolmodellen. Det kan afspejle, at de kvinder, der ansættes, typisk er yngre end gennemsnittet. Indvandrerandelen hænger også sammen med færre seniorer, både mellem arbejdspladser (−1,0 procentpoint) og på den samme arbejdsplads over tid (−0,4 procentpoint), hvilket afspejler den yngre aldersprofil blandt indvandrere og efterkommere. Begge sammenhænge holder i kontrolmodellen.
 
 ```{r}
-regressionstabel(
-  "rapporten/tabeller/tabel-6-1.csv",
-  titel = "Tabel 6.1: Hybridmodel for seniorandelen på alle store arbejdspladser, 2012–2022"
-)
+#| label: tabel-6-1
+rapporttabel("6.1", titel = "Hybridmodel for seniorandelen på alle store arbejdspladser, 2012–2022")
 ```
 
-*Note: Afhængig variabel er andel seniorer (55+ år, procentpoint, 0–100). Koefficienter med standardfejl i parentes. Tidsvarierende variable er dekomponeret i en between-komponent (arbejdspladsens gennemsnit over perioden) og en within-komponent (de årlige afvigelser fra gennemsnittet). Model 1–7 inkluderer faste effekter for branche, region og kommunetype.*
+::: note
+Note: Afhængig variabel er andel seniorer (55+ år) i procentpoint (0–100). De forklarende variable er standardiseret, så koefficienterne viser ændringen i procentpoint, når en variabel stiger med én standardafvigelse. “Mellem” angiver forskelle mellem arbejdspladser (arbejdspladsens gennemsnit over perioden), og “over tid” angiver forandring på den samme arbejdsplads (de årlige afvigelser fra gennemsnittet). Standardfejl i parentes. Estimater er afrundet til én decimal, så meget små værdier vises som 0,0. Model 1–4 inkluderer faste effekter for branche, region og kommunetype.
 
 \* p \< 0,05 \*\* p \< 0,01 \*\*\* p \< 0,001. Kilde: Danmarks Statistik, egne beregninger.
+:::
 
 ### Estimering af seniorandel på arbejdspladser med lav seniorandel (\<5 % i 2012)
 
-<!-- TODO web: Overskriften og "Sammenfatning" har niveau 3 i Word, mens kapitlets øvrige afsnit har niveau 2. Overvej niveau 2. -->
+Vi afgrænser nu modellen til de arbejdspladser, der i 2012 havde en seniorandel under 5 procent for at fokusere på rapportens egentlige interesse, nemlig de meget lidt mangfoldige arbejdspladser, der får flere seniorer. Mønstrene ligner i hovedtræk den fulde population. ICC er 0,6, så en større del af variationen end blandt alle store arbejdspladser er forandring over tid på den enkelte arbejdsplads. Det giver god mening, når de alle starter fra et meget lavt niveau og kun kan bevæge sig opad. Det interessante er dermed ikke kun, hvilke arbejdspladser der har flest seniorer, men hvor hurtigt hver enkelt bevæger sig væk fra sit lave udgangspunkt.
 
-Vi afgrænser nu modellen til de arbejdspladser, der i 2012 havde en seniorandel under 5 procent for at fokusere på rapportens egentlige interesse, nemlig de meget lidt diverse arbejdspladser, der “lykkes” med at få (relativt) flere seniorer. Mønstrene ligner i hovedtræk den fulde population, men med nogle markante afvigelser. Næsten al variation i seniorandelen er i stedet forandring over tid inden for den enkelte arbejdsplads. Det giver god mening, når de alle starter fra et meget lavt niveau, under fem procent seniorer, og kun kan bevæge sig opad. Det interessante er dermed ikke, hvilke arbejdspladser der har flest seniorer, men hvor hurtigt hver enkelt bevæger sig væk fra sit lave udgangspunkt.
-
-Ancienniteten dominerer fortsat og er endnu stærkere her end i den fulde population (within 2,55 procentpoint). Den mekaniske aldringseffekt er altså om muligt endnu mere udtalt på de arbejdspladser, der starter med den laveste seniorandel. Sektoren er derimod ikke signifikant, i kontrast til den fulde population, fordi arbejdspladserne med under 5 procent seniorer er spredt over både offentlig og privat sektor uden en systematisk sektorforskel. Within-effekten af størrelse er ikke signifikant. Den negative between-koefficient (−0,91 procentpoint) skal ikke overfortolkes, da der i denne gruppe stort set ingen stabile niveauforskelle er mellem arbejdspladserne for between-leddet at indfange (jf. noten til tabel 6.2). Hverken det svage trade-off mod køn (within 0,006) eller mod herkomst (within −0,024) er signifikant i grundmodellen. På disse arbejdspladser er aldringen så dominerende en mekanisme, at de øvrige forhold næsten ingen selvstændig rolle spiller.
-
-Den krydsede rekruttering i Model 5 nuancerer dog billedet. Når vi ser på sammensætningen af tilgangen, peger de samme to forhold i samme retning: seniorandelen falder i de år, hvor tilgangen i højere grad består af kvinder (within −7,16 procentpoint) eller af indvandrere (within −7,47 procentpoint), konsistent med, at ansættelser fra begge grupper typisk er yngre end den eksisterende stab. Da disse tilgangsvariable er indbyrdes korrelerede (jf. [kapitel 2](02-metode.qmd)), kan de tre koefficienter ikke fortolkes uafhængigt af hinanden; de udtrykker samlet, at en yngre tilgangsprofil bremser den ellers dominerende aldring. Det er værd at bemærke, at koefficienten for kvindelige indvandrere trækker svagt den modsatte vej (within 0,10 procentpoint), hvilket er foreneligt med, at netop denne undergruppe ikke nødvendigvis er ung. Dog, givet kollineariteten, bør dette enkeltestimat ikke overtolkes. På de arbejdspladser, der starter med meget få seniorer, gør det altså ingen forskel, om de er offentlige eller private.
+Ancienniteten dominerer fortsat. Når den gennemsnitlige anciennitet stiger på den samme arbejdsplads, stiger seniorandelen med 4,7–4,8 procentpoint pr. standardafvigelse, og sammenhængen holder i kontrolmodellen. Sektor, størrelse, bijobs og personaleomsætning hænger ikke sammen med seniorandelen i denne gruppe. Af de øvrige dimensioner er kun herkomst signifikant: En stigende indvandrerandel går sammen med en lidt lavere seniorandel (−0,2 procentpoint), men sammenhængen holder ikke i kontrolmodellen[^2]. På disse arbejdspladser er aldringen så dominerende en mekanisme, at de øvrige forhold næsten ingen selvstændig rolle spiller.
 
 ```{r}
-regressionstabel(
-  "rapporten/tabeller/tabel-6-2.csv",
-  titel = "Tabel 6.2: Hybridmodel for seniorandelen på arbejdspladser med lav seniorandel, 2012–2022"
-)
+#| label: tabel-6-2
+rapporttabel("6.2", titel = "Hybridmodel for seniorandelen på arbejdspladser med lav seniorandel, 2012–2022")
 ```
 
-*Note: Den forklarede variabel er andelen af seniorer (55+ år), målt i procentpoint fra 0 til 100, beregnet for de 657 arbejdspladser, der i 2012 havde under 5 % seniorer. Tal i parentes er standardfejl (et mål for, hvor sikkert det enkelte estimat er). Fordi de har betydning for, hvordan tabellen skal læses. For det første viser modellen, at de stabile niveauforskelle mellem disse arbejdspladser er så små, at de statistisk set ikke kan skelnes fra nul (i tabellen står arbejdspladsernes spredning, SD, som 0,000). Det giver god mening: arbejdspladserne i denne gruppe starter alle fra et meget lavt og næsten ens udgangspunkt og adskiller sig derfor først og fremmest i, hvor hurtigt de bevæger sig opad — ikke i deres niveau. I praksis betyder det, at modellen næsten udelukkende beskriver forandring over tid (within), og at tallene i between-kolonnerne bygger på meget lidt variation og derfor bør læses med forsigtighed. Vi har kontrolleret, at within-resultaterne er stort set de samme i en enklere model uden dette led, så de centrale konklusioner er robuste. ICC angiver, hvor stor en del af variationen der ligger mellem arbejdspladser frem for inden for dem over tid. Fordi niveauforskellene mellem arbejdspladserne her er nul (jf. ovenfor), er ICC også nul. Det skal læses som, at variationen næsten udelukkende handler om forandring over tid.*
+::: note
+Note: Afhængig variabel er andel seniorer (55+ år) i procentpoint (0–100), beregnet for de 657 arbejdspladser, der i 2012 havde under 5 % seniorer. De forklarende variable er standardiseret, så koefficienterne viser ændringen i procentpoint, når en variabel stiger med én standardafvigelse. “Mellem” angiver forskelle mellem arbejdspladser (arbejdspladsens gennemsnit over perioden), og “over tid” angiver forandring på den samme arbejdsplads (de årlige afvigelser fra gennemsnittet). Standardfejl i parentes. Estimater er afrundet til én decimal, så meget små værdier vises som 0,0. Model 1–4 inkluderer faste effekter for branche, region og kommunetype. ICC er 0,6, dvs. at omkring tre femtedele af den variation, modellen ikke forklarer, ligger mellem arbejdspladserne, og resten er forandring over tid.
 
-<!-- TODO: Noten til tabel 6.2 indeholder en ufuldstændig sætning ("Fordi de har betydning for, hvordan tabellen skal læses."). Rækkerne SD, Num.Obs. og ICC er gulmarkeret i Word, og ICC står som "-" i Model 3-7. -->
-
-*\* p \< 0,05 \*\* p \< 0,01 \*\*\* p \< 0,001. Kilde: Danmarks Statistik, egne beregninger.*
+\* p \< 0,05 \*\* p \< 0,01 \*\*\* p \< 0,001. Kilde: Danmarks Statistik, egne beregninger.
+:::
 
 ### Sammenfatning
 
-Senioranalysen adskiller sig væsentligt fra kønsanalyserne. For det første er den overordnede bevægelse langt mere markant, idet antallet af arbejdspladser med en seniorandel under 5 procent næsten halveredes fra 657 til 348 over perioden. For det andet er den dominerende mekanisme en gradvis kompositionel udvikling, dvs. mekanisk aldring af den eksisterende arbejdsstyrke, snarere end vækstdrevet rekruttering som hos de mandsdominerede eller nedskalering som hos de kvindedominerede. Det bekræftes klart i modellen, hvor ancienniteten within er den stærkeste enkelteffekt (1,9 procentpoint i den fulde population og 2,5 procentpoint blandt dem med lav seniorandel). Til forskel fra køn og herkomst er seniorstatus dynamisk, og aldringen sker derfor nærmest af sig selv, så længe medarbejderne bliver.
+Senioranalysen adskiller sig væsentligt fra kønsanalyserne. For det første er den overordnede bevægelse langt mere markant, idet antallet af arbejdspladser med en seniorandel under 5 procent næsten halveredes fra 657 til 348 over perioden. For det andet er den dominerende mekanisme en gradvis kompositionel udvikling, dvs. mekanisk aldring af den eksisterende arbejdsstyrke, snarere end vækst som hos de mandsdominerede eller ændret fastholdelse som hos de kvindedominerede. Det er i overensstemmelse med modellen, hvor ancienniteten inden for arbejdspladser er den stærkeste enkelteffekt (5,5 procentpoint pr. standardafvigelse blandt alle store arbejdspladser og 4,7 procentpoint blandt dem med lav seniorandel). Til forskel fra køn og herkomst er seniorstatus dynamisk, og aldringen sker derfor nærmest af sig selv, så længe medarbejderne bliver.
 
-For de arbejdspladser, der starter fra det laveste niveau, er within-variationen særligt udtalt, da random intercept-variationen er nul, og næsten al bevægelse sker inden for arbejdspladserne over tid. Branchefordelingen er bred, med handel som den absolut dominerende branche, men med bidrag fra restauration, medier, it og en lang række andre sektorer, i modsætning til kønsanalysernes stærke sektorkoncentration. Endelig er der en markant geografisk koncentration i Region Hovedstaden, hvilket afspejler hovedstadsområdets yngre erhvervsstruktur.
+Branchefordelingen er bred, med handel som den absolut dominerende branche, men med bidrag fra restauration, medier, it og en lang række andre sektorer, i modsætning til kønsanalysernes stærke sektorkoncentration. Endelig er der en markant geografisk koncentration i Region Hovedstaden, hvilket afspejler hovedstadsområdets yngre erhvervsstruktur.
 
-[^9]: I den modsatte ende af fordelingen steg antallet af arbejdspladser med en seniorandel over 50% markant fra 50 i 2012 til 363 i 2022.
+[^1]: I den modsatte ende af fordelingen steg antallet af arbejdspladser med en seniorandel over 50% fra 50 i 2012 til 363 i 2022.
+
+[^2]: Arbejdspladser med generelt lang anciennitet har også en højere seniorandel (3,8 procentpoint pr. standardafvigelse).

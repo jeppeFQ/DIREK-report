@@ -12,19 +12,25 @@ source("R/side_opsaetning.R")
 
 {{< var rapport.forfattere >}}, {{< var rapport.aar >}}
 
-<!-- TODO: Teksten på denne side er ny tekst skrevet af Claude (bortset fra titel, undertitel og kapiteltitler). Gennemse. -->
+## Hovedresultater
+
+-   Kønssammensætningen er stabil. På de 1.265 mandsdominerede arbejdspladser steg kvindeandelen kun fra 11 til 14 procent. På de 1.065 kvindedominerede arbejdspladser steg andelen af mænd fra 10 til 13 procent.
+
+-   Seniorandelen er steget markant, fra 20 til 28 procent. Antallet af arbejdspladser med under 5 procent seniorer faldt fra 657 til 348. Stigningen hænger først og fremmest sammen med, at de medarbejdere, der allerede er ansat, bliver ældre, og kun i mindre grad med, at der ansættes seniorer udefra.
+
+-   Andelen af indvandrere og efterkommere steg fra 8 til 13 procent. Af de 679 arbejdspladser med under 1 procent i 2012 kom 521 over denne grænse. Udviklingen følger det generelle arbejdsudbud, men hænger også sammen med vækst og nyansættelser.
+
+-   Vækst kan åbne for forandring. Når mandsdominerede arbejdspladser vokser, får de flere kvinder, og når arbejdspladser generelt vokser, får de flere indvandrere og efterkommere. På de kvindedominerede arbejdspladser flytter vækst dog ikke kønsbalancen.
+
+-   Fastholdelse bevarer skævheden. Når medarbejderne bliver længe, er det typisk den dominerende gruppe, der bliver.
+
+-   Geografien sætter en grænse. Arbejdspladser uden for de store byer har sværere ved at få flere indvandrere og efterkommere.
 
 ## Indhold
 
 ```{r}
 kapitelliste(sti = "")
 ```
-
-## Om rapporten på nettet
-
-TODO?
-
-<!-- TODO: Link til rapporten som PDF, når den er udgivet. -->
 
 ## Sådan citerer du rapporten
 

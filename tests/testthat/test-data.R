@@ -5,15 +5,16 @@ datamappe <- file.path(projekt_rod, "data")
 test_that("filerne i data/ har det fælles format og består valideringen", {
   ref <- laes_referencetal(datamappe)
   f <- laes_forandring(datamappe)
-  d <- laes_diskretionering(datamappe)
   m <- laes_metadata(datamappe)
   expect_equal(names(ref), names(SKEMA$referencetal))
   expect_equal(names(f), names(SKEMA$forandring))
-  expect_equal(names(d), names(SKEMA$diskretionering))
   expect_type(m$syntetisk, "logical")
-  expect_true(all(ref$n_arbejdssteder >= m$diskretion$min_arbejdssteder))
+  expect_true(all(is.na(ref$n_arbejdssteder) | ref$n_arbejdssteder >= m$diskretion$min_arbejdssteder))
   # Hele landet findes for alle år og dimensioner (bruges af forsiden og siderne).
-  expect_equal(nrow(hele_landet(ref)), length(AAR) * nrow(DIMENSIONER))
+  expect_equal(nrow(hele_landet(ref)), dplyr::n_distinct(ref$aar) * nrow(DIMENSIONER))
+  # Barometeret viser kun det seneste år.
+  expect_true(all(ref$aar == AAR_TIL))
+  expect_true(all(f$aar_fra == AAR_FRA & f$aar_til == AAR_TIL))
 })
 
 test_that("RDS-filer (appen) giver det samme som CSV-filerne", {

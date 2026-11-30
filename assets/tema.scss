@@ -1,17 +1,25 @@
 /*-- scss:defaults --*/
 
 // Farver ---------------------------------------------------------------------
-// Farve betyder dimension: kun køn, alder og herkomst har farve (samme værdier
-// som FARVER i R/tema.R). Alt andet er blæk og grå.
-$papir: #ffffff;
-$flade: #f4f6f6;
-$blaek: #1e2a32;
-$blaek-2: #47545d;
-$daempet: #5d6a73;
-$linje: #dfe4e6;
-$koen: #0d9298;
-$alder: #a76c12;
-$herkomst: #6e3d71;
+// Farve betyder dimension: kun køn, alder og herkomst har farve. Alt andet er
+// blæk og grå. Farverne vælges i tema.yml (wada-colors) og skrives ind her af
+// R/byg_tema.R.
+// <wada-farver>
+// Dannet af R/byg_tema.R ud fra Wada-kombination 247 (tema.yml). Ret ikke her.
+$papir: #FFFFFF;
+$flade: #F5F6F6;
+$stribe: #EBECED;
+$linje: #E1E3E4;
+$kant: #C6CBCD;
+$daempet: #677479;
+$blaek-2: #526167;
+$blaek: #34454C;
+$accent: #FFDD00;
+$markering: #FFF3A6;
+$koen: #00978D;      // Benzol Green
+$alder: #BB7125;     // Raw Sienna
+$herkomst: #1C4286;  // Deep Lyons Blue
+// </wada-farver>
 
 $white: $papir;
 $body-bg: $papir;
@@ -24,7 +32,7 @@ $link-hover-color: $blaek;
 $border-color: $linje;
 $table-border-color: $linje;
 $table-striped-bg: transparent;
-$mark-bg: #fff0a3;
+$mark-bg: $markering;
 $mark-padding: 0 .12em;
 
 // Skrift ---------------------------------------------------------------------
@@ -231,7 +239,7 @@ a {
   margin: 0 0 1.75rem;
   padding: .8rem 1rem .8rem 1.1rem;
   border-left: 4px solid $blaek;
-  background: repeating-linear-gradient(135deg, $flade 0 9px, #e8eced 9px 18px);
+  background: repeating-linear-gradient(135deg, $flade 0 9px, $stribe 9px 18px);
 }
 
 // Rapportens markeringer fra Word (udkast)
@@ -347,6 +355,86 @@ main.content table:not(.rapporttabel):not(.datatabel) {
   font-family: $font-family-sans-serif;
   font-size: .85rem;
   td { font-variant-numeric: tabular-nums; }
+}
+
+// Rapportens interaktive figurer og gt-tabeller -------------------------------------------
+// Hver figur findes i en bred og en smal udgave; kun den, der passer til
+// skærmen, vises (se figur_html() i R/rapport.R).
+.interaktiv-figur {
+  .fig-smal { display: none; }
+  @media (max-width: 599.98px) {
+    .fig-bred { display: none; }
+    .fig-smal { display: block; }
+  }
+  .girafe_container_std { width: 100%; }
+  svg { max-width: 100%; height: auto; }
+}
+
+// Noter under figurer og tabeller (::: note i .qmd-filerne)
+.note, main.content .note p {
+  font-family: $font-family-sans-serif;
+  font-size: .85rem;
+  line-height: 1.45;
+  color: $daempet;
+}
+.note { margin: -1rem 0 1.75rem; }
+
+.figur-mangler .mangler-boks {
+  font-family: $font-family-sans-serif;
+  font-size: .9rem;
+  padding: 1.25rem 1.25rem;
+  border: 1px dashed $kant;
+  background: repeating-linear-gradient(135deg, $flade 0 9px, $stribe 9px 18px);
+  color: $blaek-2;
+}
+
+.rapporttabel-figur {
+  margin: 1.75rem 0 1.25rem;
+  figcaption {
+    font-family: $font-family-sans-serif;
+    font-size: .95rem;
+    font-weight: 600;
+    color: $blaek;
+    margin: 0 0 .5rem;
+    line-height: 1.35;
+  }
+  .tabel-ramme { margin: 0; }
+  // Proportionale cifre: Schibsted Groteks tabelcifre giver et bredt komma.
+  .gt_table .gt_right, .gt_table td { font-variant-numeric: normal !important; }
+  .gt_col_heading, .gt_column_spanner { font-family: $font-family-sans-serif; }
+  .gt_row, .gt_stub { vertical-align: top; }
+  tbody tr:hover > td, tbody tr:hover > th { background-color: $flade !important; }
+  .gt_sourcenote { color: $daempet; font-size: .8rem; padding-top: .5rem; }
+  .gruppe-titel { display: block; color: $blaek; }
+  .gruppe-forklaring { display: block; font-weight: 400; color: $blaek-2; font-size: .8rem; margin-top: .1rem; }
+  .se { display: block; color: $daempet; font-size: .78rem; line-height: 1.2; }
+  .stj { font-size: .7em; margin-left: .05em; color: $blaek-2; }
+  .celle-note { display: block; margin-top: .3rem; font-size: .8rem; color: $daempet; font-style: italic; }
+}
+.tabel-smal { max-width: 30rem; }
+.tabel-tekst .gt_row { white-space: normal; line-height: 1.4; overflow-wrap: break-word; hyphens: auto; }
+
+// Forklaringer, der vises, når man holder musen over (eller tabber til) et tal.
+.tip {
+  cursor: help;
+  text-decoration: underline dotted $kant;
+  text-underline-offset: .2em;
+  &:focus-visible { outline: 2px solid $blaek; outline-offset: 2px; border-radius: 2px; }
+}
+.forklaring-boble {
+  position: fixed;
+  z-index: 2000;
+  max-width: 300px;
+  padding: .5rem .65rem;
+  border-radius: 4px;
+  background: $blaek;
+  color: #fff;
+  font-family: $font-family-sans-serif;
+  font-size: .82rem;
+  line-height: 1.4;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+  pointer-events: none;
+  white-space: normal;
 }
 
 // Tal som tabel under figurer

@@ -1,0 +1,33 @@
+type,led,model,estimat,se,stjerner
+variabel,Størrelse (log),Alle store arbejdspladser,0.2039,0.1506,
+variabel,Anciennitet,Alle store arbejdspladser,5.4624,0.1415,***
+variabel,Bijob-andel,Alle store arbejdspladser,0.406,0.1786,*
+variabel,Personaleomsætning,Alle store arbejdspladser,0.0934,0.0527,
+variabel,Kvindeandel,Alle store arbejdspladser,-7.8347,1.0023,***
+variabel,Indvandrerandel,Alle store arbejdspladser,-3.464,0.9673,***
+aar,År 2013,Alle store arbejdspladser,0.0304,0.048,
+aar,År 2014,Alle store arbejdspladser,0.1515,0.062,*
+aar,År 2015,Alle store arbejdspladser,0.4874,0.0732,***
+aar,År 2016,Alle store arbejdspladser,0.8517,0.0844,***
+aar,År 2017,Alle store arbejdspladser,1.3422,0.0956,***
+aar,År 2018,Alle store arbejdspladser,1.9486,0.108,***
+aar,År 2019,Alle store arbejdspladser,2.7487,0.1222,***
+aar,År 2020,Alle store arbejdspladser,2.8392,0.1304,***
+aar,År 2021,Alle store arbejdspladser,3.6944,0.1395,***
+aar,År 2022,Alle store arbejdspladser,4.5019,0.1463,***
+variabel,Størrelse (log),Lav seniorandel,0.1086,0.2872,
+variabel,Anciennitet,Lav seniorandel,4.7206,0.378,***
+variabel,Bijob-andel,Lav seniorandel,0.018,0.157,
+variabel,Personaleomsætning,Lav seniorandel,-0.075,0.2021,
+variabel,Kvindeandel,Lav seniorandel,1.0207,1.4057,
+variabel,Indvandrerandel,Lav seniorandel,-2.1293,1.2317,
+aar,År 2013,Lav seniorandel,0.3252,0.113,**
+aar,År 2014,Lav seniorandel,0.5852,0.1408,***
+aar,År 2015,Lav seniorandel,0.8611,0.1608,***
+aar,År 2016,Lav seniorandel,1.0458,0.1814,***
+aar,År 2017,Lav seniorandel,1.4289,0.203,***
+aar,År 2018,Lav seniorandel,1.9005,0.2262,***
+aar,År 2019,Lav seniorandel,2.4892,0.2539,***
+aar,År 2020,Lav seniorandel,2.4914,0.2568,***
+aar,År 2021,Lav seniorandel,3.2648,0.258,***
+aar,År 2022,Lav seniorandel,3.8581,0.2563,***

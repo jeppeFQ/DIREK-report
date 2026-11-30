@@ -18,5 +18,4 @@ registrer_skrifter()
 
 referencetal <- laes_referencetal("data")
 forandring <- laes_forandring("data")
-diskretionering <- laes_diskretionering("data")
 metadata <- laes_metadata("data")

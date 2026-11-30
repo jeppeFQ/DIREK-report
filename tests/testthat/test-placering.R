@@ -34,10 +34,10 @@ test_that("placeringen bruger referencetallene for den fundne gruppe", {
   panel <- lav_testpanel(n_steder = 500L, seed = 5L)
   ref <- byg_eksport(panel)$referencetal
   valg <- oensket_gruppe(ALLE, "privat", ALLE, 150)
-  pl <- beregn_placering(ref, 2022L, valg, beregn_andele(150, 60, 30, 15))
+  pl <- beregn_placering(ref, AAR_TIL, valg, beregn_andele(150, 60, 30, 15))
   expect_equal(pl$dimension, DIMENSIONER$dimension)
   forventet <- ref |>
-    filter(aar == 2022L, branche == ALLE, stoerrelse == "100-249", sektor == "privat", region == ALLE)
+    filter(aar == AAR_TIL, branche == ALLE, stoerrelse == "100-249", sektor == "privat", region == ALLE)
   if (nrow(forventet) == 3) {
     sammen <- inner_join(pl, forventet, by = "dimension", suffix = c("", "_ref"))
     expect_equal(sammen$p50, sammen$p50_ref)
@@ -55,12 +55,12 @@ test_that("forandringen placeres blandt arbejdssteder med samme udgangspunkt", {
   f <- byg_eksport(panel)$forandring
   valg <- list(branche = ALLE, stoerrelse = "50-99", sektor = ALLE, region = ALLE)
   fp <- beregn_forandringsplacering(
-    f, 2012L, 2022L, valg,
+    f, AAR_FRA, AAR_TIL, valg,
     andele_start = beregn_andele(80, 8, 4, 0),
     andele_slut = beregn_andele(90, 27, 9, 9)
   )
   # Kvinder 10 % -> 30 %, seniorer 5 % -> 10 %, indvandrere 0 % -> 10 %.
   expect_equal(fp$forandring, c(20, 5, 10))
   expect_equal(fp$udgangspunkt_jer, c("lav", "mellem", "lav"))
-  expect_match(forandringstekst(fp[1, ], 2012, 2022), "er steget 20,0")
+  expect_match(forandringstekst(fp[1, ], AAR_FRA, AAR_TIL), "er steget 20,0")
 })

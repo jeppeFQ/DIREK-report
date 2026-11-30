@@ -1,0 +1,33 @@
+type,led,model,estimat,se,stjerner
+variabel,Størrelse (log),Alle store arbejdspladser,0.5571,0.1585,***
+variabel,Anciennitet,Alle store arbejdspladser,0.4845,0.1129,***
+variabel,Bijob-andel,Alle store arbejdspladser,-0.6067,0.1154,***
+variabel,Personaleomsætning,Alle store arbejdspladser,-0.0884,0.0492,
+variabel,Indvandrerandel,Alle store arbejdspladser,-1.9249,1.4763,
+variabel,Seniorandel,Alle store arbejdspladser,-6.6524,0.8369,***
+aar,År 2013,Alle store arbejdspladser,-0.0188,0.0523,
+aar,År 2014,Alle store arbejdspladser,-0.106,0.066,
+aar,År 2015,Alle store arbejdspladser,-0.0327,0.0768,
+aar,År 2016,Alle store arbejdspladser,0.0629,0.0844,
+aar,År 2017,Alle store arbejdspladser,0.2746,0.0943,**
+aar,År 2018,Alle store arbejdspladser,0.482,0.1015,***
+aar,År 2019,Alle store arbejdspladser,0.5765,0.1121,***
+aar,År 2020,Alle store arbejdspladser,0.4748,0.1236,***
+aar,År 2021,Alle store arbejdspladser,0.5429,0.1357,***
+aar,År 2022,Alle store arbejdspladser,0.6484,0.1457,***
+variabel,Størrelse (log),Mandsdominerede,0.9714,0.3515,**
+variabel,Anciennitet,Mandsdominerede,-0.2767,0.2092,
+variabel,Bijob-andel,Mandsdominerede,-0.0793,0.295,
+variabel,Personaleomsætning,Mandsdominerede,-0.3146,0.1788,
+variabel,Indvandrerandel,Mandsdominerede,1.5245,3.7433,
+variabel,Seniorandel,Mandsdominerede,-3.8187,1.4027,**
+aar,År 2013,Mandsdominerede,0.386,0.1066,***
+aar,År 2014,Mandsdominerede,0.4095,0.1286,**
+aar,År 2015,Mandsdominerede,0.5991,0.1604,***
+aar,År 2016,Mandsdominerede,0.8221,0.187,***
+aar,År 2017,Mandsdominerede,1.0683,0.2156,***
+aar,År 2018,Mandsdominerede,1.4074,0.2238,***
+aar,År 2019,Mandsdominerede,1.8389,0.2466,***
+aar,År 2020,Mandsdominerede,1.9423,0.28,***
+aar,År 2021,Mandsdominerede,2.2249,0.3156,***
+aar,År 2022,Mandsdominerede,2.6081,0.3484,***

@@ -4,26 +4,35 @@
 #
 # Farve betyder dimension: kun køn, alder og herkomst har farve, og hver
 # dimension har den samme farve overalt (siderne, appen og forsiden).
-# Paletten er afprøvet for farveblindhed (alle par, protanopi og deuteranopi)
-# og for kontrast mod hvid baggrund.
+# Standardpaletten (Wada 247) er afprøvet for farveblindhed (alle par,
+# protanopi, deuteranopi og tritanopi) og for kontrast mod hvid (mindst 3:1).
 #
 # Kræver: konstanter.R, format.R
 # =============================================================================
 
-# Farver for dimensionerne (samme rækkefølge som DIMENSIONER).
+# Farver: dimensionerne (samme rækkefølge som DIMENSIONER), blæk og flader.
+# Vælges i tema.yml (wada-colors) og skrives ind her af R/byg_tema.R.
+# Tekst bærer aldrig dimensionsfarven.
+# <wada-farver>
+# Dannet af R/byg_tema.R ud fra Wada-kombination 247 (tema.yml). Ret ikke her.
 FARVER <- c(
-  kvinder = "#0d9298",      # køn: petroleum
-  seniorer = "#a76c12",     # alder: okker
-  indvandrere = "#6e3d71"   # herkomst: blomme
+  kvinder = "#00978D",   # Benzol Green
+  seniorer = "#BB7125",   # Raw Sienna
+  indvandrere = "#1C4286"   # Deep Lyons Blue
 )
-
-# Blæk og flader (tekst bærer aldrig dimensionsfarven).
-BLAEK <- "#1e2a32"        # primær tekst
-BLAEK_2 <- "#47545d"      # sekundær tekst
-DAEMPET <- "#5d6a73"      # akser og noter
-LINJE <- "#dfe4e6"        # hårlinjer og gitter
-FLADE <- "#f4f6f6"        # rolige baggrundsflader
-PAPIR <- "#ffffff"
+PAPIR <- "#FFFFFF"
+FLADE <- "#F5F6F6"
+STRIBE <- "#EBECED"
+LINJE <- "#E1E3E4"
+KANT <- "#C6CBCD"
+DAEMPET <- "#677479"
+BLAEK_2 <- "#526167"
+BLAEK <- "#34454C"
+ACCENT <- "#FFDD00"
+MARKERING <- "#FFF3A6"
+TONE_LYS <- 0.22
+TONE_MELLEM <- 0.5
+# </wada-farver>
 
 #' Bland en farve med hvid. `andel` = 1 giver farven, 0 giver hvid.
 lysere <- function(farve, andel) {
@@ -34,8 +43,8 @@ lysere <- function(farve, andel) {
 
 # Toner til fordelingsbjælkerne: lys for 10.-90. percentil, mellem for
 # 25.-75. percentil.
-FARVER_LYS <- vapply(FARVER, lysere, character(1), andel = 0.22)
-FARVER_MELLEM <- vapply(FARVER, lysere, character(1), andel = 0.5)
+FARVER_LYS <- vapply(FARVER, lysere, character(1), andel = TONE_LYS)
+FARVER_MELLEM <- vapply(FARVER, lysere, character(1), andel = TONE_MELLEM)
 
 # Skrift ----------------------------------------------------------------------------
 

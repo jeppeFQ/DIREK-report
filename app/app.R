@@ -60,7 +60,7 @@ ui <- page_sidebar(
     width = 320,
     open = "always",
     tags$h2(class = "panel-titel", "Jeres arbejdsplads"),
-    selectInput("aar", "År", choices = rev(AAR), selected = AAR_TIL),
+    tags$p(class = "lille aar-note", paste0("Sammenligner med arbejdssteder i ", AAR_TIL, ".")),
     selectizeInput("branche", "Branche", choices = branche_valg, selected = ALLE),
     selectInput("sektor", "Sektor", choices = sektor_valg, selected = ALLE),
     selectInput("region", "Region", choices = region_valg, selected = ALLE),
@@ -101,34 +101,16 @@ ui <- page_sidebar(
       uiOutput("referencetabel")
     ),
     nav_panel(
-      "Gruppens udvikling",
+      paste0("Forandring ", AAR_FRA, "–", AAR_TIL),
       tags$p(
         class = "fane-intro",
         paste0(
-          "Sådan har fordelingen i referencegruppen udviklet sig fra ", AAR_FRA, " til ", AAR_TIL,
-          ". Båndene viser de midterste 80\u00a0% og den midterste halvdel; linjen er medianen."
+          "Sådan ændrede andelen sig fra ", AAR_FRA, " til ", AAR_TIL, " på arbejdssteder, ",
+          "der lignede jeres i ", AAR_FRA, ". Den lyse bjælke viser de midterste 80\u00a0%, ",
+          "den mørke den midterste halvdel, og stregen er medianen."
         )
       ),
-      tags$div(class = "figur-ramme", plotOutput("figur_udvikling", height = "340px")),
-      uiOutput("udvikling_tekst")
-    ),
-    nav_panel(
-      "Jeres udvikling",
-      tags$p(
-        class = "fane-intro",
-        "Sammenlign jeres udvikling med udviklingen på arbejdssteder, der lignede jer i startåret. ",
-        "Angiv tallene for et tidligere år."
-      ),
-      tags$div(
-        class = "tidligere-felter",
-        uiOutput("aar_fra_valg"),
-        antal_input("ansatte_fra", "Antal ansatte dengang"),
-        antal_input("kvinder_fra", "Antal kvinder dengang"),
-        antal_input("seniorer_fra", "Antal på 55 år eller derover dengang"),
-        antal_input("indvandrere_fra", "Antal med indvandrerbaggrund dengang")
-      ),
       uiOutput("forandring_beskeder"),
-      uiOutput("forandringer"),
       tags$div(class = "figur-ramme", plotOutput("figur_forandring", height = "430px")),
       uiOutput("forandring_forklaringer")
     )
@@ -169,7 +151,7 @@ server <- function(input, output, session) {
   })
 
   placering <- reactive({
-    beregn_placering(referencetal, as.integer(input$aar), valg(), andele())
+    beregn_placering(referencetal, AAR_TIL, valg(), andele())
   })
 
   output$stoerrelse_tekst <- renderUI({
@@ -254,11 +236,12 @@ server <- function(input, output, session) {
     tabel <- pl |>
       transmute(
         Dimension = navn,
-        `Antal arbejdssteder` = paste("ca.", antal_dk(n_arbejdssteder)),
+        `Antal arbejdssteder` = if_else(is.na(n_arbejdssteder), NA_character_, paste("ca.", antal_dk(n_arbejdssteder))),
         `10. pct.` = pct_dk(p10, 1), `25. pct.` = pct_dk(p25, 1), Median = pct_dk(p50, 1),
         `75. pct.` = pct_dk(p75, 1), `90. pct.` = pct_dk(p90, 1),
         Jer = if_else(is.na(andel), "–", pct_dk(andel, 1))
       )
+    if (all(is.na(tabel$`Antal arbejdssteder`))) tabel$`Antal arbejdssteder` <- NULL
     tags$details(
       class = "tal-tabel",
       tags$summary("Vis referencetallene som tabel"),
@@ -275,143 +258,65 @@ server <- function(input, output, session) {
     )
   })
 
-  # Gruppens udvikling -------------------------------------------------------------
-
-  udvikling <- reactive({
-    brugt <- placering() |>
-      filter(!is.na(p50)) |>
-      select(dimension, all_of(GRUPPERINGER))
-    referencetal |> inner_join(brugt, by = c("dimension", GRUPPERINGER))
-  })
-
-  output$figur_udvikling <- renderPlot(
-    {
-      jer <- andele() |> mutate(aar = as.integer(input$aar))
-      figur_udvikling(udvikling(), jer = jer)
-    },
-    alt = reactive(alt_udvikling(
-      udvikling(),
-      "Figur med tre paneler, der viser referencegruppens fordeling år for år."
-    )),
-    res = 96
-  )
-
-  output$udvikling_tekst <- renderUI({
-    u <- udvikling()
-    if (nrow(u) == 0) return(NULL)
-    tekster <- u |>
-      arrange(match(dimension, DIMENSIONER$dimension), aar) |>
-      summarise(
-        tekst = paste0(
-          etiket("dimension", first(dimension)), ": medianen gik fra ",
-          pct_dk(first(p50)), " i ", first(aar), " til ", pct_dk(last(p50)), " i ", last(aar), "."
-        ),
-        .by = dimension
-      )
-    tags$div(class = "forklaringer", purrr::map(tekster$tekst, tags$p))
-  })
-
-  # Jeres udvikling ------------------------------------------------------------------
-
-  output$aar_fra_valg <- renderUI({
-    aar_til <- as.integer(input$aar)
-    muligheder <- aar_til - HORISONTER
-    muligheder <- muligheder[muligheder >= AAR_FRA]
-    if (length(muligheder) == 0) {
-      return(tags$p(class = "besked besked-info", "Vælg et senere år for at sammenligne med et tidligere år."))
-    }
-    selectInput("aar_fra", "Tidligere år", choices = muligheder, selected = muligheder[1])
-  })
-
-  antal_fra <- reactive({
-    list(
-      ansatte = input$ansatte_fra, kvinder = input$kvinder_fra,
-      seniorer = input$seniorer_fra, indvandrere = input$indvandrere_fra
-    )
-  }) |> debounce(400)
+  # Forandring 2014-2024 ------------------------------------------------------------
+  # Fordelingen af ændringerne blandt arbejdssteder, der lignede jeres i
+  # startåret (samme branche, sektor og region; størrelse fra antal ansatte nu).
 
   forandringsplacering <- reactive({
-    a <- antal()
-    f <- antal_fra()
-    req(input$aar_fra)
-    if (is.na(a$ansatte) || is.na(f$ansatte)) return(NULL)
-    if (length(kontrol()$fejl) > 0) return(NULL)
-    if (length(valider_antal(f$ansatte, f$kvinder, f$seniorer, f$indvandrere)$fejl) > 0) return(NULL)
-    valg_start <- valg()
-    valg_start$stoerrelse <- stoerrelse_kategori(max(f$ansatte, MIN_ANSATTE))
+    ingen <- beregn_andele(1, NA, NA, NA) |> mutate(andel = NA_real_)
     beregn_forandringsplacering(
-      forandring,
-      aar_fra = as.integer(input$aar_fra), aar_til = as.integer(input$aar),
-      valg_start = valg_start,
-      andele_start = beregn_andele(f$ansatte, f$kvinder, f$seniorer, f$indvandrere),
-      andele_slut = beregn_andele(a$ansatte, a$kvinder, a$seniorer, a$indvandrere)
+      forandring, aar_fra = AAR_FRA, aar_til = AAR_TIL,
+      valg_start = valg(), andele_start = ingen, andele_slut = ingen
     )
   })
 
   output$forandring_beskeder <- renderUI({
-    f <- antal_fra()
-    beskeder <- list()
-    if (is.na(antal()$ansatte)) {
-      beskeder <- c(beskeder, list(tags$p(class = "besked besked-info", "Indtast først jeres nuværende tal under Placering.")))
-    } else if (is.na(f$ansatte)) {
-      beskeder <- c(beskeder, list(tags$p(class = "besked besked-info", "Indtast jeres tal for det tidligere år.")))
-    } else {
-      k <- valider_antal(f$ansatte, f$kvinder, f$seniorer, f$indvandrere)
-      for (x in k$fejl) beskeder <- c(beskeder, list(tags$p(class = "besked besked-fejl", role = "alert", x)))
-      for (x in k$advarsler) beskeder <- c(beskeder, list(tags$p(class = "besked besked-advarsel", x)))
-    }
     fp <- forandringsplacering()
-    if (!is.null(fp)) {
+    beskeder <- list()
+    if (all(is.na(fp$p50))) {
+      beskeder <- c(beskeder, list(tags$p(
+        class = "besked besked-info",
+        "Der er ingen offentliggjorte tal for forandringen for denne gruppe."
+      )))
+    } else {
       udv <- udvidelsesbesked(fp)
       if (!is.na(udv)) beskeder <- c(beskeder, list(tags$p(class = "besked besked-advarsel", udv)))
     }
     tagList(beskeder)
   })
 
-  output$forandringer <- renderUI({
-    fp <- forandringsplacering()
-    if (is.null(fp)) return(NULL)
-    tags$div(class = "placeringer", purrr::map(seq_len(nrow(fp)), \(i) {
-      rk <- fp[i, ]
-      tags$div(
-        class = paste("placering", paste0("dim-", rk$dimension)),
-        tags$div(class = "placering-dimension", rk$navn),
-        tags$div(class = "placering-tal", if (is.na(rk$forandring)) "–" else tal_fortegn_dk(rk$forandring)),
-        tags$div(
-          class = "placering-tekst",
-          tags$strong(if (is.na(rk$forandring) || is.na(rk$p50)) "Procentpoint" else rk$overskrift),
-          tags$span(if (is.na(rk$p50)) "Ingen referencetal." else paste0("Ændring i procentpoint. Median ", tal_fortegn_dk(rk$p50), "."))
-        )
-      )
-    }))
-  })
-
   output$figur_forandring <- renderPlot(
     {
       fp <- forandringsplacering()
-      req(fp)
+      req(any(!is.na(fp$p50)))
       figur_forandring(fp, n_brud = antal_brud("figur_forandring", 7, 4))
     },
     alt = reactive({
       fp <- forandringsplacering()
-      if (is.null(fp)) "" else alt_forandring(fp)
+      if (all(is.na(fp$p50))) "" else alt_forandring(fp)
     }),
     res = 96
   )
 
   output$forandring_forklaringer <- renderUI({
-    fp <- forandringsplacering()
-    if (is.null(fp)) return(NULL)
+    fp <- forandringsplacering() |> filter(!is.na(p50))
+    if (nrow(fp) == 0) return(NULL)
     tags$div(
       class = "forklaringer",
-      purrr::map(seq_len(nrow(fp)), \(i) tags$p(forandringstekst(fp[i, ], input$aar_fra, input$aar)))
+      purrr::map(seq_len(nrow(fp)), \(i) {
+        rk <- fp[i, ]
+        tags$p(paste0(
+          etiket("dimension", rk$dimension), ": blandt ", rk$gruppe_tekst, " ændrede andelen sig med ",
+          pp_dk(rk$p50), " fra ", AAR_FRA, " til ", AAR_TIL, " for den midterste arbejdsplads (medianen). ",
+          "Den midterste halvdel ændrede sig mellem ", pp_dk(rk$p25), " og ", pp_dk(rk$p75), "."
+        ))
+      })
     )
   })
 
   # Til automatiske tests (tests/browser): tallene bag visningen som JSON.
   output$testdata <- renderText({
     pl <- placering()
-    # forandringsplacering() stopper med req(), når fanen ikke er åbnet.
     fp <- tryCatch(forandringsplacering(), error = function(e) NULL)
     jsonlite::toJSON(
       list(
@@ -420,9 +325,8 @@ server <- function(input, output, session) {
                  branche, stoerrelse, sektor, region, udvidet),
         forandring = if (!is.null(fp)) {
           fp |>
-            select(dimension, forandring, n_arbejdssteder, p10, p25, p50, p75, p90, interval,
-                   branche, stoerrelse, sektor, region, udvidet, udgangspunkt_jer,
-                   udg_steget, udg_faldet)
+            select(dimension, n_arbejdssteder, p10, p25, p50, p75, p90,
+                   branche, stoerrelse, sektor, region, udvidet)
         }
       ),
       digits = NA, na = "null"

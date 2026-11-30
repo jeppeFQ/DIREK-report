@@ -35,6 +35,11 @@ SKEMA <- list(
   )
 )
 
+# Kolonner, der må mangle i filerne fra Danmark Statistik. De tilføjes som
+# tomme (NA), så resten af koden kan regne med dem; tekster og tabeller
+# udelader dem, når de er tomme.
+VALGFRIE_KOLONNER <- c("n_arbejdssteder", "andel_lav", "andel_hoej", "andel_steget", "andel_faldet")
+
 FILNAVNE <- c(
   referencetal = "referencetal.csv",
   forandring = "forandring.csv",
@@ -147,7 +152,7 @@ valider_referencetal <- function(df) {
   valider_kategorier(df, tabel)
   valider_unikke_noegler(df, tabel)
   if (any(!df$aar %in% AAR)) valideringsfejl(tabel, "år uden for perioden")
-  if (any(is.na(df$n_arbejdssteder) | df$n_arbejdssteder <= 0)) {
+  if (any(!is.na(df$n_arbejdssteder) & df$n_arbejdssteder <= 0)) {
     valideringsfejl(tabel, "antal arbejdssteder skal være positivt")
   }
   valider_percentiler(df, tabel, c(0, 100))
@@ -160,9 +165,8 @@ valider_forandring <- function(df) {
   valider_kolonner(df, tabel)
   valider_kategorier(df, tabel)
   valider_unikke_noegler(df, tabel)
-  if (any(!df$aar_fra %in% AAR | !df$aar_til %in% AAR)) valideringsfejl(tabel, "år uden for perioden")
-  if (any(!(df$aar_til - df$aar_fra) %in% HORISONTER)) valideringsfejl(tabel, "ukendt tidshorisont")
-  if (any(is.na(df$n_arbejdssteder) | df$n_arbejdssteder <= 0)) {
+  if (any(df$aar_fra != AAR_FRA | df$aar_til != AAR_TIL)) valideringsfejl(tabel, "periode uden for perioden")
+  if (any(!is.na(df$n_arbejdssteder) & df$n_arbejdssteder <= 0)) {
     valideringsfejl(tabel, "antal arbejdssteder skal være positivt")
   }
   valider_percentiler(df, tabel, c(-100, 100))
@@ -191,14 +195,20 @@ laes_tabel <- function(tabel, mappe) {
   rds <- sub("\\.csv$", ".rds", csv)
   if (file.exists(rds)) return(readRDS(rds))
   klasser <- c(integer = "integer", double = "numeric", character = "character")
+  skema <- SKEMA[[tabel]]
+  hoved <- names(utils::read.csv(csv, nrows = 1, check.names = FALSE, encoding = "UTF-8"))
   df <- utils::read.csv(
     csv,
-    colClasses = unname(klasser[SKEMA[[tabel]]]),
-    na.strings = "",
+    colClasses = unname(klasser[skema[hoved]]),
+    na.strings = c("", "NA"),
     encoding = "UTF-8",
     check.names = FALSE
   )
-  tibble::as_tibble(df)
+  # Valgfrie kolonner, der mangler, tilføjes som NA (se VALGFRIE_KOLONNER).
+  for (kol in setdiff(intersect(names(skema), VALGFRIE_KOLONNER), hoved)) {
+    df[[kol]] <- switch(skema[[kol]], integer = NA_integer_, double = NA_real_, NA_character_)
+  }
+  tibble::as_tibble(df[, names(skema)])
 }
 
 #' Referencetal for niveauer (data/referencetal.csv).

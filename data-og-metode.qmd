@@ -11,11 +11,6 @@ source("R/side_opsaetning.R")
 
 d <- metadata$diskretion
 syntetisk <- isTRUE(metadata$syntetisk)
-national_n <- referencetal |>
-  hele_landet() |>
-  filter(dimension == DIMENSIONER$dimension[1]) |>
-  select(aar, n_arbejdssteder)
-n_aar <- \(a) datatal(antal_dk(national_n$n_arbejdssteder[national_n$aar == a]))
 smaa_celler <- paste(seq_len(d$min_celle - 1L), collapse = " eller ")
 stoerrelser <- c(str_remove(head(STOERRELSER$navn, -1), " ansatte$"), tail(STOERRELSER$navn, 1))
 ```
@@ -28,11 +23,11 @@ syntetisk_banner(metadata)
 
 Rapportens analyser bygger på de arbejdssteder, der havde mindst 50 stillinger i 2012 og stadig fandtes i 2022. Vi medtager således ikke arbejdssteder, der er åbnet eller lukket i perioden. Dermed afgrænses vores data til 7.225 arbejdspladser, [se kapitel 2: Metode](rapporten/02-metode.qmd){.kilde}
 
-**Barometerets tal** i [barometeret](barometer.qmd), på siden [Udvikling 2012–2022](udvikling.qmd) og på forsiden omfatter alle arbejdssteder med mindst `r MIN_ANSATTE` ansatte i det enkelte år, også dem, der er åbnet eller lukket i perioden. Således kan en arbejdsplads sammenligne sig med andre arbejdssteder i et bestemt år, men det betyder også, at barometerets tal ikke er de samme som rapportens. 
+**Barometerets tal** i [barometeret](barometer.qmd), på siden [Forandring `r AAR_FRA`–`r AAR_TIL`](udvikling.qmd) og på forsiden omfatter alle arbejdssteder med mindst `r MIN_ANSATTE` ansatte i `r AAR_TIL`, det seneste år med tal. Barometeret bruger altså en anden periode (`r AAR_FRA`–`r AAR_TIL`) end rapporten (2012–2022), og det omfatter også arbejdssteder, der er åbnet eller lukket undervejs. Derfor er barometerets tal ikke de samme som rapportens.
 
 ## Grundlag
 
-Barometerets tal er beregnet ud fra Danmarks Statistiks registre for årene `r AAR_FRA`–`r AAR_TIL`. Hvert år indgår alle arbejdssteder med mindst `r MIN_ANSATTE` ansatte, i `r AAR_FRA` ca. `r n_aar(AAR_FRA)` og i `r AAR_TIL` ca. `r n_aar(AAR_TIL)` arbejdssteder. For hvert arbejdssted beregnes tre andele:
+Barometerets tal er beregnet ud fra Danmarks Statistiks registre. Niveauerne gælder `r AAR_TIL`, hvor alle arbejdssteder med mindst `r MIN_ANSATTE` ansatte indgår. Forandringerne gælder perioden `r AAR_FRA`–`r AAR_TIL` (se [forandring](#forandring)). For hvert arbejdssted beregnes tre andele:
 
 - **Køn:** andelen af de ansatte på en arbejdsplads, der er kvinder.
 - **Alder:** andelen af de ansatte på en arbejdsplads, der er 55 år eller derover (seniorer).
@@ -51,7 +46,7 @@ Arbejdsstederne er inddelt efter fire kendetegn i det pågældende år:
 
 ## Referencegrupper
 
-Barometeret sammenligner en arbejdsplads med arbejdssteder i samme branche, størrelse, sektor og region i det valgte år. Hvis der er under `r d$min_arbejdssteder` arbejdssteder i den gruppe, er der ingen tal for den (se [diskretion](#diskretion)). I sådanne tilfælde bruger barometeret den første af disse grupper, der har tal, der ikke falder under diskretionskriterierne:
+Barometeret sammenligner en arbejdsplads med arbejdssteder i samme branche, størrelse, sektor og region i `r AAR_TIL`. Hvis der er under `r d$min_arbejdssteder` arbejdssteder i den gruppe, er der ingen tal for den (se [diskretion](#diskretion)). I sådanne tilfælde bruger barometeret den første af disse grupper, der har tal, der ikke falder under diskretionskriterierne:
 
 ```{r}
 udvidelsestrin_liste()
@@ -77,7 +72,7 @@ INTERVALLER |>
 
 Bemærk at de tre placeringer ikke lægges sammen til én score. En arbejdsplads kan ligge højt på én dimension og lavt på en anden. Som rapporten konkluderer: *"Mangfoldighed er med andre ord ikke ét fænomen, men tre, der hver kalder på sin egen forklaring."* ([se kapitel 8: Forskellige veje mod større diversitet](rapporten/08-veje-mod-diversitet.qmd){.kilde})
 
-Barometeret viser også, hvor mange arbejdssteder i referencegruppen der ligger under eller over rapportens grænser for meget skæve arbejdspladser:
+Barometeret viser rapportens grænser for meget skæve arbejdspladser som stiplede linjer:
 
 ```{r}
 DIMENSIONER |>
@@ -92,13 +87,11 @@ DIMENSIONER |>
 
 <!-- TODO: Grænserne over 50 % seniorer og over 50 % indvandrere og efterkommere er fra rapportens fodnoter og kapitel 2. Bekræft, at betegnelserne i parentes passer. -->
 
-## Udvikling over tid
+## Forandring `r AAR_FRA`–`r AAR_TIL` {#forandring}
 
-Fanen *Jeres udvikling* i barometeret og siden [Udvikling 2012–2022](udvikling.qmd) bygger på ændringen i andelen på det enkelte arbejdssted over `r opremsning(HORISONTER)` år. Et arbejdssted indgår, hvis det havde mindst `r MIN_ANSATTE` ansatte i startåret og stadig fandtes med mindst `r MIN_ANSATTE_SLUT` ansatte i slutåret. Det svarer til rapportens afgrænsning, men for alle startår.
+Fanen *Forandring `r AAR_FRA`–`r AAR_TIL`* i barometeret og siden [Forandring `r AAR_FRA`–`r AAR_TIL`](udvikling.qmd) bygger på ændringen i andelen på det enkelte arbejdssted fra `r AAR_FRA` til `r AAR_TIL`. Et arbejdssted indgår, hvis det havde mindst `r MIN_ANSATTE` ansatte i `r AAR_FRA` og stadig fandtes med mindst `r MIN_ANSATTE_SLUT` ansatte i `r AAR_TIL`. Det svarer til rapportens afgrænsning, blot ti år senere.
 
-Ændringen er andelen i slutåret minus andelen i startåret, målt i procentpoint. Branche, størrelse, sektor og region er fra startåret. Arbejdsstederne er desuden delt efter deres udgangspunkt i startåret: under rapportens nedre grænse, mellem grænserne eller over den øvre grænse. For hver gruppe er der tal for, hvor mange arbejdssteder der øgede eller mindskede andelen med mindst `r FORANDRING_GRAENSE_PP` procentpoint.
-
-Tal efter udgangspunkt findes for hele landet og for hvert af de fire kendetegn for sig, men ikke for kombinationer af dem, fordi grupperne ellers bliver for små.
+Ændringen er andelen i `r AAR_TIL` minus andelen i `r AAR_FRA`, målt i procentpoint. Branche, størrelse, sektor og region er fra `r AAR_FRA`. Arbejdsstederne er desuden delt efter deres udgangspunkt i `r AAR_FRA`: under rapportens nedre grænse, mellem grænserne eller over den øvre grænse.
 
 ## Diskretion {#diskretion}
 
@@ -108,28 +101,6 @@ Tal efter udgangspunkt findes for hele landet og for hvert af de fire kendetegn 
 - Hver percentil er gennemsnittet af de `r d$percentil_vindue` arbejdssteder, der ligger tættest omkring percentilen. Intet tal er dermed én arbejdsplads' værdi, og der vises hverken mindste eller største værdi.
 - Andele af arbejdssteder, fx hvor mange der har under 20 % kvinder, vises ikke, hvis de omfatter `r smaa_celler` arbejdssteder, eller hvis det gælder for alle på nær `r smaa_celler`.
 - Antal arbejdssteder er afrundet til nærmeste `r d$afrunding_antal`.
-
-```{r}
-#| include: false
-fineste <- niveau_navn(GRUPPERINGER)
-celler <- diskretionering |>
-  filter(tabel == "referencetal", periode == as.character(AAR_TIL), dimension == DIMENSIONER$dimension[1])
-fin <- celler |> filter(niveau == fineste)
-```
-
-I `r AAR_TIL` har `r datatal(antal_dk(fin$celler_offentliggjort))` af `r datatal(antal_dk(fin$celler_i_alt))` grupper på det fineste niveau (samme branche, størrelse, sektor og region) mindst `r d$min_arbejdssteder` arbejdssteder og dermed tal. Tabellen viser det for alle niveauer. Antallet er det samme for de tre dimensioner.
-
-```{r}
-celler |>
-  arrange(desc(str_count(niveau, fixed("+"))), match(niveau, map_chr(grupperingssaet(), niveau_navn))) |>
-  transmute(
-    Niveau = niveau_tekst(niveau),
-    `Grupper i alt` = antal_dk(celler_i_alt),
-    `Med tal` = antal_dk(celler_offentliggjort),
-    `For få arbejdssteder` = antal_dk(celler_fjernet)
-  ) |>
-  simpel_tabel(paste0("Grupper med og uden tal i ", AAR_TIL), datatal = TRUE)
-```
 
 <!---
 
@@ -145,11 +116,10 @@ Alle barometerets tal kan hentes som CSV-filer (komma som skilletegn, punktum so
 
 ```{r}
 filer <- tibble::tibble(
-  fil = unname(FILNAVNE),
+  fil = unname(FILNAVNE[c("referencetal", "forandring", "metadata")]),
   indhold = c(
-    "Fordelingen af andelene pr. år og gruppe",
-    "Fordelingen af ændringerne pr. periode, udgangspunkt og gruppe",
-    "Hvor mange grupper der er fjernet af hensyn til diskretionen",
+    "Fordelingen af andelene pr. gruppe",
+    "Fordelingen af ændringerne pr. udgangspunkt og gruppe",
     "Hvordan tallene er dannet, og efter hvilke regler"
   )
 )
@@ -172,12 +142,6 @@ simpel_tabel(dataformat_tabel("referencetal", metadata), paste("Kolonner i", FIL
 
 ```{r}
 simpel_tabel(dataformat_tabel("forandring", metadata), paste("Kolonner i", FILNAVNE[["forandring"]]), kode = TRUE)
-```
-
-### `r FILNAVNE[["diskretionering"]]`
-
-```{r}
-simpel_tabel(dataformat_tabel("diskretionering", metadata), paste("Kolonner i", FILNAVNE[["diskretionering"]]), kode = TRUE)
 ```
 
 ## Sådan bliver tallene til

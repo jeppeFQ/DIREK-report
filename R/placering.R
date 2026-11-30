@@ -146,8 +146,9 @@ placeringstekst <- function(rk) {
     ". "
   )
   andele <- c(rk$andel_lav, if (vis_hoej) rk$andel_hoej)
+  # Andelen af arbejdssteder under/over grænserne er ikke altid offentliggjort.
   graense <- if (anyNA(andele)) {
-    paste0(graense, "Hvor mange af dem der er i referencegruppen, kan ikke vises, fordi der er for få.")
+    graense
   } else if (vis_hoej) {
     paste0(
       graense, "I referencegruppen gælder det henholdsvis ",

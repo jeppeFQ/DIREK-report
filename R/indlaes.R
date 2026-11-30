@@ -19,7 +19,7 @@ FAELLES_FILER <- c(
 )
 
 # Filer, som kun siderne bruger (HTML-hjælpere til Quarto).
-SIDE_FILER <- c("side.R")
+SIDE_FILER <- c("side.R", "rapport.R", "rapport_tabeller.R")
 
 #' Indlæs de fælles funktioner.
 #'

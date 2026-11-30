@@ -1,0 +1,41 @@
+# =============================================================================
+# tema.yml – sidens farvetema. RET KUN HER.
+#
+# Farverne kommer fra wada-colors (https://github.com/jeppeFQ/wada-colors),
+# som er Sanzo Wadas "A Dictionary of Color Combinations".
+#
+# Når filen er ændret, opdaterer R/byg_tema.R (kører automatisk før hver
+# `quarto render`) farverne i:
+#   - assets/tema.scss   (siden: navigation, tekst, tabeller, kort)
+#   - app/www/app.css    (barometer-appen)
+#   - R/tema.R           (alle figurer: forside, barometer, udvikling og rapporten)
+# Du kan også køre den direkte: Rscript R/byg_tema.R
+#
+# Se alle kombinationer: wadacolors::show_wada(<nr>) eller billedet i
+# wada-colors/docs/overview_combinations.png.
+# =============================================================================
+
+wada:
+  # Wadas kombination (1–348). 247 = Raw Sienna, Apricot Yellow, Benzol Green,
+  # Deep Lyons Blue.
+  kombination: 247
+
+  # Hvilken farve i kombinationen hver dimension får (position 1–4).
+  # Farve betyder dimension: den samme farve bruges overalt.
+  dimensioner:
+    kvinder: 3        # Benzol Green
+    seniorer: 1       # Raw Sienna
+    indvandrere: 4    # Deep Lyons Blue
+
+  # Fremhævning, fx gul markering i tekst (position i kombinationen; slet
+  # linjen for at bruge en bleg udgave af blæk i stedet).
+  accent: 2           # Apricot Yellow
+
+  # Tekstfarve: navn eller nummer blandt Wadas 159 farver. De øvrige grå toner
+  # (sekundær tekst, akser, hårlinjer og flader) blandes af denne og hvid.
+  blaek: "Slate Color"
+
+# Toner af dimensionsfarverne i fordelingsfigurerne (1 = fuld farve, 0 = hvid).
+toner:
+  lys: 0.22      # yderste bånd (10.–90. percentil)
+  mellem: 0.50   # midterste bånd (25.–75. percentil)

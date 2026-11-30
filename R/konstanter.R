@@ -9,9 +9,11 @@
 
 # Periode og grundlag ---------------------------------------------------------
 
-AAR_FRA <- 2012L
-AAR_TIL <- 2022L
-AAR <- AAR_FRA:AAR_TIL
+# Barometeret viser niveauer for det seneste år og forandringen over de
+# seneste ti år. Rapporten bruger 2012-2022 (det står i rapportens tekst).
+AAR_FRA <- 2014L
+AAR_TIL <- 2024L
+AAR <- AAR_FRA:AAR_TIL  # årene i datagrundlaget; barometeret viser AAR_TIL
 
 # Barometerets grundlag er arbejdssteder med mindst så mange ansatte i året.
 MIN_ANSATTE <- 50L
@@ -50,7 +52,7 @@ GRAENSE_BETEGNELSER <- tibble::tribble(
 FORANDRING_GRAENSE_PP <- 10
 
 # Tidshorisonter i forandringstabellen (antal år mellem start og slut).
-HORISONTER <- c(1L, 5L, 10L)
+HORISONTER <- AAR_TIL - AAR_FRA
 
 # Udgangspunkt i startåret i forhold til grænserne.
 UDGANGSPUNKTER <- tibble::tribble(

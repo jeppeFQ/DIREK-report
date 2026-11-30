@@ -24,7 +24,7 @@ forventet <- purrr::map(tilfaelde, \(t) {
     stoerrelse = stoerrelse_kategori(max(a$ansatte, MIN_ANSATTE))
   )
   pl <- beregn_placering(
-    referencetal, as.integer(t$aar), valg,
+    referencetal, AAR_TIL, valg,
     beregn_andele(a$ansatte, a$kvinder, a$seniorer, a$indvandrere)
   )
   ud <- list(
@@ -34,20 +34,12 @@ forventet <- purrr::map(tilfaelde, \(t) {
              branche, stoerrelse, sektor, region, udvidet),
     vist = list(tal = pct_dk(pl$andel), median = pct_dk(pl$p50))
   )
-  if (!is.null(t$antal_fra)) {
-    f <- purrr::map(t$antal_fra, nul_til_na)
-    valg_start <- valg
-    valg_start$stoerrelse <- stoerrelse_kategori(max(f$ansatte, MIN_ANSATTE))
-    fp <- beregn_forandringsplacering(
-      forandring, as.integer(t$aar_fra), as.integer(t$aar), valg_start,
-      andele_start = beregn_andele(f$ansatte, f$kvinder, f$seniorer, f$indvandrere),
-      andele_slut = beregn_andele(a$ansatte, a$kvinder, a$seniorer, a$indvandrere)
-    )
-    ud$forandring <- fp |>
-      select(dimension, forandring, n_arbejdssteder, p10, p25, p50, p75, p90, interval,
-             branche, stoerrelse, sektor, region, udvidet, udgangspunkt_jer,
-             udg_steget, udg_faldet)
-  }
+  # Fanen "Forandring 2014-2024": fordelingen af ændringerne for gruppen.
+  ingen <- beregn_andele(1, NA, NA, NA) |> mutate(andel = NA_real_)
+  fp <- beregn_forandringsplacering(forandring, AAR_FRA, AAR_TIL, valg, ingen, ingen)
+  ud$forandring <- fp |>
+    select(dimension, n_arbejdssteder, p10, p25, p50, p75, p90,
+           branche, stoerrelse, sektor, region, udvidet)
   ud
 })
 

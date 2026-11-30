@@ -1,7 +1,6 @@
 [
   {
     "navn": "Privat handel i Hovedstaden",
-    "aar": 2022,
     "branche": "G",
     "sektor": "privat",
     "region": "hovedstaden",
@@ -14,7 +13,6 @@
   },
   {
     "navn": "Lille arbejdsplads i en lille branche (under 50 ansatte og bredere gruppe)",
-    "aar": 2017,
     "branche": "CD",
     "sektor": "privat",
     "region": "nordjylland",
@@ -27,7 +25,6 @@
   },
   {
     "navn": "Kun antal ansatte og kvinder, alle brancher",
-    "aar": 2015,
     "branche": "ALLE",
     "sektor": "ALLE",
     "region": "ALLE",
@@ -40,7 +37,6 @@
   },
   {
     "navn": "Udvikling fra 2012 til 2022",
-    "aar": 2022,
     "branche": "CK",
     "sektor": "privat",
     "region": "midtjylland",
@@ -49,13 +45,6 @@
       "kvinder": 52,
       "seniorer": 70,
       "indvandrere": 26
-    },
-    "aar_fra": 2012,
-    "antal_fra": {
-      "ansatte": 230,
-      "kvinder": 30,
-      "seniorer": 40,
-      "indvandrere": 2
     }
   }
 ]

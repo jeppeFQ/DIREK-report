@@ -1,0 +1,17 @@
+type,led,model,estimat,se,stjerner
+variabel,Størrelse (log),Kvindedominerede,0.2124,0.2705,
+variabel,Anciennitet,Kvindedominerede,-1.4226,0.253,***
+variabel,Bijob-andel,Kvindedominerede,0.2236,0.127,
+variabel,Personaleomsætning,Kvindedominerede,-0.0724,0.0617,
+variabel,Indvandrerandel,Kvindedominerede,0.3189,1.566,
+variabel,Seniorandel,Kvindedominerede,5.2214,1.3928,***
+aar,År 2013,Kvindedominerede,0.5337,0.111,***
+aar,År 2014,Kvindedominerede,0.8285,0.1481,***
+aar,År 2015,Kvindedominerede,1.0704,0.1799,***
+aar,År 2016,Kvindedominerede,1.1891,0.1795,***
+aar,År 2017,Kvindedominerede,1.1411,0.1933,***
+aar,År 2018,Kvindedominerede,1.2601,0.211,***
+aar,År 2019,Kvindedominerede,1.5201,0.2357,***
+aar,År 2020,Kvindedominerede,1.9224,0.2525,***
+aar,År 2021,Kvindedominerede,2.2479,0.2758,***
+aar,År 2022,Kvindedominerede,2.7304,0.2899,***

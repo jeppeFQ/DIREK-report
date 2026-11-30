@@ -285,7 +285,7 @@ alt_forandring <- function(placering) {
 # Rapportens figur 2.1 ------------------------------------------------------------------
 
 # Farver fra rapportens egne figurer (figur 2.1 omtaler "de grønne").
-RAPPORT_GROEN <- "#5e8c6a"
+RAPPORT_GROEN <- FARVER[["kvinder"]]  # "de grønne" i figur 2.1
 
 #' Figur 2.1: Forandring i sammensætning af en arbejdsplads (gentegnet fra
 #' rapportens diagram). Tre cirkler: tilgang, eksisterende stab og afgang, med
@@ -567,7 +567,9 @@ alt_forandring_grupper <- function(data, indledning) {
 #' række pr. udgangspunkt og ét panel pr. dimension.
 #'
 #' @param data Tabel med dimension, udgangspunkt (tekst), p10-p90.
-figur_forandring_grupper <- function(data, base_size = 12, etiket_bredde = 40) {
+figur_forandring_grupper <- function(data, base_size = 12, etiket_bredde = 40,
+                                     etiketter = etiket_fortegn(), x_titel = "Ændring i procentpoint",
+                                     nul_linje = TRUE) {
   # Rækkerne holdes i datarækkefølgen inden for hvert panel (nøglen indeholder
   # dimensionen, så den samme gruppetekst kan stå i flere paneler).
   d <- data |>
@@ -579,7 +581,7 @@ figur_forandring_grupper <- function(data, base_size = 12, etiket_bredde = 40) {
       farve_mellem = FARVER_MELLEM[dimension]
     )
   ggplot2::ggplot(d, ggplot2::aes(y = noegle)) +
-    ggplot2::geom_vline(xintercept = 0, colour = DAEMPET, linewidth = 0.4) +
+    (if (nul_linje) ggplot2::geom_vline(xintercept = 0, colour = DAEMPET, linewidth = 0.4)) +
     ggplot2::geom_segment(
       ggplot2::aes(x = p10, xend = p90, yend = noegle, colour = I(farve_lys)),
       linewidth = 7, lineend = "butt"
@@ -590,9 +592,9 @@ figur_forandring_grupper <- function(data, base_size = 12, etiket_bredde = 40) {
     ) +
     ggplot2::geom_point(ggplot2::aes(x = p50), shape = 124, size = 6, colour = BLAEK) +
     ggplot2::facet_wrap(ggplot2::vars(panel), ncol = 1, scales = "free_y") +
-    ggplot2::scale_x_continuous(labels = etiket_fortegn(), breaks = scales::breaks_pretty(n = 7)) +
+    ggplot2::scale_x_continuous(labels = etiketter, breaks = scales::breaks_pretty(n = 7)) +
     ggplot2::scale_y_discrete(labels = \(x) ombryd(sub("^[^|]*[|]", "", x), etiket_bredde)) +
-    ggplot2::labs(x = "Ændring i procentpoint", y = NULL) +
+    ggplot2::labs(x = x_titel, y = NULL) +
     tema_barometer(base_size = base_size) +
     ggplot2::theme(panel.grid.major.y = ggplot2::element_blank())
 }

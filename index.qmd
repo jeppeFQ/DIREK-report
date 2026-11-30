@@ -1,8 +1,7 @@
 ---
-# Titlen bruges kun i metadata; forsidens synlige titel er rapportens titel herunder.
 title: "Diversitetsbarometeret"
 pagetitle: "Diversitetsbarometeret"
-description: "Sammenlign en arbejdsplads med lignende arbejdssteder på køn, alder og herkomst, og læs rapporten om større danske arbejdspladser 2012–2022."
+description: "Sammenlign en arbejdsplads med lignende arbejdssteder på køn, alder og herkomst i 2024, og læs rapporten om større danske arbejdspladser 2012–2022."
 page-layout: full
 title-block-style: none
 toc: false
@@ -11,7 +10,7 @@ toc: false
 ```{r}
 #| include: false
 source("R/side_opsaetning.R")
-national_2022 <- referencetal |>
+national_nu <- referencetal |>
   filter(aar == AAR_TIL) |>
   hele_landet() |>
   left_join(DIMENSIONER, by = "dimension") |>
@@ -40,7 +39,7 @@ Noget intro-/velkomsttekst her ...
 ::: {.vej .dim-kvinder}
 ## Køn {.unnumbered .unlisted}
 
-Kønssammensætningen er bemærkelsesværdigt stabil over tid. På den gennemsnitlige arbejdsplads ændrer andelen af kvinder sig næsten ikke fra år til år, og næsten al variation skyldes, at arbejdspladser er forskellige fra hinanden, snarere end at den enkelte arbejdsplads forandrer sig.
+Kønssammensætningen er stabil. På de 1.265 mandsdominerede arbejdspladser steg kvindeandelen kun fra 11 til 14 procent, og på de 1.065 kvindedominerede steg andelen af mænd fra 10 til 13 procent. Når mandsdominerede arbejdspladser vokser, får de flere kvinder.
 
 [Kapitel 4](rapporten/04-mandsdominerede.qmd) og [kapitel 5](rapporten/05-kvindedominerede.qmd){.vej-link}
 :::
@@ -48,7 +47,7 @@ Kønssammensætningen er bemærkelsesværdigt stabil over tid. På den gennemsni
 ::: {.vej .dim-seniorer}
 ## Alder {.unnumbered .unlisted}
 
-Det fortæller os, at seniorandelen først og fremmest stiger, fordi den eksisterende medarbejderstab gradvist bliver ældre, og ikke fordi arbejdspladserne aktivt ansætter ældre medarbejdere udefra.
+Seniorandelen steg fra 20 til 28 procent, og antallet af arbejdspladser med under 5 procent seniorer faldt fra 657 til 348. Stigningen hænger først og fremmest sammen med, at de ansatte bliver ældre, og kun i mindre grad med, at der ansættes seniorer udefra.
 
 [Kapitel 6](rapporten/06-seniorer.qmd){.vej-link}
 :::
@@ -56,7 +55,7 @@ Det fortæller os, at seniorandelen først og fremmest stiger, fordi den eksiste
 ::: {.vej .dim-indvandrere}
 ## Herkomst {.unnumbered .unlisted}
 
-Andelen af medarbejdere med indvandrerbaggrund følger en tredje logik. Her stiger andelen støt over hele perioden, drevet af en udvikling, som de enkelte arbejdspladser ikke selv kontrollerer, og som ikke kan forklares bort af nogen af de forhold, vi måler.
+Andelen af indvandrere og efterkommere steg fra 8 til 13 procent. Af de 679 arbejdspladser med under 1 procent i 2012 kom 521 over grænsen. Udviklingen følger det generelle arbejdsudbud, men hænger også sammen med vækst og nyansættelser.
 
 [Kapitel 7](rapporten/07-indvandrere.qmd){.vej-link}
 :::
@@ -80,9 +79,9 @@ syntetisk_banner(metadata)
 
 ```{r}
 responsiv_figur(
-  \(smal) figur_placering(national_2022, base_size = if (smal) 12 else 11),
+  \(smal) figur_placering(national_nu, base_size = if (smal) 12 else 11),
   titel = paste0("Fordelingen blandt alle arbejdssteder med mindst ", MIN_ANSATTE, " ansatte i ", AAR_TIL),
-  alt = alt_placering(national_2022),
+  alt = alt_placering(national_nu),
   bred = c(4.8, 3.9), smal = c(3.6, 3.9)
 )
 ```
@@ -95,13 +94,13 @@ Den lyse bjælke viser de midterste 80 % af arbejdsstederne, den mørke den mid
 
 ::: {.forside-blok}
 ::: {}
-## Udvikling 2012–2022 {.unnumbered .unlisted}
+## Forandring 2014–2024 {.unnumbered .unlisted}
 :::
 
 ::: {}
-Se, hvordan andelen af kvinder, seniorer og ansatte med indvandrerbaggrund har udviklet sig på de større arbejdspladser år for år, hvor mange der ligger under og over rapportens grænser, og hvor mange arbejdspladser der har flyttet sig mindst 10 procentpoint.
+Se, hvordan andelen af kvinder, seniorer og indvandrere og efterkommere fordeler sig på de større arbejdspladser i 2024, i regionerne og efter størrelse, og hvor meget den har flyttet sig siden 2014.
 
-[Gå til udviklingen](udvikling.qmd)
+[Gå til forandringen](udvikling.qmd)
 :::
 :::
 
