@@ -35,7 +35,8 @@ Imports:
     tidyr,
     withr,
     wadacolors,
-    yaml
+    yaml,
+    sf
 Remotes:
     jeppeFQ/wada-colors/r/wadacolors
 Config/testthat/edition: 3
