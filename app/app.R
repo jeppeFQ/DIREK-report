@@ -45,78 +45,103 @@ sektorer_i_data <- tilgaengelige_sektorer(referencetal)
 sektor_valg <- valg_liste(SEKTORER[SEKTORER$sektor %in% sektorer_i_data, ], "sektor", "Begge sektorer")
 region_valg <- valg_liste(REGIONER, "region", "Hele landet")
 
-antal_input <- function(id, etiket) {
-  numericInput(id, etiket, value = NA, min = 0, step = 1)
+antal_input <- function(id, etiket, dimension = NULL) {
+  label <- if (is.null(dimension)) {
+    etiket
+  } else {
+    tags$span(class = paste0("felt-prik dim-", dimension), etiket)
+  }
+  tags$div(class = "felt", numericInput(id, label, value = NA, min = 0, step = 1))
+}
+felt <- function(...) tags$div(class = "felt", ...)
+trin_etiket <- function(nr, navn) {
+  tags$div(class = "trin-etiket", tags$span(paste("Trin", nr)), navn)
 }
 
-# Brugerflade ----------------------------------------------------------------------
+# Brugerflade (designet "B2c") -------------------------------------------------------
+# Øverst et mørkt bånd med de to trin. Derunder ét farvebånd pr. dimension med
+# placeringen i AAR_TIL og forandringen AAR_FRA–AAR_TIL side om side.
 
-ui <- page_sidebar(
-  title = NULL,
-  window_title = "Diversitetsbarometeret",
+ui <- page_fluid(
+  title = "Diversitetsbarometeret",
   lang = "da",
-  fillable = FALSE,
+  class = "barometer",
   tags$head(
     tags$link(rel = "stylesheet", href = "app.css"),
     tags$meta(name = "viewport", content = "width=device-width, initial-scale=1")
   ),
-  sidebar = sidebar(
-    width = 320,
-    open = "always",
-    tags$h2(class = "panel-titel", "Jeres arbejdsplads"),
-    tags$p(class = "lille aar-note", paste0("Sammenligner med arbejdssteder i ", AAR_TIL, ".")),
-    selectizeInput("branche", "Branche", choices = branche_valg, selected = ALLE),
-    if (length(sektorer_i_data) > 0L) selectInput("sektor", "Sektor", choices = sektor_valg, selected = ALLE),
-    selectInput("region", "Region", choices = region_valg, selected = ALLE),
+  tags$section(
+    class = "trin-baand",
     tags$div(
-      class = "antal-felter",
-      antal_input("ansatte", "Antal ansatte"),
-      antal_input("kvinder", "Antal kvinder"),
-      antal_input("seniorer", "Antal ansatte på 55 år eller derover"),
-      antal_input("indvandrere", "Antal ansatte med indvandrerbaggrund")
-    ),
-    uiOutput("stoerrelse_tekst"),
-    tags$p(
-      class = "lille",
-      "Tallene bliver i jeres browser. De sendes ikke nogen steder hen."
+      class = "indre",
+      tags$div(
+        class = "trin-raekke",
+        trin_etiket(1, "Arbejdsplads"),
+        felt(selectizeInput("branche", "Branche", choices = branche_valg, selected = ALLE, width = "100%")),
+        if (length(sektorer_i_data) > 0L) {
+          felt(selectInput("sektor", "Sektor", choices = sektor_valg, selected = ALLE, width = "100%"))
+        },
+        felt(selectInput("region", "Region", choices = region_valg, selected = ALLE, width = "100%"))
+      ),
+      tags$div(
+        class = "trin-raekke trin-2",
+        trin_etiket(2, "Medarbejdere"),
+        antal_input("ansatte", "Antal ansatte"),
+        antal_input("kvinder", "Kvinder", "kvinder"),
+        antal_input("seniorer", "55 år og derover", "seniorer"),
+        antal_input("indvandrere", "Indvandrere og efterkommere", "indvandrere")
+      ),
+      tags$div(
+        class = "trin-note",
+        uiOutput("stoerrelse_tekst", inline = TRUE),
+        tags$span("Tallene bliver i jeres browser. De sendes ikke nogen steder hen.")
+      )
     )
   ),
   if (isTRUE(metadata$syntetisk)) {
     tags$div(
-      class = "syntetisk-banner", role = "note",
-      tags$strong("Foreløbige, syntetiske tal."),
-      " Referencetallene er opfundet til afprøvning og er ikke rigtige tal."
+      class = "indre",
+      tags$div(
+        class = "syntetisk-banner", role = "note",
+        tags$strong("Foreløbige, syntetiske tal."),
+        " Referencetallene er opfundet til afprøvning og er ikke rigtige tal."
+      )
     )
   },
-  navset_underline(
-    id = "faner",
-    nav_panel(
-      "Placering",
-      uiOutput("beskeder"),
-      uiOutput("placeringer"),
-      tags$div(class = "figur-ramme", plotOutput("figur_placering", height = "430px")),
+  tags$section(
+    class = "resultat",
+    tags$div(
+      class = "indre resultat-hoved",
+      tags$h2("Jeres placering"),
+      tags$p(class = "gruppe-tekst", textOutput("gruppe_tekst", inline = TRUE))
+    ),
+    tags$div(class = "indre", uiOutput("beskeder"), uiOutput("forandring_beskeder")),
+    tags$div(
+      class = "kolonne-titler", `aria-hidden` = "true",
+      tags$span(),
+      tags$span(paste("Placering", AAR_TIL)),
+      tags$span(paste0("Forandring ", AAR_FRA, "\u2013", AAR_TIL))
+    ),
+    uiOutput("baand"),
+    tags$div(
+      class = "indre efter-baand",
       tags$p(
-        class = "figur-forklaring",
-        "Lys bjælke: de midterste 80\u00a0% af arbejdsstederne i referencegruppen (10.–90. percentil). ",
-        "Mørk bjælke: den midterste halvdel (25.–75. percentil). Lodret streg: medianen. ",
-        "Prik: jeres arbejdsplads. Stiplet linje: rapportens grænse for en meget skæv fordeling."
+        class = "forklaring-linje",
+        tags$span(class = "tegn tegn-yder"), "De midterste 80\u00a0% ",
+        tags$span(class = "tegn tegn-midt"), "Den midterste halvdel ",
+        tags$span(class = "tegn tegn-median"), "Median ",
+        tags$span(class = "tegn tegn-jer"), "Jeres arbejdsplads ",
+        tags$span(class = "tegn tegn-graense"), "Rapportens grænse for en meget skæv fordeling"
+      ),
+      tags$p(
+        class = "forklaring-linje",
+        paste0(
+          "Forandringen er ændringen i andelen fra ", AAR_FRA, " til ", AAR_TIL,
+          " på arbejdssteder, der lignede jeres i ", AAR_FRA, "."
+        )
       ),
       uiOutput("forklaringer"),
       uiOutput("referencetabel")
-    ),
-    nav_panel(
-      paste0("Forandring ", AAR_FRA, "–", AAR_TIL),
-      tags$p(
-        class = "fane-intro",
-        paste0(
-          "Sådan ændrede andelen sig fra ", AAR_FRA, " til ", AAR_TIL, " på arbejdssteder, ",
-          "der lignede jeres i ", AAR_FRA, ". Den lyse bjælke viser de midterste 80\u00a0%, ",
-          "den mørke den midterste halvdel, og stregen er medianen."
-        )
-      ),
-      uiOutput("forandring_beskeder"),
-      tags$div(class = "figur-ramme", plotOutput("figur_forandring", height = "430px")),
-      uiOutput("forandring_forklaringer")
     )
   ),
   # Tallene bag visningen som JSON til de automatiske tests (vises ikke).
@@ -171,7 +196,7 @@ server <- function(input, output, session) {
       beskeder <- c(beskeder, list(tags$p(
         class = "besked besked-info",
         paste0("Vælg branche, ", if (length(sektorer_i_data) > 0L) "sektor og region" else "og region", ", og indtast antal ansatte og antal i hver gruppe. "),
-        "Indtil da viser figuren fordelingen for de valgte arbejdssteder."
+        "Indtil da vises fordelingen for de valgte arbejdssteder."
       )))
     }
     for (f in k$fejl) beskeder <- c(beskeder, list(tags$p(class = "besked besked-fejl", role = "alert", f)))
@@ -181,56 +206,40 @@ server <- function(input, output, session) {
     tagList(beskeder)
   })
 
-  output$placeringer <- renderUI({
-    pl <- placering()
-    raekker <- purrr::map(seq_len(nrow(pl)), \(i) {
-      rk <- pl[i, ]
-      tags$div(
-        class = paste("placering", paste0("dim-", rk$dimension)),
-        tags$div(class = "placering-dimension", rk$navn),
-        tags$div(
-          class = "placering-tal",
-          if (is.na(rk$andel)) "–" else pct_dk(rk$andel)
-        ),
-        tags$div(
-          class = "placering-tekst",
-          tags$strong(if (is.na(rk$andel) || is.na(rk$p50)) rk$andel_navn else rk$overskrift),
-          tags$span(
-            if (is.na(rk$p50)) {
-              "Ingen referencetal."
-            } else if (is.na(rk$andel)) {
-              paste0("Median i referencegruppen: ", pct_dk(rk$p50), ".")
-            } else {
-              paste0(stort_begyndelsesbogstav(rk$percentiltekst), ". Median ", pct_dk(rk$p50), ".")
-            }
-          )
-        )
-      )
-    })
-    tags$div(class = "placeringer", raekker)
+  output$gruppe_tekst <- renderText({
+    gruppe_tekst_html(placering()) %||% ""
   })
 
-  # Færre tal på akserne, når figuren er smal (mobil).
-  antal_brud <- function(id, bred, smal) {
-    bredde <- session$clientData[[paste0("output_", id, "_width")]]
-    if (isTRUE(bredde < 520)) smal else bred
-  }
-
-  output$figur_placering <- renderPlot(
-    {
-      figur_placering(placering(), n_brud = antal_brud("figur_placering", 6, 4))
-    },
-    alt = reactive(alt_placering(placering())),
-    res = 96
-  )
+  output$baand <- renderUI({
+    barometer_baand(placering(), forandringsplacering())
+  })
 
   output$forklaringer <- renderUI({
     pl <- placering()
-    if (all(is.na(pl$andel))) return(NULL)
-    tags$div(
-      class = "forklaringer",
-      tags$h3("Forklaring"),
-      purrr::map(seq_len(nrow(pl)), \(i) tags$p(placeringstekst(pl[i, ])))
+    fp <- forandringsplacering() |> filter(!is.na(p50))
+    if (all(is.na(pl$andel)) && nrow(fp) == 0) return(NULL)
+    tags$details(
+      class = "tal-tabel forklaringer",
+      tags$summary("Læs resultatet som tekst"),
+      if (!all(is.na(pl$andel))) {
+        tagList(
+          tags$h3(paste("Placering i", AAR_TIL)),
+          purrr::map(seq_len(nrow(pl)), \(i) tags$p(placeringstekst(pl[i, ])))
+        )
+      },
+      if (nrow(fp) > 0) {
+        tagList(
+          tags$h3(paste0("Forandring ", AAR_FRA, "\u2013", AAR_TIL)),
+          purrr::map(seq_len(nrow(fp)), \(i) {
+            rk <- fp[i, ]
+            tags$p(paste0(
+              etiket("dimension", rk$dimension), ": blandt ", rk$gruppe_tekst, " ændrede andelen sig med ",
+              pp_dk(rk$p50), " fra ", AAR_FRA, " til ", AAR_TIL, " for den midterste arbejdsplads (medianen). ",
+              "Den midterste halvdel ændrede sig mellem ", pp_dk(rk$p25), " og ", pp_dk(rk$p75), "."
+            ))
+          })
+        )
+      }
     )
   })
 
@@ -287,35 +296,6 @@ server <- function(input, output, session) {
       if (!is.na(udv)) beskeder <- c(beskeder, list(tags$p(class = "besked besked-advarsel", udv)))
     }
     tagList(beskeder)
-  })
-
-  output$figur_forandring <- renderPlot(
-    {
-      fp <- forandringsplacering()
-      req(any(!is.na(fp$p50)))
-      figur_forandring(fp, n_brud = antal_brud("figur_forandring", 7, 4))
-    },
-    alt = reactive({
-      fp <- forandringsplacering()
-      if (all(is.na(fp$p50))) "" else alt_forandring(fp)
-    }),
-    res = 96
-  )
-
-  output$forandring_forklaringer <- renderUI({
-    fp <- forandringsplacering() |> filter(!is.na(p50))
-    if (nrow(fp) == 0) return(NULL)
-    tags$div(
-      class = "forklaringer",
-      purrr::map(seq_len(nrow(fp)), \(i) {
-        rk <- fp[i, ]
-        tags$p(paste0(
-          etiket("dimension", rk$dimension), ": blandt ", rk$gruppe_tekst, " ændrede andelen sig med ",
-          pp_dk(rk$p50), " fra ", AAR_FRA, " til ", AAR_TIL, " for den midterste arbejdsplads (medianen). ",
-          "Den midterste halvdel ændrede sig mellem ", pp_dk(rk$p25), " og ", pp_dk(rk$p75), "."
-        ))
-      })
-    )
   })
 
   # Til automatiske tests (tests/browser): tallene bag visningen som JSON.

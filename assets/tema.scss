@@ -458,15 +458,20 @@ span.datatal { font-variant-numeric: normal; }
 
 // Barometersiden ---------------------------------------------------------------------------
 .barometer-ramme {
-  width: 100%;
-  border: 1px solid $linje;
-  margin: 0 0 1.5rem;
+  margin: 0 0 2.5rem;
   iframe {
     display: block;
     width: 100%;
-    min-height: 1100px;
+    min-height: 1000px;
     border: 0;
   }
+}
+.barometer-hero { padding-bottom: 2rem; }
+.barometer-tekst {
+  max-width: 46rem;
+  padding-bottom: 3rem;
+  h2 { font-size: 1.5rem; font-weight: 750; margin: 2rem 0 .75rem !important; }
+  li { font-size: 1.0625rem; }
 }
 
 // Forsiden -------------------------------------------------------------------------------

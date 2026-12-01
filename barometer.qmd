@@ -1,42 +1,55 @@
 ---
 title: "Barometer"
-subtitle: "Sammenlign arbejdspladser."
+pagetitle: "Barometeret – Diversitetsbarometeret"
 page-layout: full
+title-block-style: none
 toc: false
 ---
-
-<!-- TODO: ... -->
 
 ```{r}
 #| include: false
 source("R/side_opsaetning.R")
 ```
 
+::: {.forside .barometer-side}
+
 ```{r}
 syntetisk_banner(metadata)
 ```
 
-::: {.barometer-ramme}
+::: {.forside-hero .barometer-hero}
+# Barometeret {.forside-titel .unnumbered .unlisted}
+
+::: {.forside-lead}
+Hvor ligger jeres arbejdsplads i forhold til arbejdssteder af samme slags? Udfyld de to trin, så vises placeringen på køn, alder og herkomst i `r AAR_TIL`, og hvor meget lignende arbejdspladser har flyttet sig siden `r AAR_FRA`.
+:::
+:::
+
+::: {.barometer-ramme .fuld-bredde}
 <iframe id="barometer-app" src="barometer-app/" title="Diversitetsbarometeret: sammenlign en arbejdsplads med lignende arbejdssteder" loading="eager"></iframe>
 :::
 
+::: {.barometer-tekst}
 *Barometeret indlæses i browseren og kan tage lidt tid første gang. De tal, I indtaster, bliver i jeres browser og sendes ikke videre.*
 
-## Sådan læser du barometeret
+## Sådan læser du barometeret {.unnumbered}
 
-Barometeret sammenligner jeres arbejdsplads med arbejdssteder i samme `r grupper_tekst` i `r AAR_TIL`, det seneste år med tal. For hver af de tre dimensioner viser det, hvor jeres andel ligger i fordelingen blandt de andre arbejdssteder. Bemærk at de tre placeringer langt dimensionerne køn, alder og herkomst ikke lægges sammen til én score.
+Barometeret sammenligner jeres arbejdsplads med arbejdssteder i samme `r grupper_tekst` i `r AAR_TIL`, det seneste år med tal. For hver af de tre dimensioner viser et farvebånd, hvor jeres andel ligger i fordelingen blandt de andre arbejdssteder. De tre placeringer lægges ikke sammen til én score.
 
-- **Den lyse bjælke** viser, hvor de midterste 80 % af arbejdsstederne ligger (fra 10. til 90. percentil).
-- **Den mørke bjælke** viser den midterste halvdel (fra 25. til 75. percentil).
+- **Den lyse bjælke** viser, hvor de midterste 80 % af arbejdsstederne ligger (fra 10. til 90. percentil).
+- **Den mørkere bjælke** viser den midterste halvdel (fra 25. til 75. percentil).
 - **Den lodrette streg** er medianen: halvdelen af arbejdsstederne har en lavere andel, og halvdelen en højere.
 - **Prikken** er jeres arbejdsplads.
-- **Den stiplede linje** er rapportens grænse for en meget skæv fordeling, fx under 20 % kvinder.
+- **Den stiplede linje** er rapportens grænse for en meget skæv fordeling, fx under 20 % kvinder.
+
+Det sidste felt i hvert bånd viser forandringen fra `r AAR_FRA` til `r AAR_TIL`: hvor mange procentpoint andelen ændrede sig for den midterste arbejdsplads blandt arbejdssteder, der lignede jeres i `r AAR_FRA`, og hvor den midterste halvdel lå. Stregen ved nul markerer uændret andel.
 
 Hvis der er for få arbejdssteder til at vise tal for præcis jeres gruppe, bruger barometeret en bredere gruppe og skriver, hvilken. Arbejdspladser med under `r MIN_ANSATTE` ansatte ligger uden for grundlaget; for dem er sammenligningen kun vejledende.
 
-Under fanen *Forandring `r AAR_FRA`–`r AAR_TIL`* kan I se, hvor meget andelene ændrede sig fra `r AAR_FRA` til `r AAR_TIL` på arbejdssteder, der lignede jeres.
-
 Læs mere om tallene under [Data og metode](data-og-metode.qmd).
+:::
+
+:::
 
 ```{=html}
 <script>

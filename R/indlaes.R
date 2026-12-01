@@ -15,7 +15,8 @@ FAELLES_FILER <- c(
   "tema.R",
   "referencegruppe.R",
   "placering.R",
-  "figurer.R"
+  "figurer.R",
+  "barometer_html.R"
 )
 
 # Filer, som kun siderne bruger (HTML-hjælpere til Quarto).
