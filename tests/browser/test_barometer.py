@@ -77,9 +77,9 @@ def find_appens_ramme(side, timeout):
     raise TimeoutError("Appen blev ikke indlæst (fandt ikke #testdata).")
 
 
-SAET_VALG = """([id, vaerdi]) => {
+SAET_VALG = """([id, vaerdi, valgfri]) => {
   const el = document.getElementById(id);
-  if (!el) throw new Error('Mangler input ' + id);
+  if (!el) { if (valgfri) return; throw new Error('Mangler input ' + id); }
   if (el.selectize) { el.selectize.setValue(String(vaerdi)); }
   else { el.value = String(vaerdi); el.dispatchEvent(new Event('change', {bubbles: true})); }
 }"""
@@ -113,8 +113,11 @@ def vent_paa(ramme, betingelse, timeout):
 def koer_tilfaelde(side, url, t, forventet, timeout):
     side.goto(url)
     ramme = find_appens_ramme(side, timeout)
-    for id_, vaerdi in [("branche", t["branche"]), ("sektor", t["sektor"]), ("region", t["region"])]:
-        ramme.evaluate(SAET_VALG, [id_, vaerdi])
+    # Sektorvalget er skjult, når tallene ikke kan skelne mellem sektorerne
+    # (forventet.R bruger så begge sektorer); de andre valg skal altid findes.
+    for id_, vaerdi, valgfri in [("branche", t["branche"], False), ("sektor", t["sektor"], True),
+                                 ("region", t["region"], False)]:
+        ramme.evaluate(SAET_VALG, [id_, vaerdi, valgfri])
     udfyld_antal(ramme, t["antal"])
 
     def placering_klar(d):

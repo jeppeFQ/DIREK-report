@@ -15,12 +15,18 @@ referencetal <- laes_referencetal("data")
 forandring <- laes_forandring("data")
 tilfaelde <- jsonlite::read_json("tests/browser/tilfaelde.json", simplifyVector = FALSE)
 
+# Barometeret viser kun sektorvalget, når referencetallene kan skelne mellem
+# sektorerne (se tilgaengelige_sektorer() i R/data.R). Ellers bruger appen
+# begge sektorer, og det samme gør de forventede tal her.
+sektorer_i_data <- tilgaengelige_sektorer(referencetal)
+brugt_sektor <- function(s) if (s %in% sektorer_i_data) s else ALLE
+
 nul_til_na <- function(x) if (is.null(x)) NA else x
 
 forventet <- purrr::map(tilfaelde, \(t) {
   a <- purrr::map(t$antal, nul_til_na)
   valg <- list(
-    branche = t$branche, sektor = t$sektor, region = t$region,
+    branche = t$branche, sektor = brugt_sektor(t$sektor), region = t$region,
     stoerrelse = stoerrelse_kategori(max(a$ansatte, MIN_ANSATTE))
   )
   pl <- beregn_placering(
