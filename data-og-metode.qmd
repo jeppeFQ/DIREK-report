@@ -41,12 +41,12 @@ Arbejdsstederne er inddelt efter fire kendetegn i det pågældende år:
 
 - **Branche:** Danmarks Statistiks gruppering af branchekoderne (*DB07*) i 36 brancher.
 - **Størrelse:** `r opremsning(stoerrelser)`.
-- **Sektor:** offentlig eller privat sektor.
+- **Sektor:** offentlig eller privat sektor.`r sektor_note`
 - **Region:** den region, arbejdsstedet ligger i.
 
 ## Referencegrupper
 
-Barometeret sammenligner en arbejdsplads med arbejdssteder i samme branche, størrelse, sektor og region i `r AAR_TIL`. Hvis der er under `r d$min_arbejdssteder` arbejdssteder i den gruppe, er der ingen tal for den (se [diskretion](#diskretion)). I sådanne tilfælde bruger barometeret den første af disse grupper, der har tal, der ikke falder under diskretionskriterierne:
+Barometeret sammenligner en arbejdsplads med arbejdssteder i samme `r grupper_tekst` i `r AAR_TIL`. Hvis der er under `r d$min_arbejdssteder` arbejdssteder i den gruppe, er der ingen tal for den (se [diskretion](#diskretion)). I sådanne tilfælde bruger barometeret den første af disse grupper, der har tal, der ikke falder under diskretionskriterierne:
 
 ```{r}
 udvidelsestrin_liste()

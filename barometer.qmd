@@ -24,7 +24,7 @@ syntetisk_banner(metadata)
 
 ## Sådan læser du barometeret
 
-Barometeret sammenligner jeres arbejdsplads med arbejdssteder i samme branche, sektor, region og størrelse i `r AAR_TIL`, det seneste år med tal. For hver af de tre dimensioner viser det, hvor jeres andel ligger i fordelingen blandt de andre arbejdssteder. Bemærk at de tre placeringer langt dimensionerne køn, alder og herkomst ikke lægges sammen til én score.
+Barometeret sammenligner jeres arbejdsplads med arbejdssteder i samme `r grupper_tekst` i `r AAR_TIL`, det seneste år med tal. For hver af de tre dimensioner viser det, hvor jeres andel ligger i fordelingen blandt de andre arbejdssteder. Bemærk at de tre placeringer langt dimensionerne køn, alder og herkomst ikke lægges sammen til én score.
 
 - **Den lyse bjælke** viser, hvor de midterste 80 % af arbejdsstederne ligger (fra 10. til 90. percentil).
 - **Den mørke bjælke** viser den midterste halvdel (fra 25. til 75. percentil).

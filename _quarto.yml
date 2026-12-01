@@ -35,15 +35,18 @@ website:
   search: false
   navbar:
     title: "Diversitetsbarometeret"
+    # Venn-logoet dannes af R/byg_tema.R ud fra farverne i tema.yml.
+    logo: assets/logo.svg
+    logo-alt: ""
     background: light
     collapse-below: lg
     left:
       - href: barometer.qmd
         text: "Barometer"
-      - href: udvikling.qmd
-        text: "Forandring 2014–2024"
       - href: rapporten/index.qmd
         text: "Rapporten"
+      - href: udvikling.qmd
+        text: "Forandring 2014–2024"
       - href: data-og-metode.qmd
         text: "Data og metode"
       - href: om.qmd

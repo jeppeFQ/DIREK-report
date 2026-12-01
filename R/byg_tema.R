@@ -126,6 +126,31 @@ local({
       message("byg_tema.R: opdaterede ", fil)
     }
   }
+  # Logo og favicon: tre overlappende cirkler (Venn) i dimensionsfarverne.
+  venn <- function(baggrund = NULL) {
+    cirkler <- sprintf(
+      '<circle cx="%s" cy="%s" r="27" fill="%s" style="mix-blend-mode:multiply"/>',
+      c(35, 65, 50), c(33, 33, 59), dim_farver[c("kvinder", "seniorer", "indvandrere")]
+    )
+    c(
+      sprintf("<!-- Dannet af R/byg_tema.R ud fra %s. Ret ikke her. -->", kilde),
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 92" role="img" aria-label="Diversitetsbarometeret">',
+      if (!is.null(baggrund)) sprintf('<rect width="100" height="92" rx="12" fill="%s"/>', baggrund),
+      '<g style="isolation:isolate">', cirkler, "</g>",
+      "</svg>"
+    )
+  }
+  skriv_fil <- function(fil, nye) {
+    sti <- file.path(rod, fil)
+    gammel <- if (file.exists(sti)) readLines(sti, encoding = "UTF-8", warn = FALSE) else character(0)
+    if (!identical(nye, gammel)) {
+      writeLines(enc2utf8(nye), sti, useBytes = TRUE)
+      message("byg_tema.R: opdaterede ", fil)
+    }
+  }
+  skriv_fil("assets/logo.svg", venn())
+  skriv_fil("assets/favicon.svg", venn(baggrund = "#FFFFFF"))
+
   skriv_blok("assets/tema.scss", scss)
   skriv_blok("app/www/app.css", css)
   skriv_blok("R/tema.R", r)

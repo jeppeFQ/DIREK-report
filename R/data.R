@@ -231,3 +231,24 @@ laes_metadata <- function(mappe = "data") {
   jsonlite::read_json(file.path(mappe, FILNAVNE[["metadata"]]), simplifyVector = TRUE) |>
     valider_metadata()
 }
+
+# Sektorer, der kan bruges i barometeret --------------------------------------------
+#' Sektorer, som referencetallene faktisk kan skelne mellem.
+#'
+#' En sektor tæller kun med, hvis tallene for den ikke er identiske med tallene
+#' for "alle" (så en kopi af totalen ikke vises som tal for sektoren).
+tilgaengelige_sektorer <- function(referencetal) {
+  tal <- c("gennemsnit", "p10", "p25", "p50", "p75", "p90")
+  noegler <- setdiff(NOEGLER$referencetal, "sektor")
+  alle <- referencetal[referencetal$sektor == ALLE, c(noegler, tal)]
+  sektorer <- setdiff(unique(referencetal$sektor), ALLE)
+  holdt <- vapply(sektorer, \(s) {
+    egne <- referencetal[referencetal$sektor == s, c(noegler, tal)]
+    if (nrow(egne) == 0L) return(FALSE)
+    par <- merge(egne, alle, by = noegler, suffixes = c("", "_alle"))
+    if (nrow(par) == 0L) return(TRUE)
+    forskel <- vapply(tal, \(k) !isTRUE(all.equal(par[[k]], par[[paste0(k, "_alle")]])), logical(1))
+    any(forskel)
+  }, logical(1))
+  sektorer[holdt]
+}

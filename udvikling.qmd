@@ -157,4 +157,4 @@ if (har_grupper) {
 }
 ```
 
-I [barometeret](barometer.qmd) under fanen *Forandring `r AAR_FRA`–`r AAR_TIL`* kan I se den samme fordeling for arbejdssteder i jeres egen branche, sektor, region og størrelse.
+I [barometeret](barometer.qmd) under fanen *Forandring `r AAR_FRA`–`r AAR_TIL`* kan I se den samme fordeling for arbejdssteder i jeres egen `r grupper_tekst`.

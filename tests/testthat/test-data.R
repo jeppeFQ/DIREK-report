@@ -40,3 +40,12 @@ test_that("banneret vises kun for syntetiske tal", {
   expect_match(as.character(syntetisk_banner(list(syntetisk = TRUE))), "syntetiske tal")
   expect_null(syntetisk_banner(list(syntetisk = FALSE)))
 })
+
+test_that("sektorer, der blot er en kopi af totalen, regnes ikke som tilgængelige", {
+  ref <- laes_referencetal(datamappe)
+  alle <- ref |> filter(sektor == ALLE)
+  kopi <- dplyr::bind_rows(alle, alle |> mutate(sektor = "privat"))
+  expect_identical(tilgaengelige_sektorer(kopi), character(0))
+  egen <- dplyr::bind_rows(alle, alle |> mutate(sektor = "privat", gennemsnit = gennemsnit + 1))
+  expect_identical(tilgaengelige_sektorer(egen), "privat")
+})

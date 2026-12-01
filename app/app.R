@@ -24,6 +24,8 @@ library(ggplot2)
 source("faelles/indlaes.R", local = TRUE, encoding = "UTF-8")
 indlaes_faelles("faelles")
 
+`%||%` <- function(a, b) if (is.null(a)) b else a
+
 referencetal <- laes_referencetal("data")
 forandring <- laes_forandring("data")
 metadata <- laes_metadata("data")
@@ -38,7 +40,9 @@ branche_valg <- valg_liste(
   BRANCHER |> mutate(navn = paste(branche, navn)),
   "branche", "Alle brancher"
 )
-sektor_valg <- valg_liste(SEKTORER, "sektor", "Begge sektorer")
+# Sektorvalget vises kun, når referencetallene kan skelne mellem sektorerne.
+sektorer_i_data <- tilgaengelige_sektorer(referencetal)
+sektor_valg <- valg_liste(SEKTORER[SEKTORER$sektor %in% sektorer_i_data, ], "sektor", "Begge sektorer")
 region_valg <- valg_liste(REGIONER, "region", "Hele landet")
 
 antal_input <- function(id, etiket) {
@@ -62,7 +66,7 @@ ui <- page_sidebar(
     tags$h2(class = "panel-titel", "Jeres arbejdsplads"),
     tags$p(class = "lille aar-note", paste0("Sammenligner med arbejdssteder i ", AAR_TIL, ".")),
     selectizeInput("branche", "Branche", choices = branche_valg, selected = ALLE),
-    selectInput("sektor", "Sektor", choices = sektor_valg, selected = ALLE),
+    if (length(sektorer_i_data) > 0L) selectInput("sektor", "Sektor", choices = sektor_valg, selected = ALLE),
     selectInput("region", "Region", choices = region_valg, selected = ALLE),
     tags$div(
       class = "antal-felter",
@@ -139,7 +143,7 @@ server <- function(input, output, session) {
     a <- antal()
     ansatte <- if (is.na(a$ansatte) || length(kontrol()$fejl) > 0) NA else a$ansatte
     stoerrelse <- if (is.na(ansatte)) ALLE else stoerrelse_kategori(max(ansatte, MIN_ANSATTE))
-    list(branche = input$branche, stoerrelse = stoerrelse, sektor = input$sektor, region = input$region)
+    list(branche = input$branche, stoerrelse = stoerrelse, sektor = input$sektor %||% ALLE, region = input$region)
   })
 
   andele <- reactive({
@@ -166,7 +170,7 @@ server <- function(input, output, session) {
     if (isTRUE(k$tom)) {
       beskeder <- c(beskeder, list(tags$p(
         class = "besked besked-info",
-        "Vælg branche, sektor og region, og indtast antal ansatte og antal i hver gruppe. ",
+        paste0("Vælg branche, ", if (length(sektorer_i_data) > 0L) "sektor og region" else "og region", ", og indtast antal ansatte og antal i hver gruppe. "),
         "Indtil da viser figuren fordelingen for de valgte arbejdssteder."
       )))
     }

@@ -470,110 +470,206 @@ span.datatal { font-variant-numeric: normal; }
 }
 
 // Forsiden -------------------------------------------------------------------------------
-.forside {
-  max-width: 1120px;
-  margin: 0 auto;
-}
-// Forsiden har sin egen titel (rapportens titel); Quartos titelblok skjules.
+// Opbygning (index.qmd): titel, introduktion, et mørkt bånd med barometer og
+// rapport, tre farvebånd (køn, alder, herkomst) og et lyst bånd med genveje.
+// Bånd med .fuld-bredde går fra kant til kant; resten holder forsidens bredde.
 main:has(> .forside) > #title-block-header { display: none; }
-.forside-top {
-  padding: 3.5rem 0 2.5rem;
-  max-width: 50rem;
+html:has(.forside) { overflow-x: clip; }
+main.content:has(> .forside) { padding-top: 0; padding-bottom: 0; }
+
+.forside {
+  max-width: 1184px;
+  margin: 0 auto;
+  font-family: $font-family-sans-serif;
+
+  p { font-family: $font-family-sans-serif !important; }
+  h1, h2, h3 { border: 0 !important; padding: 0 !important; }
+  a { color: $blaek; }
+  .syntetisk-banner { margin-top: 2rem; }
+}
+
+.fuld-bredde {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+}
+// Indholdet i et fuldbredt bånd følger forsidens bredde.
+.indgange-indre {
+  max-width: 1184px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (max-width: 767.98px) { grid-template-columns: 1fr; }
+}
+
+.forside-hero {
+  padding: 3.5rem 0 1.5rem;
   .forside-titel {
-    font-size: clamp(2.2rem, 1.3rem + 3.4vw, 3.6rem);
-    font-weight: 700;
+    font-size: clamp(2.4rem, 1.2rem + 4.2vw, 4.5rem);
+    font-weight: 750;
     letter-spacing: -.025em;
-    line-height: 1.04;
+    line-height: 1;
     margin: 0 0 1.25rem;
-    border: 0;
-    padding: 0;
   }
-  .forside-undertitel {
-    font-family: $font-family-serif;
-    font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem);
+  .forside-lead p {
+    font-size: clamp(1.1rem, 1rem + .4vw, 1.3rem) !important;
     line-height: 1.5;
     color: $blaek-2;
-    margin: 0 0 1.25rem;
-  }
-  .forside-forfattere {
-    font-family: $font-family-sans-serif;
-    font-size: .95rem;
-    color: $blaek;
+    max-width: 47rem;
     margin: 0;
   }
 }
 
-.forside-citat {
-  margin: 0 0 3.5rem;
-  padding: 2rem 0 0;
-  border-top: 1px solid $linje;
-  max-width: 46rem;
-  p {
-    font-family: $font-family-serif;
-    font-size: clamp(1.35rem, 1.1rem + .9vw, 1.75rem) !important;
-    line-height: 1.38 !important;
-    font-style: italic;
-    color: $blaek;
-    margin: 0 0 .6rem;
-  }
-  .kilde {
-    font-family: $font-family-sans-serif;
-    font-style: normal;
-    font-size: .9rem !important;
-    color: $daempet;
-  }
-}
-
-.tre-veje {
+.forside-intro {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.25rem;
-  margin: 0 0 4rem;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 3.5rem;
+  padding: 1.5rem 0 4rem;
   @media (max-width: 899.98px) { grid-template-columns: 1fr; gap: 2rem; }
-  .vej {
-    border-top: 4px solid var(--dim);
-    padding-top: 1rem;
+
+  .intro-tekst p {
+    font-size: 1.125rem !important;
+    line-height: 1.6;
+    color: $blaek-2;
+    margin: 0 0 1rem;
+  }
+  .intro-indledning p {
+    font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem) !important;
+    line-height: 1.45;
+    color: $blaek;
+    margin-bottom: 1.25rem;
+  }
+  .intro-fakta {
+    align-self: start;
+    background: $flade;
+    padding: 1.75rem 2rem;
+    p { margin: 0; font-size: 1rem !important; line-height: 1.5; color: $blaek-2; }
+  }
+  .fakta-titel p {
+    font-size: .85rem !important;
+    font-weight: 650;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: $daempet !important;
+    margin-bottom: 1.1rem !important;
+  }
+  .fakta + .fakta { margin-top: 1rem; }
+  .fakta-navn { display: block; font-weight: 650; color: $blaek; }
+}
+
+// Det mørke bånd: barometer og rapport side om side.
+.forside-indgange {
+  background: $blaek;
+  color: $papir;
+  .indgang {
+    padding: 3.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    & + .indgang { border-left: 1px solid $blaek-2; }
+    @media (max-width: 767.98px) {
+      padding: 2.5rem 1.5rem;
+      & + .indgang { border-left: 0; border-top: 1px solid $blaek-2; }
+    }
     h2 {
-      font-size: 1.35rem;
-      border: 0;
-      margin: 0 0 .75rem;
-      padding: 0;
+      color: $papir;
+      font-size: 2.25rem;
+      font-weight: 750;
+      line-height: 1.1;
+      margin: 0 !important;
     }
-    p { font-size: 1rem; line-height: 1.6; }
-    .vej-link {
-      font-family: $font-family-sans-serif;
-      font-size: .93rem;
-    }
+    p { color: $stribe; font-size: 1.125rem !important; margin: 0 0 .9rem; max-width: 29rem; }
+    p:last-child { margin: auto 0 0; }
   }
 }
 
-.forside .forside-blok h2 {
-  font-size: 1.5rem;
-  border: 0;
-  margin: 0 0 .75rem;
-  padding: 0;
-}
-.forside-blok {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 2.5rem;
-  align-items: start;
-  padding: 2.25rem 0;
-  border-top: 1px solid $linje;
-  @media (max-width: 899.98px) { grid-template-columns: 1fr; gap: 1.25rem; }
-  .knap {
-    display: inline-block;
-    font-family: $font-family-sans-serif;
-    font-weight: 600;
-    font-size: .95rem;
-    padding: .6rem 1.1rem;
-    background: $blaek;
-    color: $papir;
-    text-decoration: none;
-    border-radius: 2px;
-    margin-top: .4rem;
-    &:hover { background: lighten($blaek, 10%); color: $papir; }
+.knap {
+  display: inline-block;
+  font-family: $font-family-sans-serif;
+  font-weight: 650;
+  font-size: 1rem;
+  padding: .85rem 1.6rem;
+  border-radius: 4px;
+  text-decoration: none !important;
+  background: $blaek;
+  color: $papir !important;
+  &:hover { background: $blaek-2; }
+  &.knap-lys {
+    background: $papir;
+    color: $blaek !important;
+    &:hover { background: $stribe; }
   }
+}
+
+.veje-titel {
+  padding: 3.5rem 0 1.5rem;
+  h2 { font-size: 1.75rem; font-weight: 750; margin: 0 !important; }
+}
+
+// Tre farvebånd: farvet felt med ordet til venstre, tekst på grå flade til højre.
+.baand-liste {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+.baand {
+  display: flex;
+  flex-wrap: wrap;
+  .baand-farve {
+    flex: 1 1 22rem;
+    max-width: 32.5rem;
+    min-height: 9.5rem;
+    background: var(--dim);
+    padding: 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    @media (max-width: 767.98px) { max-width: none; min-height: 6rem; padding: 1.25rem 1.5rem; }
+    p { margin: 0; }
+  }
+  .baand-ord {
+    color: $papir;
+    font-weight: 750;
+    font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
+    line-height: 1;
+    letter-spacing: -.01em;
+  }
+  .baand-tekst {
+    flex: 3 1 25rem;
+    background: $flade;
+    padding: 1.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    @media (max-width: 767.98px) { padding: 1.25rem 1.5rem; }
+    p { margin: 0 0 .5rem; max-width: 42rem; color: $blaek-2; font-size: 1.0625rem !important; line-height: 1.55; }
+    p:last-child { margin: 0; font-weight: 650; color: $blaek; }
+  }
+}
+
+// Det lyse bånd med genveje til forandringen og til data og metode.
+.forside-genveje {
+  background: $stribe;
+  margin-top: 3rem;
+  .genvej {
+    padding: 2rem 3rem;
+    & + .genvej { border-left: 1px solid $kant; }
+    @media (max-width: 767.98px) {
+      padding: 1.75rem 1.5rem;
+      & + .genvej { border-left: 0; border-top: 1px solid $kant; }
+    }
+    h3 { font-size: 1.375rem; font-weight: 650; margin: 0 0 .35rem !important; }
+    p { margin: 0 0 .75rem; color: $blaek-2; }
+    p:last-child { margin: 0; font-weight: 650; }
+  }
+}
+
+// Logoet i navigationen
+.navbar-brand .navbar-logo, .navbar-logo {
+  max-height: 34px;
+  height: 34px;
+  width: auto;
+  margin-right: .5rem;
 }
 
 .kapitelliste {
@@ -616,5 +712,5 @@ main:has(> .forside) > #title-block-header { display: none; }
 @media (max-width: 575.98px) {
   .navbar .navbar-title { font-size: .95rem; letter-spacing: -.015em; }
   main.content p, main.content li { font-size: 1rem; line-height: 1.62; }
-  .forside-top { padding-top: 2rem; }
+  .forside-hero { padding-top: 2rem; }
 }

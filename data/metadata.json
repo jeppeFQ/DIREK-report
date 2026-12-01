@@ -1,13 +1,21 @@
 {
   "syntetisk": false,
-  "kilde": "Danmarks Statistik, egne beregninger (udtræk 709904 af 30. november 2026)",
-  "dannet": "2026-11-30",
+  "kilde": "Danmarks Statistik, egne beregninger (udtræk 709904 af 1. december 2026)",
+  "dannet": "2026-12-01",
   "aar_fra": 2014,
   "aar_til": 2024,
   "min_ansatte": 50,
   "min_ansatte_slut": 5,
-  "percentiler": [10, 25, 50, 75, 90],
-  "horisonter": [10],
+  "percentiler": [
+    10,
+    25,
+    50,
+    75,
+    90
+  ],
+  "horisonter": [
+    10
+  ],
   "forandring_graense_pp": 10,
   "diskretion": {
     "min_arbejdssteder": 20,
@@ -15,5 +23,5 @@
     "afrunding_antal": 5,
     "min_celle": 3
   },
-  "beskrivelse": "Aggregerede tal fra Danmarks Statistik: niveauer for 2024 og forandringen 2014-2024. TODO: Bekræft diskretionsreglerne; de er projektets standardværdier (DISKRETION i R/konstanter.R)."
+  "beskrivelse": "Aggregerede tal fra Danmarks Statistik: niveauer for 2024 og forandringen 2014-2024. TODO: Bekræft diskretionsreglerne; de er projektets standardværdier (DISKRETION i R/konstanter.R). TODO: Referencetallene for sektor 'privat' er identiske med 'ALLE', og 'offentlig' mangler; barometeret skjuler derfor sektorvalget, indtil tallene er rettet."
 }
