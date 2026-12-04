@@ -7,6 +7,10 @@ title-block-style: none
 toc: false
 ---
 
+<!----
+testthat::test_dir("tests/testthat")
+----->
+
 ```{r}
 #| include: false
 source("R/side_opsaetning.R")
