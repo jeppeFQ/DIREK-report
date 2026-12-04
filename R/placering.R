@@ -1,10 +1,7 @@
-# =============================================================================
 # placering.R
 # Placerer en arbejdsplads i referencegruppens fordeling – én placering pr.
 # dimension og aldrig en samlet score.
-#
 # Kræver: konstanter.R, format.R, referencegruppe.R
-# =============================================================================
 
 # Placering i forhold til percentilerne. Intervallet tæller, hvor mange af
 # percentilerne (10, 25, 50, 75, 90) værdien er større end eller lig med.
@@ -24,9 +21,6 @@ placer_interval <- function(vaerdi, p10, p25, p50, p75, p90) {
 }
 
 # Input ---------------------------------------------------------------------------------
-
-#' Tjek de indtastede antal.
-#'
 #' @return Liste med `fejl` (der forhindrer en beregning) og `advarsler`
 #'   (der vises sammen med resultatet).
 valider_antal <- function(ansatte, kvinder = NA, seniorer = NA, indvandrere = NA) {
@@ -71,17 +65,14 @@ beregn_andele <- function(ansatte, kvinder = NA, seniorer = NA, indvandrere = NA
   )
 }
 
-#' Den ønskede gruppe for en arbejdsplads. Under 50 ansatte sammenlignes med
-#' den mindste størrelseskategori (vejledende).
+#' Den ønskede gruppe for en arbejdsplads.
 oensket_gruppe <- function(branche, sektor, region, ansatte) {
   stoerrelse <- stoerrelse_kategori(max(ansatte, MIN_ANSATTE))
   list(branche = branche, stoerrelse = stoerrelse, sektor = sektor, region = region)
 }
 
 # Niveau --------------------------------------------------------------------------------
-
 #' Placér en arbejdsplads i referencegruppens fordeling for ét år.
-#'
 #' @param referencetal Tabellen fra laes_referencetal().
 #' @param aar Året, der sammenlignes med.
 #' @param valg Den ønskede gruppe (se oensket_gruppe()).
@@ -191,9 +182,7 @@ udvidelsesbesked <- function(placering) {
 }
 
 # Forandring -----------------------------------------------------------------------------
-
 #' Placér en arbejdsplads' forandring i fordelingen af forandringer.
-#'
 #' @param forandring Tabellen fra laes_forandring().
 #' @param aar_fra,aar_til Perioden.
 #' @param valg_start Den ønskede gruppe i startåret.
