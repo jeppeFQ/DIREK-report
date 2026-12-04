@@ -1,18 +1,10 @@
-# =============================================================================
 # tema.R
 # Ét fælles ggplot2-tema og faste farver for de tre dimensioner.
-#
-# Farve betyder dimension: kun køn, alder og herkomst har farve, og hver
-# dimension har den samme farve overalt (siderne, appen og forsiden).
-# Standardpaletten (Wada 247) er afprøvet for farveblindhed (alle par,
-# protanopi, deuteranopi og tritanopi) og for kontrast mod hvid (mindst 3:1).
-#
 # Kræver: konstanter.R, format.R
-# =============================================================================
 
 # Farver: dimensionerne (samme rækkefølge som DIMENSIONER), blæk og flader.
 # Vælges i tema.yml (wada-colors) og skrives ind her af R/byg_tema.R.
-# Tekst bærer aldrig dimensionsfarven.
+
 # <wada-farver>
 # Dannet af R/byg_tema.R ud fra Wada-kombination 247 (tema.yml). Ret ikke her.
 FARVER <- c(
