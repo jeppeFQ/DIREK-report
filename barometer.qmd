@@ -21,7 +21,7 @@ syntetisk_banner(metadata)
 # Barometeret {.forside-titel .unnumbered .unlisted}
 
 ::: {.forside-lead}
-Hvor ligger jeres arbejdsplads i forhold til arbejdssteder af samme slags? Udfyld de to trin, så vises placeringen på køn, alder og herkomst i `r AAR_TIL`, og hvor meget lignende arbejdspladser har flyttet sig siden `r AAR_FRA`.
+Hvor ligger en arbejdsplads i forhold til arbejdssteder af samme slags? Udfyld de to trin, så vises placeringen på køn, alder og herkomst i `r AAR_TIL`, og hvor meget lignende arbejdspladser har flyttet sig siden `r AAR_FRA`.
 :::
 :::
 
@@ -34,17 +34,17 @@ Hvor ligger jeres arbejdsplads i forhold til arbejdssteder af samme slags? Udfyl
 
 ## Sådan læser du barometeret {.unnumbered}
 
-Barometeret sammenligner jeres arbejdsplads med arbejdssteder i samme `r grupper_tekst` i `r AAR_TIL`, det seneste år med tal. For hver af de tre dimensioner viser et farvebånd, hvor jeres andel ligger i fordelingen blandt de andre arbejdssteder. De tre placeringer lægges ikke sammen til én score.
+Barometeret sammenligner en arbejdsplads med arbejdssteder i samme `r grupper_tekst` i `r AAR_TIL`, det seneste år med tal. For hver af de tre dimensioner viser et farvebånd, hvor andelen ligger i fordelingen blandt de andre arbejdssteder. De tre placeringer lægges ikke sammen til én score.
 
 - **Den lyse bjælke** viser, hvor de midterste 80 % af arbejdsstederne ligger (fra 10. til 90. percentil).
 - **Den mørkere bjælke** viser den midterste halvdel (fra 25. til 75. percentil).
 - **Den lodrette streg** er medianen: halvdelen af arbejdsstederne har en lavere andel, og halvdelen en højere.
-- **Prikken** er jeres arbejdsplads.
+- **Prikken** er den indtastede arbejdsplads.
 - **Den stiplede linje** er rapportens grænse for en meget skæv fordeling, fx under 20 % kvinder.
 
-Det sidste felt i hvert bånd viser forandringen fra `r AAR_FRA` til `r AAR_TIL`: hvor mange procentpoint andelen ændrede sig for den midterste arbejdsplads blandt arbejdssteder, der lignede jeres i `r AAR_FRA`, og hvor den midterste halvdel lå. Stregen ved nul markerer uændret andel.
+Det sidste felt i hvert bånd viser forandringen fra `r AAR_FRA` til `r AAR_TIL`. Altså, hvor mange procentpoint andelen ændrede sig for den midterste arbejdsplads blandt arbejdssteder, der lignede den indtastede arbejdsplads i `r AAR_FRA`, og hvor den midterste halvdel lå. Stregen ved nul markerer uændret andel.
 
-Hvis der er for få arbejdssteder til at vise tal for præcis jeres gruppe, bruger barometeret en bredere gruppe og skriver, hvilken. Arbejdspladser med under `r MIN_ANSATTE` ansatte ligger uden for grundlaget; for dem er sammenligningen kun vejledende.
+Hvis der er for få arbejdssteder til at vise tal for præcis gruppen, bruger barometeret en bredere gruppe og skriver, hvilken. Arbejdspladser med under `r MIN_ANSATTE` ansatte ligger uden for grundlaget.
 
 Læs mere om tallene under [Data og metode](data-og-metode.qmd).
 :::
@@ -53,8 +53,7 @@ Læs mere om tallene under [Data og metode](data-og-metode.qmd).
 
 ```{=html}
 <script>
-// Tilpas rammens højde til appens indhold (appen kører i en indlejret ramme
-// fra samme adresse). Falder tilbage til den faste højde fra stilarket.
+// Tilpas rammens højde til appens indhold.
 (function () {
   const ramme = document.getElementById("barometer-app");
   if (!ramme) return;
