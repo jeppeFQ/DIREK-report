@@ -1,16 +1,7 @@
-# =============================================================================
 # rapport_tabeller.R
 # Rapportens tabeller som gt-tabeller med forklaringer, når man holder musen
 # over (eller tabber til) et tal.
-#
-#   rapporttabel("4.1", titel = "...")
-#
-# Tallene kommer fra rapporten/tabeller/tabel-<nr>.csv (udtrukket fra
-# Word-filen; bilag B fra kontrolmodellerne i rapporten/data).
-# Forklaringerne vises af assets/forklaring.js (elementer med data-tip).
-#
 # Kræver: konstanter.R, format.R, tema.R, rapport.R
-# =============================================================================
 
 laes_tabel_csv <- function(nr) {
   fil <- file.path(RAPPORT_TABELLER, paste0("tabel-", tolower(gsub("\\.", "-", nr)), ".csv"))
