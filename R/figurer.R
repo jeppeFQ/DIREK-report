@@ -1,10 +1,7 @@
-# =============================================================================
 # figurer.R
 # Alle figurer, som siderne og appen tegner. Bruger det fælles tema (tema.R)
 # og de faste dimensionsfarver.
-#
 # Kræver: konstanter.R, format.R, tema.R
-# =============================================================================
 
 # Fælles mål for fordelingsbjælkerne (i punkter).
 BJAELKE_TYK <- 9
@@ -17,13 +14,10 @@ akse_max <- function(vaerdier, loft = 100, trin = 10) {
 }
 
 # Placering (barometerets hovedfigur) ---------------------------------------------------
-
-#' Tre paneler – én pr. dimension – med referencegruppens fordeling
+#' Tre paneler (én pr. dimension) med referencegruppens fordeling
 #' (10.-90. percentil, 25.-75. percentil og medianen) og arbejdspladsens
 #' placering.
-#'
-#' @param placering Tabel fra beregn_placering() (eller tilsvarende med
-#'   kolonnerne dimension, andel, p10-p90, graense_lav, graense_hoej).
+#' @param placering Tabel fra beregn_placering()
 #' @param vis_graenser Vis rapportens grænser som stiplede linjer.
 figur_placering <- function(placering, vis_graenser = TRUE, base_size = 13, n_brud = 6) {
   d <- placering |>
@@ -107,7 +101,7 @@ figur_placering <- function(placering, vis_graenser = TRUE, base_size = 13, n_br
     )
 }
 
-#' Alternativ tekst til placeringsfiguren (bygges af tallene).
+#' Alternativ tekst til placeringsfiguren
 alt_placering <- function(placering) {
   dele <- placering |>
     dplyr::filter(!is.na(p50)) |>
@@ -128,12 +122,7 @@ alt_placering <- function(placering) {
 }
 
 # Referencegruppens udvikling over årene ------------------------------------------------
-
-#' Referencegruppens fordeling år for år (bånd og median) for de grupper,
-#' placeringen bruger, med arbejdspladsens værdi i det valgte år.
-#'
-#' @param udvikling Tabel med kolonnerne dimension, aar, p10-p90 (én række pr.
-#'   dimension og år).
+#' @param udvikling Tabel med kolonnerne dimension, aar, p10-p90
 #' @param jer Valgfri tabel med dimension, aar og andel.
 figur_udvikling <- function(udvikling, jer = NULL, base_size = 12, ncol = 3) {
   d <- udvikling |>
@@ -196,7 +185,6 @@ alt_udvikling <- function(udvikling, indledning) {
 }
 
 # Forandring ------------------------------------------------------------------------
-
 #' Placering af en forandring (procentpoint) i fordelingen af forandringer.
 figur_forandring <- function(placering, base_size = 13, n_brud = 7) {
   d <- placering |>
@@ -283,13 +271,10 @@ alt_forandring <- function(placering) {
 }
 
 # Rapportens figur 2.1 ------------------------------------------------------------------
-
-# Farver fra rapportens egne figurer (figur 2.1 omtaler "de grønne").
+# Farver fra rapportens egne figurer
 RAPPORT_GROEN <- FARVER[["kvinder"]]  # "de grønne" i figur 2.1
 
-#' Figur 2.1: Forandring i sammensætning af en arbejdsplads (gentegnet fra
-#' rapportens diagram). Tre cirkler: tilgang, eksisterende stab og afgang, med
-#' andelen af "grønne" i hver.
+#' Figur 2.1: Forandring i sammensætning af en arbejdsplads
 figur_forandringsmekanisme <- function(base_size = 12) {
   cirkler <- tibble::tibble(
     id = c("ind", "stab", "ud"),
@@ -350,10 +335,7 @@ figur_forandringsmekanisme <- function(base_size = 12) {
 }
 
 # Figurer til siden "Udvikling 2012-2022" -------------------------------------------------
-
-#' Andelen af arbejdssteder under og over rapportens grænser år for år, ét
-#' panel pr. grænse.
-#'
+#' Andelen af arbejdssteder under og over rapportens grænser år for år
 #' @param data Tabel med dimension, aar, andel_lav og andel_hoej (hele landet).
 #' @param ncol 3 (rækker efter nedre og øvre grænse) eller 2 (rækker efter
 #'   dimension, til smalle skærme).
@@ -368,8 +350,7 @@ figur_graenser <- function(data, base_size = 12, ncol = 3, etiket_bredde = if (n
     ) |>
     dplyr::mutate(etiket = stort_begyndelsesbogstav(dplyr::if_else(side == "lav", lav_tekst, hoej_tekst)))
 
-  # Panelernes rækkefølge: med tre kolonner står de nedre grænser i første
-  # række; med to kolonner står hver dimension på sin egen række.
+  # Panelernes rækkefølge
   raekkefoelge <- panelorden(DIMENSIONER$dimension, c("lav", "hoej"), dimension_foerst = ncol == 2)
   niveauer <- raekkefoelge |>
     dplyr::left_join(dplyr::distinct(d, dimension, side, etiket), by = c("dimension", "side")) |>
@@ -443,7 +424,6 @@ alt_graenser <- function(data) {
 }
 
 #' Medianen år for år i to eller flere grupper (fx offentlig og privat sektor).
-#'
 #' @param data Tabel med dimension, aar, gruppe (tekst) og p50.
 figur_median_grupper <- function(data, base_size = 12, ncol = 3) {
   d <- data |>
@@ -501,8 +481,7 @@ alt_median_grupper <- function(data, indledning) {
   paste(indledning, paste(dele$tekst, collapse = " "))
 }
 
-#' Skub etiketpositioner fra hinanden, så der er mindst `min_afstand`
-#' mellem dem (til etiketter ved enden af linjer).
+#' Skub etiketpositioner fra hinanden
 skil_etiketter <- function(y, min_afstand) {
   if (length(y) < 2) return(y)
   o <- order(y)
@@ -519,7 +498,6 @@ skil_etiketter <- function(y, min_afstand) {
 
 #' Medianen i to år pr. kategori (fx region), som to punkter forbundet af en
 #' linje. Ét panel pr. dimension.
-#'
 #' @param data Tabel med dimension, kategori (tekst), aar og p50 (to år).
 figur_to_aar <- function(data, base_size = 12, ncol = 3) {
   aarene <- sort(unique(data$aar))
@@ -565,7 +543,6 @@ alt_forandring_grupper <- function(data, indledning) {
 
 #' Fordelingen af forandringer efter udgangspunkt (rapportens grupper), én
 #' række pr. udgangspunkt og ét panel pr. dimension.
-#'
 #' @param data Tabel med dimension, udgangspunkt (tekst), p10-p90.
 figur_forandring_grupper <- function(data, base_size = 12, etiket_bredde = 40,
                                      etiketter = etiket_fortegn(), x_titel = "Ændring i procentpoint",
