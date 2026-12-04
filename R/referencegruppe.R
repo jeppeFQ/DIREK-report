@@ -1,14 +1,6 @@
-# =============================================================================
 # referencegruppe.R
 # Finder den referencegruppe, en arbejdsplads sammenlignes med.
-#
-# Den ønskede gruppe er arbejdssteder med samme branche, størrelse, sektor og
-# region. Er den ikke offentliggjort (for få arbejdssteder), udvides den
-# trinvist efter UDVIDELSESTRIN i konstanter.R, og brugeren får besked om,
-# hvilken gruppe der faktisk er brugt.
-#
 # Kræver: konstanter.R, format.R
-# =============================================================================
 
 #' Kun rækkerne for hele landet (alle grupperinger lagt sammen).
 hele_landet <- function(df) {
@@ -16,7 +8,6 @@ hele_landet <- function(df) {
 }
 
 #' Nøglerne for udvidelsestrinene, fra den ønskede gruppe og udad.
-#'
 #' @param valg Navngiven liste/vektor med branche, stoerrelse, sektor og region
 #'   (koder; ALLE betyder, at brugeren selv har valgt alle).
 udvidelsesnoegler <- function(valg, trin = UDVIDELSESTRIN) {
@@ -31,7 +22,6 @@ udvidelsesnoegler <- function(valg, trin = UDVIDELSESTRIN) {
 }
 
 #' Find den mest specifikke offentliggjorte gruppe pr. dimension.
-#'
 #' @param tabel Referencetal eller forandringer, allerede filtreret til det
 #'   relevante år (eller den relevante periode og det relevante udgangspunkt).
 #' @param valg Den ønskede gruppe (se udvidelsesnoegler()).
