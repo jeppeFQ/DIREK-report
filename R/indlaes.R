@@ -1,11 +1,5 @@
-# =============================================================================
 # indlaes.R
-# Indlæser de fælles funktioner. Bruges af siderne (opsætningsblokken i hver
-# .qmd-fil), af appen (app/app.R) og af testene.
-#
-# FAELLES_FILER bruges også af R/byg_app.R til at kopiere netop disse filer ind
-# i appen, så der kun findes én liste og ingen kopier i repoet.
-# =============================================================================
+# Indlæser de fælles funktioner.
 
 # Filer, som både siderne og appen bruger (i den rækkefølge, de skal indlæses).
 FAELLES_FILER <- c(
