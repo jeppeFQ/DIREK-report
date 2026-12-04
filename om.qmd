@@ -12,7 +12,7 @@ source("R/side_opsaetning.R")
 
 ## Diversitetsbarometeret
 
-Diversitetsbarometeret samler to ting: rapporten *{{< var rapport.titel >}}* i en webudgave og et barometer, hvor en arbejdsplads kan sammenligne sin andel af kvinder, seniorer og ansatte med indvandrerbaggrund med lignende arbejdssteder.
+Denne hjemmeside samler to ting: rapporten *{{< var rapport.titel >}}* i en webudgave og et barometer, hvor en arbejdsplads kan sammenligne sin andel af kvinder, seniorer og ansatte med indvandrerbaggrund med lignende arbejdssteder.
 
 Rapporten beskriver stabilitet og forandring på de større danske arbejdspladser fra 2012 til 2022. Barometeret bygger videre på rapportens afgrænsninger og grænser og bruger aggregerede tal fra Danmarks Statistik. Se [Data og metode](data-og-metode.qmd) for, hvordan tallene er lavet.
 
