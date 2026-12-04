@@ -1,7 +1,7 @@
 ---
 title: "Diversitetsbarometeret"
 pagetitle: "Diversitetsbarometeret"
-description: "Sammenlign en arbejdsplads med lignende arbejdssteder på køn, alder og herkomst i 2024, og læs rapporten om større danske arbejdspladser 2012–2022."
+description: ""
 page-layout: full
 title-block-style: none
 toc: false
@@ -22,45 +22,47 @@ syntetisk_banner(metadata)
 # Diversitetsbarometeret {.forside-titel .unnumbered .unlisted}
 
 ::: {.forside-lead}
-Sammenlign en arbejdsplads med lignende arbejdssteder på køn, alder og herkomst i `r AAR_TIL`, og læs rapporten om større danske arbejdspladser 2012–2022.
+<!----
+SKRIV EVT. EN FORSIDE LEAD
+------>
 :::
 :::
 
-<!-- Introduktion. Teksten bygger på projektbeskrivelsen for DIREK; ret den til. -->
+<!-- KORT BESKRIVELSE AF DIREK-PROJEKTET -->
 
 ::: {.forside-intro}
 ::: {.intro-tekst}
 ::: {.intro-indledning}
-Arbejdsudbuddet i Danmark er blevet mere mangfoldigt. Der er kommet flere kvinder, flere ældre og flere indvandrere og efterkommere i beskæftigelse. Men afspejles det på den enkelte arbejdsplads?
+Arbejdsudbuddet i Danmark er blevet mere mangfoldigt. Kvinder er fortsat etableret på arbejdsmarkedet, og der er kommet flere ældre og flere indvandrere og efterkommere i beskæftigelse. Men afspejles det på den enkelte arbejdsplads?
 :::
 
-Forskningsprojektet DIREK undersøger, hvordan de større danske arbejdspladser er sammensat efter køn, alder og herkomst. Vi ser på arbejdssteder, sådan som Danmarks Statistik afgrænser dem efter fysisk beliggenhed. Det er her, kollegerne mødes i hverdagen, og forskellige arbejdssteder i samme virksomhed kan være sammensat helt forskelligt.
+Forskningsprojektet DIREK undersøger, hvordan de større danske arbejdspladser er sammensat efter køn, alder og herkomst. Vi ser på arbejdssteder, afgrænset efter fysisk beliggenhed, da det er her, kollegerne mødes i hverdagen.
 
-Første skridt mod større diversitet er viden om, hvor en arbejdsplads ligger i forhold til andre arbejdspladser af samme slags. Det kan barometeret give svar på. Rapporten beskriver de arbejdspladser, der fra 2012 til 2022 gik fra en meget skæv til en mere lige fordeling, og hvad der kendetegner dem.
+Første skridt mod større diversitet er viden om, hvor en arbejdsplads ligger i forhold til andre arbejdspladser af samme slags. Rapporten beskriver de arbejdspladser, der fra 2012 til 2022 gik fra en meget skæv til en mere lige fordeling, og hvad der kendetegner dem. Det digitale barometer gør det muligt at sammenligne en arbejdsplads med andre ligende arbejdspladser. 
 
-Projektet er forankret i Centre for Comparative Welfare Studies (CCWS) på Institut for Politik og Samfund, Aalborg Universitet.
+Projektet er forankret i Centre for Comparative Welfare Studies (CCWS) på Institut for Samfund og Politik, Aalborg Universitet.
 
-<!-- TODO: Finansiering og samarbejdspartnere (fx formidlingen i samarbejde med EQUALIS). -->
+<!-- TODO: Finansiering og samarbejdspartnere, EQUALIS. -->
 :::
 
 ::: {.intro-fakta}
 ::: {.fakta-titel}
-Kort om grundlaget
+Kort om grundlaget for rapporten og barometeret
 :::
 
 ::: {.fakta}
-[Barometeret]{.fakta-navn}
-Arbejdssteder med mindst `r MIN_ANSATTE` ansatte i `r AAR_TIL` og forandringen fra `r AAR_FRA` til `r AAR_TIL`
+[Resultater]{.fakta-navn}
+Resultaterne bygger på arbejdssteder med mindst `r MIN_ANSATTE` ansatte.
 :::
 
 ::: {.fakta}
-[Rapporten]{.fakta-navn}
+[Rapportens fokus]{.fakta-navn}
 7.225 arbejdspladser med mindst 50 stillinger, fulgt fra 2012 til 2022
 :::
 
 ::: {.fakta}
-[Tre dimensioner]{.fakta-navn}
-Kvinder, ansatte på 55 år og derover samt indvandrere og efterkommere
+[Tre demografiske dimensioner]{.fakta-navn}
+Kvinder; ansatte på 55+ år; indvandrere og efterkommere
 :::
 
 ::: {.fakta}
@@ -75,7 +77,7 @@ Registerdata fra Danmarks Statistik
 ::: {.indgang}
 ## Barometeret {.unnumbered .unlisted}
 
-Sammenlign jeres arbejdsplads med arbejdssteder i samme `r grupper_tekst` i `r AAR_TIL`.
+Sammenlign en arbejdsplads med arbejdssteder i samme `r grupper_tekst` i `r AAR_TIL`.
 
 [Åbn barometeret](barometer.qmd){.knap .knap-lys}
 :::
@@ -83,7 +85,7 @@ Sammenlign jeres arbejdsplads med arbejdssteder i samme `r grupper_tekst` i `r A
 ::: {.indgang}
 ## Rapporten {.unnumbered .unlisted}
 
-Rapporten *{{< var rapport.titel >}}* beskriver større danske arbejdspladser fra 2012 til 2022. Læs den kapitel for kapitel her på siden.
+Rapporten *{{< var rapport.titel >}}* beskriver større danske arbejdspladser fra 2012 til 2022. Læs den her på siden eller download den på [LINK].
 
 [Læs rapporten](rapporten/index.qmd){.knap .knap-lys}
 :::
@@ -101,7 +103,7 @@ Rapporten *{{< var rapport.titel >}}* beskriver større danske arbejdspladser fr
 :::
 
 ::: {.baand-tekst}
-Kønssammensætningen er stabil. På de 1.265 mandsdominerede arbejdspladser steg kvindeandelen kun fra 11 til 14 procent, og på de 1.065 kvindedominerede steg andelen af mænd fra 10 til 13 procent. Når mandsdominerede arbejdspladser vokser, får de flere kvinder.
+Kønssammensætningen er stabil. På de 1.265 mandsdominerede arbejdspladser steg kvindeandelen kun fra 11 til 14 procent, og på de 1.065 kvindedominerede steg andelen af mænd fra 10 til 13 procent. Når mandsdominerede arbejdspladser vokser, får de typisk flere kvinder ansat.
 
 [Kapitel 4](rapporten/04-mandsdominerede.qmd) og [kapitel 5](rapporten/05-kvindedominerede.qmd) →
 :::
@@ -125,7 +127,7 @@ Seniorandelen steg fra 20 til 28 procent, og antallet af arbejdspladser med unde
 :::
 
 ::: {.baand-tekst}
-Andelen af indvandrere og efterkommere steg fra 8 til 13 procent. Af de 679 arbejdspladser med under 1 procent i 2012 kom 521 over grænsen. Udviklingen følger det generelle arbejdsudbud, men hænger også sammen med vækst og nyansættelser.
+Andelen af indvandrere og efterkommere steg fra 8 til 13 procent. Af de 679 arbejdspladser med under 1 procent i 2012 kom 521 over denne grænsen. Udviklingen følger det generelle arbejdsudbud, men hænger også sammen med vækst og nyansættelser.
 
 [Kapitel 7](rapporten/07-indvandrere.qmd) →
 :::
