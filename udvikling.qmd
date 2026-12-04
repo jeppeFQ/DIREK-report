@@ -1,6 +1,6 @@
 ---
 title: "Forandring 2014–2024"
-subtitle: "Hvordan andelen af kvinder, seniorer og indvandrere og efterkommere fordeler sig på de større arbejdspladser i 2024, og hvor meget den har flyttet sig siden 2014."
+subtitle: "Hvordan andelen af kvinder, seniorer og indvandrere og efterkommere fordeler sig på de større arbejdspladser i 2024, og hvor meget den har flyttet sig siden 2014." 
 ---
 
 ```{r}
