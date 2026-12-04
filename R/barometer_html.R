@@ -1,15 +1,9 @@
-# =============================================================================
 # barometer_html.R
-# Resultatet i barometeret som farvebånd (designet "B2c"): ét bånd pr.
-# dimension med tre felter
-#   1. dimensionens farve, navn og jeres andel
-#   2. placeringen i AAR_TIL: vurdering, tekst og en bjælke med fordelingen
-#   3. forandringen AAR_FRA–AAR_TIL: medianen i procentpoint og en lille bjælke
-#
-# Bjælkerne er almindelig HTML (ingen figur), så de tegnes med det samme i
-# browseren og følger farverne i tema.yml via klasserne .dim-*.
-# Bruges af app/app.R; stylingen ligger i app/www/app.css.
-# =============================================================================
+# ét bånd pr. dimension med tre felter:
+# 1. dimensionens farve, navn og andel
+# 2. placeringen i AAR_TIL: vurdering, tekst og en bjælke med fordelingen
+# 3. forandringen AAR_FRA–AAR_TIL: medianen i procentpoint og en lille bjælke
+# Bruges af app/app.R
 
 # Position (0-100 %) på en akse fra `fra` til `til`, holdt inden for aksen.
 akse_pct <- function(x, fra, til) {
@@ -99,9 +93,6 @@ gruppe_tekst_html <- function(pl) {
 }
 
 #' Ét bånd pr. dimension med placering og forandring.
-#'
-#' Klasserne .placering, .placering-tal og .placering-tekst bruges også af
-#' browsertesten (tests/browser/test_barometer.py).
 barometer_baand <- function(pl, fp) {
   skala <- forandring_skala(fp)
   raekker <- purrr::map(seq_len(nrow(pl)), \(i) {
