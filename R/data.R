@@ -1,13 +1,6 @@
-# =============================================================================
 # data.R
 # Formatet for de eksporterede filer i data/, validering og indlæsning.
-#
-# Både 00_syntetiske_data.R og 01_aggreger_dst.R skriver gennem de samme
-# valideringer (se eksport.R), og siderne og appen læser med funktionerne her.
-# Formatet er derfor det samme, uanset om tallene er syntetiske eller rigtige.
-#
 # Kræver: konstanter.R
-# =============================================================================
 
 SKEMA <- list(
   referencetal = c(
@@ -186,10 +179,7 @@ valider_metadata <- function(metadata) {
 
 # Indlæsning ------------------------------------------------------------------------
 
-#' Læs en af tabellerne. Findes der en RDS-fil med samme navn (fx
-#' referencetal.rds), bruges den; det gør appen, som R/byg_app.R giver
-#' tallene som komprimerede RDS-filer, så den indlæses hurtigere i browseren.
-#' CSV-filerne læses med base R, så appen ikke skal bruge flere pakker.
+#' Læs en af tabellerne. Findes der en RDS-fil med samme navn bruges den.
 laes_tabel <- function(tabel, mappe) {
   csv <- file.path(mappe, FILNAVNE[[tabel]])
   rds <- sub("\\.csv$", ".rds", csv)
@@ -233,10 +223,6 @@ laes_metadata <- function(mappe = "data") {
 }
 
 # Sektorer, der kan bruges i barometeret --------------------------------------------
-#' Sektorer, som referencetallene faktisk kan skelne mellem.
-#'
-#' En sektor tæller kun med, hvis tallene for den ikke er identiske med tallene
-#' for "alle" (så en kopi af totalen ikke vises som tal for sektoren).
 tilgaengelige_sektorer <- function(referencetal) {
   tal <- c("gennemsnit", "p10", "p25", "p50", "p75", "p90")
   noegler <- setdiff(NOEGLER$referencetal, "sektor")
