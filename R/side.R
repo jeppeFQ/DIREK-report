@@ -1,10 +1,6 @@
-# =============================================================================
 # side.R
-# Hjælpefunktioner til Quarto-siderne: banner for syntetiske tal, tal fra
-# data, rapportens figurer og tabeller samt tabelvisning af figurernes tal.
-#
+# Hjælpefunktioner til Quarto-siderne
 # Kræver: konstanter.R, format.R, data.R
-# =============================================================================
 
 # Skrifter --------------------------------------------------------------------------------
 
@@ -88,11 +84,7 @@ tabel_ramme <- function(tabel, titel) {
 # Rapportens tabeller og figurer ligger i rapport.R og rapport_tabeller.R.
 
 # Figurer i to udgaver -------------------------------------------------------------------------
-
 #' En figur i to udgaver: en bred til store skærme og en smal til mobiler.
-#' Browseren henter kun den udgave, der passer til skærmen (<picture>), så
-#' teksten i figuren kan læses på alle skærme.
-#'
 #' @param lav Funktion med ét argument, `smal` (TRUE eller FALSE), der
 #'   returnerer figuren som et ggplot-objekt.
 #' @param titel Billedtekst.
@@ -139,7 +131,6 @@ responsiv_figur <- function(lav, titel, alt, bred = c(9, 3.6), smal = c(3.8, 8),
 # Tabelvisning af figurers tal ---------------------------------------------------------------
 
 #' Tallene bag en figur som en lille HTML-tabel i en udfoldelig boks.
-#'
 #' @param df Data frame med færdigformaterede tekstkolonner.
 #' @param titel Overskrift på boksen.
 tal_som_tabel <- function(df, titel = "Vis tallene som tabel") {
@@ -168,9 +159,8 @@ tal_som_tabel <- function(df, titel = "Vis tallene som tabel") {
 }
 
 # Rapportens kapitler ---------------------------------------------------------------------
-
 # Kapitlerne i rækkefølge og den dimension, de handler om (bruges til farvede
-# markeringer). Titlerne læses fra kapitelfilerne, så de kun står ét sted.
+# markeringer).
 KAPITLER <- tibble::tribble(
   ~fil,                           ~dimension,
   "01-indledning.qmd",            NA,
@@ -299,7 +289,6 @@ dataformat_tabel <- function(tabel, metadata) {
 }
 
 #' Simpel HTML-tabel med overskrift og rækkeoverskrifter i første kolonne.
-#'
 #' @param kode Vis første kolonne som kode (fx kolonnenavne).
 #' @param datatal Cellerne er tal fra barometerets data (klassen datatal).
 simpel_tabel <- function(df, titel, kode = FALSE, datatal = FALSE, klasse = "datatabel") {
@@ -330,9 +319,7 @@ simpel_tabel <- function(df, titel, kode = FALSE, datatal = FALSE, klasse = "dat
 }
 
 # Citation --------------------------------------------------------------------------------
-
-#' Henvisning til rapporten (tekst og BibTeX) ud fra _variables.yml, så
-#' titel, forfattere og år kun står ét sted.
+#' Henvisning til rapporten
 citation_boks <- function(variabelfil = "_variables.yml") {
   v <- yaml::read_yaml(variabelfil)$rapport
   bibtex <- paste0(
