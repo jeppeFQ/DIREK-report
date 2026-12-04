@@ -1,25 +1,16 @@
-# =============================================================================
 # konstanter.R
 # Faste kategorier, etiketter og grænser for Diversitetsbarometeret.
-#
-# Alt, der beskriver kategorierne, står her og kun her. Filen bruges af
-# datapipelinen (00_syntetiske_data.R og 01_aggreger_dst.R), af siderne og af
-# appen.
-# =============================================================================
 
 # Periode og grundlag ---------------------------------------------------------
 
 # Barometeret viser niveauer for det seneste år og forandringen over de
-# seneste ti år. Rapporten bruger 2012-2022 (det står i rapportens tekst).
+# seneste ti år.
 AAR_FRA <- 2014L
 AAR_TIL <- 2024L
-AAR <- AAR_FRA:AAR_TIL  # årene i datagrundlaget; barometeret viser AAR_TIL
+AAR <- AAR_FRA:AAR_TIL  # årene i datagrundlaget
 
-# Barometerets grundlag er arbejdssteder med mindst så mange ansatte i året.
+# Barometerets grundlag
 MIN_ANSATTE <- 50L
-
-# I forandringstabellen skal arbejdsstedet stadig findes i slutåret med mindst
-# så mange ansatte (som i rapportens afgrænsning, kapitel 2, fodnote 1).
 MIN_ANSATTE_SLUT <- 5L
 
 # Værdi for en grupperingsvariabel, der er lagt sammen (alle kategorier).
@@ -28,10 +19,6 @@ ALLE <- "ALLE"
 GRUPPERINGER <- c("branche", "stoerrelse", "sektor", "region")
 
 # Dimensioner -------------------------------------------------------------------
-# Grænserne stammer fra rapporten: under 20 % og over 80 % kvinder (kap. 4-5),
-# under 5 % seniorer (kap. 6) og over 50 % seniorer (fodnote 9), under 1 %
-# indvandrere/efterkommere (kap. 7) og over 50 % (kap. 2 og fodnote 10).
-
 DIMENSIONER <- tibble::tribble(
   ~dimension,    ~navn,      ~andel_navn,                          ~ental,         ~gruppe,                           ~graense_lav, ~graense_hoej, ~lav_tekst,                     ~hoej_tekst,
   "kvinder",     "Køn",      "Andel kvinder",                      "kvindeandel",  "kvinder",                         20,           80,            "under 20\u00a0% kvinder",           "over 80\u00a0% kvinder",
@@ -47,11 +34,10 @@ GRAENSE_BETEGNELSER <- tibble::tribble(
   "indvandrere", "indfødt-dominerede",                    "indvandrerdominerede"
 )
 
-# En forskydning på mindst så mange procentpoint regnes som betydelig
-# (rapportens "gode eksempler", kap. 4-7).
+# En betydningsfuld forskydning
 FORANDRING_GRAENSE_PP <- 10
 
-# Tidshorisonter i forandringstabellen (antal år mellem start og slut).
+# Tidshorisonter i forandringstabellen
 HORISONTER <- AAR_TIL - AAR_FRA
 
 # Udgangspunkt i startåret i forhold til grænserne.
@@ -67,8 +53,6 @@ UDGANGSPUNKTER <- tibble::tribble(
 PERCENTILER <- c(10L, 25L, 50L, 75L, 90L)
 
 # Størrelse ----------------------------------------------------------------------
-# Samme kategorier som rapportens figur 3.2 (fra 50 ansatte).
-
 STOERRELSER <- tibble::tribble(
   ~stoerrelse, ~fra,  ~navn,
   "50-99",     50,    "50–99 ansatte",
@@ -79,7 +63,6 @@ STOERRELSER <- tibble::tribble(
 )
 
 # Sektor -------------------------------------------------------------------------
-
 SEKTORER <- tibble::tribble(
   ~sektor,      ~navn,
   "offentlig",  "Offentlig sektor",
@@ -87,8 +70,6 @@ SEKTORER <- tibble::tribble(
 )
 
 # Region -------------------------------------------------------------------------
-# Kommunekoder pr. region (kommunerne efter 2007).
-
 REGIONER <- tibble::tribble(
   ~region,        ~navn,                  ~regionskode,
   "hovedstaden",  "Region Hovedstaden",   1084L,
@@ -123,10 +104,7 @@ KOMMUNE_REGION <- tibble::tibble(
 )
 
 # Branche ------------------------------------------------------------------------
-# DB07, 36-grupperingen (Danmarks Statistiks standardgruppering), samme som i
-# rapporten. Hovedgrupperne (2 cifre i DB07) bruges i 01_aggreger_dst.R, hvis
-# registret kun har den detaljerede branchekode.
-
+# DB07, 36-grupperingen
 BRANCHER <- tibble::tribble(
   ~branche, ~navn,                                                    ~db07_fra, ~db07_til,
   "A",      "Landbrug, skovbrug og fiskeri",                          1L,        3L,
@@ -169,9 +147,6 @@ BRANCHER <- tibble::tribble(
 )
 
 # Diskretionering (standardværdier) ------------------------------------------------
-# Bruges af aggregeringen i 00 og 01. De faktisk anvendte værdier skrives i
-# data/metadata.json, så siderne altid viser de regler, tallene er lavet efter.
-
 DISKRETION <- list(
   # En celle offentliggøres kun, hvis den omfatter mindst så mange arbejdssteder.
   min_arbejdssteder = 20L,
@@ -203,9 +178,6 @@ UDVIDELSESTRIN <- list(
 )
 
 # Hjælpefunktioner til kategorier ---------------------------------------------------
-
-#' Alle kombinationer af grupperingsvariable (16 i alt), fra den fineste til
-#' den groveste. Bruges til at beregne alle aggregeringsniveauer.
 grupperingssaet <- function(variable = GRUPPERINGER) {
   purrr::map(rev(seq_along(c(0, variable)) - 1L), \(k) {
     if (k == 0L) return(list(character(0)))
@@ -220,7 +192,6 @@ niveau_navn <- function(variable) {
 }
 
 #' Et case_when-udtryk, der placerer et antal ansatte i en størrelseskategori.
-#' Virker både på data frames og på databasetabeller (dbplyr).
 stoerrelse_udtryk <- function(antal) {
   antal <- rlang::enexpr(antal)
   trin <- STOERRELSER |> dplyr::arrange(dplyr::desc(fra))
