@@ -1,18 +1,8 @@
-# =============================================================================
 # byg_tema.R
 # Læser tema.yml, slår farverne op i wada-colors og skriver dem ind i de tre
-# filer, der bruger dem. Køres af Quarto før hver bygning (pre-render i
-# _quarto.yml) og kan køres direkte: Rscript R/byg_tema.R
-#
-# Farverne skrives mellem markeringerne
-#     <wada-farver> ... </wada-farver>
-# i assets/tema.scss, app/www/app.css og R/tema.R. Alt mellem markeringerne
-# overskrives; ret derfor aldrig der, men i tema.yml.
-#
+# filer, der bruger dem.
 # Kræver: yaml og wadacolors
 #   remotes::install_github("jeppeFQ/wada-colors", subdir = "r/wadacolors")
-# Hvis wadacolors mangler, beholdes de farver, der allerede står i filerne.
-# =============================================================================
 
 local({
   rod <- normalizePath(Sys.getenv("QUARTO_PROJECT_DIR", unset = getwd()), mustWork = TRUE)
@@ -62,7 +52,7 @@ local({
     markering = bland(accent, 0.35)
   )
 
-  # Advarsler: tekst skal kunne læses, og figurfarver skal kunne ses.
+  # Advarsler
   if (kontrast(neutrale[["daempet"]]) < 4.5) {
     warning("tema.yml: blæk er for lys; akser og noter får kontrast under 4,5:1.", call. = FALSE)
   }
