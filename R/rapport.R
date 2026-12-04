@@ -1,16 +1,6 @@
-# =============================================================================
 # rapport.R
 # Rapportens figurer og tabeller på nettet.
-#
-#   rapportfigur("4.1", titel = "...")   interaktiv figur (ggiraph) fra rådata
-#   rapporttabel("4.1", titel = "...")   tabel (gt) fra rapporten/tabeller
-#
-# Figurerne bygges fra tallene i rapporten/data (leveret fra analysen), og
-# tabellerne fra CSV-filerne i rapporten/tabeller (udtrukket fra Word-filen).
-# Farver og skrift kommer fra tema.R, som igen får farverne fra tema.yml.
-#
 # Kræver: konstanter.R, format.R, tema.R, figurer.R, side.R
-# =============================================================================
 
 RAPPORT_DATA <- file.path("rapporten", "data")
 RAPPORT_TABELLER <- file.path("rapporten", "tabeller")
@@ -51,8 +41,6 @@ girafe_figur <- function(gg, maal) {
 }
 
 #' En figur i to udgaver (bred og smal), så teksten kan læses på alle skærme.
-#' CSS viser kun den udgave, der passer til skærmen (.fig-bred/.fig-smal).
-#'
 #' @param lav Funktion med argumentet `smal` (TRUE/FALSE), der returnerer et ggplot.
 #' @param tal Data frame med figurens tal (vises under figuren som tabel).
 #' @param alt Kort beskrivelse til skærmlæsere.
