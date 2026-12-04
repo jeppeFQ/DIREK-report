@@ -1,13 +1,11 @@
-# =============================================================================
 # format.R
 # Danske talformater: decimalkomma, tusindtalspunktum, rigtigt minustegn og
 # "procentpoint". Bruges i tekster, tabeller og figurer.
-# =============================================================================
 
 MINUSTEGN <- "−"
 HAARDT_MELLEMRUM <- " "
 
-#' Tal med dansk formatering, fx 1234.5 -> "1.234,5" og -3 -> "−3".
+#' Tal med dansk formatering
 tal_dk <- function(x, decimaler = 0) {
   ud <- scales::number(
     x,
@@ -23,14 +21,14 @@ tal_dk <- function(x, decimaler = 0) {
   ud
 }
 
-#' Procent, fx 23.4 -> "23 %" (med hårdt mellemrum før %).
+#' Procent
 pct_dk <- function(x, decimaler = 0) {
   ud <- paste0(tal_dk(x, decimaler), HAARDT_MELLEMRUM, "%")
   ud[is.na(x)] <- NA_character_
   ud
 }
 
-#' Tal med fortegn, fx 3.21 -> "+3,2" og -1 -> "−1,0".
+#' Tal med fortegn
 tal_fortegn_dk <- function(x, decimaler = 1) {
   tal <- tal_dk(x, decimaler)
   positiv <- !is.na(x) & round(x, decimaler) > 0
@@ -38,7 +36,7 @@ tal_fortegn_dk <- function(x, decimaler = 1) {
   tal
 }
 
-#' Procentpoint, fx 3.21 -> "+3,2 procentpoint".
+#' Procentpoint
 pp_dk <- function(x, decimaler = 1, fortegn = TRUE) {
   tal <- if (fortegn) tal_fortegn_dk(x, decimaler) else tal_dk(x, decimaler)
   ud <- paste0(tal, HAARDT_MELLEMRUM, "procentpoint")
@@ -49,19 +47,19 @@ pp_dk <- function(x, decimaler = 1, fortegn = TRUE) {
 #' Antal (heltal med tusindtalspunktum).
 antal_dk <- function(x) tal_dk(x, 0)
 
-#' Navn på en percentil, fx 25 -> "25. percentil".
+#' Navn på en percentil
 percentil_navn <- function(p) paste0(p, ". percentil")
 
 MAANEDER <- c("januar", "februar", "marts", "april", "maj", "juni", "juli",
               "august", "september", "oktober", "november", "december")
 
-#' Dato på dansk, fx "7. oktober 2026" (uafhængigt af systemets sprog).
+#' Dato på dansk
 dato_dk <- function(x) {
   x <- as.Date(x)
   paste0(as.integer(format(x, "%d")), ". ", MAANEDER[as.integer(format(x, "%m"))], " ", format(x, "%Y"))
 }
 
-#' Opremsning på dansk, fx c("a", "b", "c") -> "a, b og c".
+#' Opremsning på dansk
 opremsning <- function(x) {
   if (length(x) <= 1) return(paste(x))
   paste(paste(x[-length(x)], collapse = ", "), "og", x[length(x)])
